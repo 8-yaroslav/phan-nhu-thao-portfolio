@@ -1,1 +1,438 @@
 
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Các bài tập và sản phẩm học tập của Thảo">
+  <title>Dự án học tập — Thảo</title>
+
+  <style>
+    :root {
+      --wine: #641E2B;
+      --deep: #3B1720;
+      --ivory: #F3EDE3;
+      --beige: #D8C9B9;
+      --ink: #292322;
+      --rose: #A77B69;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--ivory);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    header {
+      padding: 24px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--beige);
+    }
+
+    .logo {
+      color: var(--wine);
+      font-size: 20px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    nav {
+      display: flex;
+      gap: 26px;
+      font: 13px Arial, sans-serif;
+    }
+
+    nav a:hover { color: var(--rose); }
+
+    .hero {
+      background: var(--wine);
+      color: var(--ivory);
+      padding: 100px 12%;
+    }
+
+    .eyebrow {
+      color: var(--beige);
+      font: 11px Arial, sans-serif;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: clamp(46px, 7vw, 82px);
+      font-weight: normal;
+      line-height: 1.1;
+    }
+
+    .hero p {
+      margin-top: 24px;
+      max-width: 550px;
+      font: 14px/1.8 Arial, sans-serif;
+      color: #E5D8CE;
+    }
+
+    .section { padding: 75px 12%; }
+
+    .section-label {
+      color: var(--rose);
+      font: 11px Arial, sans-serif;
+      letter-spacing: 3px;
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      color: var(--deep);
+      font-size: 42px;
+      font-weight: normal;
+      margin-bottom: 20px;
+    }
+
+    .intro {
+      font: 14px/1.8 Arial, sans-serif;
+      color: #655B55;
+      max-width: 650px;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 35px 0;
+    }
+
+    .filter {
+      border: 1px solid var(--beige);
+      background: transparent;
+      padding: 10px 17px;
+      cursor: pointer;
+      font: 12px Arial, sans-serif;
+      color: var(--ink);
+    }
+
+    .filter.active, .filter:hover {
+      background: var(--wine);
+      color: var(--ivory);
+      border-color: var(--wine);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: #F8F4ED;
+      border: 1px solid var(--beige);
+      padding: 27px;
+      transition: transform .2s;
+    }
+
+    .card:hover { transform: translateY(-4px); }
+
+    .card small {
+      color: var(--rose);
+      font: 11px Arial, sans-serif;
+      letter-spacing: 1px;
+    }
+
+    .card h3 {
+      color: var(--deep);
+      font-size: 23px;
+      font-weight: normal;
+      margin: 14px 0;
+    }
+
+    .card p {
+      font: 13px/1.7 Arial, sans-serif;
+      color: #655B55;
+    }
+
+    .detail {
+      display: inline-block;
+      margin-top: 22px;
+      padding: 10px 0;
+      border: 0;
+      border-top: 1px solid var(--beige);
+      background: transparent;
+      color: var(--wine);
+      cursor: pointer;
+      font: 12px Arial, sans-serif;
+    }
+
+    dialog {
+      width: min(760px, 90%);
+      max-height: 85vh;
+      margin: auto;
+      padding: 35px;
+      border: 1px solid var(--beige);
+      background: var(--ivory);
+      color: var(--ink);
+      overflow-y: auto;
+    }
+
+    dialog::backdrop { background: #211116B8; }
+
+    dialog h2 { font-size: 30px; }
+
+    dialog p {
+      white-space: pre-wrap;
+      font: 14px/1.8 Arial, sans-serif;
+      margin: 18px 0;
+    }
+
+    .detail-image {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin: 16px 0;
+      border: 1px solid var(--beige);
+    }
+
+    .attachment-list {
+      display: grid;
+      gap: 10px;
+      margin: 20px 0;
+    }
+
+    .attachment-link {
+      display: block;
+      padding: 12px 15px;
+      border: 1px solid var(--beige);
+      color: var(--wine);
+      font: 13px Arial, sans-serif;
+      overflow-wrap: anywhere;
+    }
+
+    .attachment-link:hover {
+      background: var(--wine);
+      color: var(--ivory);
+    }
+
+    .close {
+      background: var(--wine);
+      color: white;
+      border: 0;
+      padding: 10px 18px;
+      cursor: pointer;
+    }
+
+    footer {
+      padding: 28px 8%;
+      border-top: 1px solid var(--beige);
+      font: 11px Arial, sans-serif;
+      color: #766A62;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media(max-width: 650px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+      }
+      nav { flex-wrap: wrap; gap: 16px; }
+      .hero { padding: 75px 8%; }
+      .section { padding: 60px 8%; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <a class="logo" href="index.html">P.N.T.</a>
+    <nav>
+      <a href="index.html#about">Giới thiệu</a>
+      <a href="projects.html">Dự án</a>
+      <a href="index.html#reflection">Tổng kết</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow">Hồ sơ học tập · 2026</div>
+      <h1>Dự án<br>& sản phẩm.</h1>
+      <p>
+        Tổng hợp các bài tập học phần, quá trình thực hiện
+        và những sản phẩm được hoàn thành trong hành trình học tập.
+      </p>
+    </section>
+
+    <section class="section">
+      <div class="section-label">01 / Lưu trữ học tập</div>
+      <h2>Các bài tập học phần.</h2>
+      <p class="intro">
+        Mỗi bài tập là một cơ hội để vận dụng kiến thức,
+        thực hành kỹ năng số và phát triển khả năng học tập độc lập.
+      </p>
+
+      <div class="filters" id="filters">
+        <button class="filter active" data-filter="all">Tất cả</button>
+      </div>
+
+      <div class="cards" id="coursework-list"></div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 — Hồ sơ học tập cá nhân</span>
+    <span>Thiết kế và phát triển bởi Thảo</span>
+  </footer>
+
+  <dialog id="detail-dialog">
+    <h2 id="dialog-title"></h2>
+    <p id="dialog-content"></p>
+    <div id="dialog-media"></div>
+    <button class="close" onclick="document.getElementById('detail-dialog').close()">Đóng</button>
+  </dialog>
+
+  <script>
+    let coursework = [];
+    let currentFilter = "all";
+
+    async function loadData() {
+      try {
+        const response = await fetch("./data/coursework.json");
+
+        if (!response.ok) {
+          throw new Error("Không thể tải dữ liệu bài tập.");
+        }
+
+        const data = await response.json();
+        coursework = Array.isArray(data) ? data : (data.coursework || []);
+
+        renderFilters();
+        renderCoursework();
+      } catch (error) {
+        document.getElementById("coursework-list").textContent =
+          "Chưa thể tải dữ liệu bài tập. Vui lòng thử lại sau.";
+        console.error(error);
+      }
+    }
+
+    function renderFilters() {
+      const subjects = [...new Set(
+        coursework.map(item => item.subject).filter(Boolean)
+      )];
+
+      const container = document.getElementById("filters");
+      container.replaceChildren();
+
+      const allButton = document.createElement("button");
+      allButton.className = "filter active";
+      allButton.dataset.filter = "all";
+      allButton.textContent = "Tất cả";
+      container.appendChild(allButton);
+
+      subjects.forEach(subject => {
+        const button = document.createElement("button");
+        button.className = "filter";
+        button.dataset.filter = subject;
+        button.textContent = subject;
+        container.appendChild(button);
+      });
+
+      container.querySelectorAll("button").forEach(button => {
+        button.addEventListener("click", () => {
+          currentFilter = button.dataset.filter;
+
+          container.querySelectorAll("button").forEach(item => {
+            item.classList.toggle("active", item === button);
+          });
+
+          renderCoursework();
+        });
+      });
+    }
+
+    function renderCoursework() {
+      const container = document.getElementById("coursework-list");
+      container.replaceChildren();
+
+      const items = coursework.filter(item =>
+        currentFilter === "all" || item.subject === currentFilter
+      );
+
+      items.forEach((item, index) => {
+        const card = document.createElement("article");
+        card.className = "card";
+
+        const subject = document.createElement("small");
+        subject.textContent = item.subject || "Bài tập học phần";
+
+        const title = document.createElement("h3");
+        title.textContent = item.title || "Chưa có tiêu đề";
+
+        const summary = document.createElement("p");
+        summary.textContent = item.summary || "";
+
+        const detail = document.createElement("button");
+        detail.className = "detail";
+        detail.textContent = "Xem chi tiết →";
+        detail.addEventListener("click", () => showDetail(item));
+
+        card.append(subject, title, summary, detail);
+        container.appendChild(card);
+      });
+
+      if (!items.length) {
+        container.textContent = "Chưa có bài tập nào.";
+      }
+    }
+
+    function showDetail(item) {
+      document.getElementById("dialog-title").textContent = item.title || "";
+      document.getElementById("dialog-content").textContent =
+        item.content || item.summary || "Chưa có nội dung chi tiết.";
+
+      const media = document.getElementById("dialog-media");
+      media.replaceChildren();
+
+      if (Array.isArray(item.images)) {
+        item.images.forEach(imagePath => {
+          if (!imagePath) return;
+
+          const img = document.createElement("img");
+          img.src = imagePath;
+          img.alt = item.title || "Ảnh minh chứng";
+          img.className = "detail-image";
+          media.appendChild(img);
+        });
+      }
+
+      if (Array.isArray(item.attachments)) {
+        const list = document.createElement("div");
+        list.className = "attachment-list";
+
+        item.attachments.forEach(attachment => {
+          if (!attachment.file) return;
+
+          const link = document.createElement("a");
+          link.href = attachment.file;
+          link.textContent = attachment.name || "Mở tệp đính kèm";
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.className = "attachment-link";
+          list.appendChild(link);
+        });
+
+        if (list.children.length) media.appendChild(list);
+      }
+
+      document.getElementById("detail-dialog").showModal();
+    }
+
+    loadData();
+  </script>
+</body>
+</html>
