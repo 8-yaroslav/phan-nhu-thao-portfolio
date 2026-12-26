@@ -1,0 +1,20 @@
+[
+  {
+    "title": "PM2.5 Literature Review",
+    "category": "RESEARCH",
+    "summary": "Tổng hợp và so sánh nghiên cứu về dự báo chất lượng không khí.",
+    "link": ""
+  },
+  {
+    "title": "Data Exploration",
+    "category": "DATA SCIENCE",
+    "summary": "Một không gian cho các notebook và thử nghiệm phân tích dữ liệu.",
+    "link": ""
+  },
+  {
+    "title": "Personal Portfolio",
+    "category": "WEB DEVELOPMENT",
+    "summary": "Thiết kế và phát triển website portfolio cá nhân.",
+    "link": ""
+  }
+]
