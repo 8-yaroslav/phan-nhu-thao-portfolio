@@ -349,176 +349,28 @@
     <div id="dialog-media"></div>
     <button class="close" onclick="document.getElementById('detail-dialog').close()">Close</button>
   </dialog>
+<script>
+async function loadData() {
+  try {
+    const response = await fetch("./data/site.json");
 
-  <script>
-    let coursework = [];
-    let currentFilter = "all";
+    if (!response.ok) return;
 
-    async function loadData() {
-      try {
-        const [siteRes, courseRes, projectRes] = await Promise.all([
-          fetch("./data/site.json"),
-          fetch("./data/coursework.json"),
-          fetch("./data/projects.json")
-        ]);
+    const site = await response.json();
 
-        if (siteRes.ok) {
-          const site = await siteRes.json();
-          if (site.about) document.getElementById("about-text").textContent = site.about;
-          if (site.reflection) document.getElementById("reflection-text").textContent = site.reflection;
-        }
-
-        if (courseRes.ok) {
-          const data = await courseRes.json();
-          coursework = Array.isArray(data) ? data : (data.coursework || []);
-        }
-
-        if (projectRes.ok) {
-          const data = await projectRes.json();
-          const projects = Array.isArray(data) ? data : (data.projects || []);
-          renderProjects(projects);
-        }
-
-        renderFilters();
-        renderCoursework();
-      } catch (error) {
-        console.error("Could not load portfolio data:", error);
-      }
+    if (site.about) {
+      document.getElementById("about-text").textContent = site.about;
     }
 
-    function renderFilters() {
-      const subjects = [...new Set(coursework.map(item => item.subject).filter(Boolean))];
-      const container = document.getElementById("filters");
-
-      container.innerHTML = '<button class="filter active" data-filter="all">All</button>';
-
-      subjects.forEach(subject => {
-        const button = document.createElement("button");
-        button.className = "filter";
-        button.dataset.filter = subject;
-        button.textContent = subject;
-        container.appendChild(button);
-      });
-
-      container.querySelectorAll("button").forEach(button => {
-        button.addEventListener("click", () => {
-          currentFilter = button.dataset.filter;
-          container.querySelectorAll("button").forEach(b => b.classList.toggle("active", b === button));
-          renderCoursework();
-        });
-      });
+    if (site.reflection) {
+      document.getElementById("reflection-text").textContent = site.reflection;
     }
-
-    function renderCoursework() {
-      const container = document.getElementById("coursework-list");
-      container.innerHTML = "";
-
-      const items = coursework.filter(item =>
-        currentFilter === "all" || item.subject === currentFilter
-      );
-
-      items.forEach(item => {
-        const card = document.createElement("article");
-        card.className = "card";
-
-        const subject = document.createElement("small");
-        subject.textContent = item.subject || "Coursework";
-
-        const title = document.createElement("h3");
-        title.textContent = item.title || "Untitled";
-
-        const summary = document.createElement("p");
-        summary.textContent = item.summary || "";
-
-        const detail = document.createElement("button");
-        detail.className = "detail";
-        detail.textContent = "View details →";
-        detail.addEventListener("click", () => showDetail(item));
-
-        card.append(subject, title, summary, detail);
-        container.appendChild(card);
-      });
-
-      if (!items.length) container.textContent = "No coursework entries yet.";
-    }
-
-    function renderProjects(projects) {
-      const container = document.getElementById("projects-list");
-      container.innerHTML = "";
-
-      projects.forEach(item => {
-        const article = document.createElement("article");
-        article.className = "project";
-
-        const info = document.createElement("div");
-        const title = document.createElement("h3");
-        title.textContent = item.title || "Untitled";
-        const description = document.createElement("p");
-        description.textContent = item.description || "";
-        info.append(title, description);
-        article.appendChild(info);
-
-        if (item.link) {
-          const link = document.createElement("a");
-          link.href = item.link;
-          link.target = "_blank";
-          link.rel = "noopener noreferrer";
-          link.textContent = "View ↗";
-          article.appendChild(link);
-        }
-
-        container.appendChild(article);
-      });
-    }
-
-function showDetail(item) {
-  document.getElementById("dialog-title").textContent = item.title || "";
-  document.getElementById("dialog-content").textContent =
-    item.content || item.summary || "No details yet.";
-
-  const media = document.getElementById("dialog-media");
-  media.replaceChildren();
-
-  // Hiển thị ảnh minh chứng
-  if (Array.isArray(item.images)) {
-    item.images.forEach((imagePath) => {
-      if (!imagePath) return;
-
-      const img = document.createElement("img");
-      img.src = imagePath;
-      img.alt = item.title || "Evidence image";
-      img.className = "detail-image";
-      media.appendChild(img);
-    });
+  } catch (error) {
+    console.error("Không thể tải dữ liệu:", error);
   }
-
-  // Hiển thị file đính kèm
-  if (Array.isArray(item.attachments)) {
-    const list = document.createElement("div");
-    list.className = "attachment-list";
-
-    item.attachments.forEach((attachment) => {
-      if (!attachment.file) return;
-
-      const link = document.createElement("a");
-      link.href = attachment.file;
-      link.textContent = attachment.name || "Open attachment";
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.className = "attachment-link";
-
-      list.appendChild(link);
-    });
-
-    if (list.children.length) {
-      media.appendChild(list);
-    }
-  }
-
-  document.getElementById("detail-dialog").showModal();
 }
 
-    loadData();
-  </script>
+loadData();
+</script>
 </body>
 </html>
