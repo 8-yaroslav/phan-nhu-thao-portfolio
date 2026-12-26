@@ -1,1 +1,22 @@
 
+[
+  {
+    "subject": "Linear Algebra",
+    "title": "Matrices and Determinants",
+    "summary": "An exploration of matrices, determinants and their fundamental properties.",
+    "content": "TOPIC\nMatrices and Determinants\n\nOBJECTIVE\nUnderstand matrix operations, determinant calculations and their applications.\n\nWORK\n- Matrix operations\n- Determinant properties\n- Matrix inverse\n\nREFLECTION\nA foundation for understanding linear transformations and computational methods."
+  },
+  {
+    "subject": "Linear Algebra",
+    "title": "Vector Spaces",
+    "summary": "An introduction to vector spaces, subspaces, linear independence and basis.",
+    "content": "TOPIC\nVector Spaces\n\nOBJECTIVE\nUnderstand the structure and properties of vector spaces.\n\nWORK\n- Vector space axioms\n- Linear combinations\n- Linear independence\n- Basis and dimension\n\nREFLECTION\nVector spaces provide an abstract framework for many concepts in Data Science."
+  },
+  {
+    "subject": "Research Methods",
+    "title": "Machine Learning for PM2.5 Prediction",
+    "summary": "A literature review on applying Machine Learning to predict PM2.5 concentrations.",
+    "content": "RESEARCH QUESTION\nHow are Machine Learning methods applied to predict PM2.5 concentrations?\n\nMETHOD\n- Search academic literature using Elicit and Consensus.\n- Compare selected research papers.\n- Analyze datasets, models and evaluation metrics.\n\nEXPECTED OUTPUT\nA comparative literature review and research discussion."
+  }
+]
+
