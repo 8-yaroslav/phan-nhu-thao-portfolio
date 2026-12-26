@@ -1,7 +1,6 @@
-
 backend:
-  name: github
-  repo: 8-yaroslav/phan-nhu-thao-portfolio
+  name: turbo-github
+  turbo_site_id: d692f8ee-7996-4d54-ac09-cb0bc29c1fac
   branch: main
 
 media_folder: "uploads"
