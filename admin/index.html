@@ -1,1 +1,456 @@
 
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal portfolio and academic workspace">
+  <title>Thảo — Personal Portfolio</title>
+
+  <style>
+    :root {
+      --wine: #641E2B;
+      --deep: #3B1720;
+      --ivory: #F3EDE3;
+      --beige: #D8C9B9;
+      --ink: #292322;
+      --rose: #A77B69;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--ivory);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    header {
+      padding: 24px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--beige);
+    }
+
+    .logo {
+      color: var(--wine);
+      font-size: 20px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    nav { display: flex; gap: 28px; font-family: Arial, sans-serif; font-size: 13px; }
+    nav a:hover { color: var(--rose); }
+
+    .hero {
+      min-height: 570px;
+      padding: 110px 12%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: var(--wine);
+      color: var(--ivory);
+    }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      font: 11px Arial, sans-serif;
+      color: var(--beige);
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-size: clamp(48px, 8vw, 96px);
+      font-weight: normal;
+      line-height: 1.05;
+      max-width: 850px;
+    }
+
+    .hero p {
+      margin-top: 30px;
+      max-width: 500px;
+      color: #E5D8CE;
+      font: 15px/1.8 Arial, sans-serif;
+    }
+
+    .section {
+      padding: 90px 12%;
+      border-bottom: 1px solid var(--beige);
+    }
+
+    .section-label {
+      color: var(--rose);
+      font: 11px Arial, sans-serif;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    h2 {
+      color: var(--deep);
+      font-size: clamp(32px, 5vw, 54px);
+      font-weight: normal;
+      margin-bottom: 28px;
+    }
+
+    .about-text {
+      max-width: 700px;
+      font-size: 19px;
+      line-height: 1.9;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 24px 0 32px;
+    }
+
+    .filter {
+      border: 1px solid var(--beige);
+      background: transparent;
+      padding: 9px 16px;
+      cursor: pointer;
+      font: 12px Arial, sans-serif;
+      color: var(--ink);
+    }
+
+    .filter.active, .filter:hover {
+      background: var(--wine);
+      color: var(--ivory);
+      border-color: var(--wine);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      border: 1px solid var(--beige);
+      padding: 26px;
+      background: #F8F4ED;
+      transition: transform .2s;
+    }
+
+    .card:hover { transform: translateY(-4px); }
+
+    .card small {
+      color: var(--rose);
+      font: 11px Arial, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .card h3 {
+      color: var(--deep);
+      font-size: 23px;
+      font-weight: normal;
+      margin: 13px 0;
+    }
+
+    .card p {
+      font: 13px/1.7 Arial, sans-serif;
+      color: #655B55;
+    }
+
+    .detail {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--beige);
+      font: 12px Arial, sans-serif;
+      color: var(--wine);
+      cursor: pointer;
+    }
+
+    .project-list { display: grid; gap: 0; }
+
+    .project {
+      padding: 24px 0;
+      border-bottom: 1px solid var(--beige);
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .project h3 {
+      font-size: 24px;
+      font-weight: normal;
+      color: var(--deep);
+    }
+
+    .project p {
+      font: 13px Arial, sans-serif;
+      color: #655B55;
+      margin-top: 6px;
+    }
+
+    .reflection {
+      background: var(--deep);
+      color: var(--ivory);
+    }
+
+    .reflection h2 { color: var(--ivory); }
+    .reflection p { max-width: 650px; font-size: 19px; line-height: 1.9; }
+
+    footer {
+      padding: 30px 8%;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font: 11px Arial, sans-serif;
+      color: #766A62;
+    }
+
+    dialog {
+      width: min(700px, 90%);
+      max-height: 80vh;
+      margin: auto;
+      padding: 36px;
+      border: 1px solid var(--beige);
+      background: var(--ivory);
+      color: var(--ink);
+    }
+
+    dialog::backdrop { background: #211116B8; }
+
+    dialog h2 { font-size: 32px; }
+
+    dialog p {
+      white-space: pre-wrap;
+      font: 14px/1.8 Arial, sans-serif;
+      margin: 18px 0;
+    }
+
+    .close {
+      background: var(--wine);
+      color: white;
+      border: 0;
+      padding: 10px 18px;
+      cursor: pointer;
+    }
+
+    @media(max-width: 650px) {
+      header { align-items: flex-start; gap: 18px; flex-direction: column; }
+      nav { gap: 16px; flex-wrap: wrap; }
+      .hero { min-height: 450px; padding: 80px 8%; }
+      .section { padding: 65px 8%; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <a class="logo" href="#">P.N.T.</a>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#coursework">Coursework</a>
+      <a href="#projects">Projects</a>
+      <a href="#reflection">Reflection</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow">Personal Portfolio · Academic Archive</div>
+      <h1>Learning,<br>observing & creating.</h1>
+      <p>A personal space for documenting knowledge, academic work, experiments and ideas.</p>
+    </section>
+
+    <section class="section" id="about">
+      <div class="section-label">01 / About</div>
+      <h2>A little introduction.</h2>
+      <p class="about-text" id="about-text">
+        A student exploring data, technology and the connections between ideas.
+        This website is a collection of my learning process and personal projects.
+      </p>
+    </section>
+
+    <section class="section" id="coursework">
+      <div class="section-heading">
+        <div>
+          <div class="section-label">02 / Academic archive</div>
+          <h2>Coursework.</h2>
+        </div>
+      </div>
+      <div class="filters" id="filters">
+        <button class="filter active" data-filter="all">All</button>
+      </div>
+      <div class="cards" id="coursework-list"></div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="section-label">03 / Selected work</div>
+      <h2>Projects.</h2>
+      <div class="project-list" id="projects-list"></div>
+    </section>
+
+    <section class="section reflection" id="reflection">
+      <div class="section-label">04 / Notes & thoughts</div>
+      <h2>Reflection.</h2>
+      <p id="reflection-text">
+        Learning is not simply collecting information, but understanding how
+        ideas connect and how knowledge can be applied.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 — Personal Portfolio</span>
+    <span>Designed & maintained by Thảo</span>
+  </footer>
+
+  <dialog id="detail-dialog">
+    <h2 id="dialog-title"></h2>
+    <p id="dialog-content"></p>
+    <button class="close" onclick="document.getElementById('detail-dialog').close()">Close</button>
+  </dialog>
+
+  <script>
+    let coursework = [];
+    let currentFilter = "all";
+
+    async function loadData() {
+      try {
+        const [siteRes, courseRes, projectRes] = await Promise.all([
+          fetch("./data/site.json"),
+          fetch("./data/coursework.json"),
+          fetch("./data/projects.json")
+        ]);
+
+        if (siteRes.ok) {
+          const site = await siteRes.json();
+          if (site.about) document.getElementById("about-text").textContent = site.about;
+          if (site.reflection) document.getElementById("reflection-text").textContent = site.reflection;
+        }
+
+        if (courseRes.ok) {
+          const data = await courseRes.json();
+          coursework = Array.isArray(data) ? data : (data.coursework || []);
+        }
+
+        if (projectRes.ok) {
+          const data = await projectRes.json();
+          const projects = Array.isArray(data) ? data : (data.projects || []);
+          renderProjects(projects);
+        }
+
+        renderFilters();
+        renderCoursework();
+      } catch (error) {
+        console.error("Could not load portfolio data:", error);
+      }
+    }
+
+    function renderFilters() {
+      const subjects = [...new Set(coursework.map(item => item.subject).filter(Boolean))];
+      const container = document.getElementById("filters");
+
+      container.innerHTML = '<button class="filter active" data-filter="all">All</button>';
+
+      subjects.forEach(subject => {
+        const button = document.createElement("button");
+        button.className = "filter";
+        button.dataset.filter = subject;
+        button.textContent = subject;
+        container.appendChild(button);
+      });
+
+      container.querySelectorAll("button").forEach(button => {
+        button.addEventListener("click", () => {
+          currentFilter = button.dataset.filter;
+          container.querySelectorAll("button").forEach(b => b.classList.toggle("active", b === button));
+          renderCoursework();
+        });
+      });
+    }
+
+    function renderCoursework() {
+      const container = document.getElementById("coursework-list");
+      container.innerHTML = "";
+
+      const items = coursework.filter(item =>
+        currentFilter === "all" || item.subject === currentFilter
+      );
+
+      items.forEach(item => {
+        const card = document.createElement("article");
+        card.className = "card";
+
+        const subject = document.createElement("small");
+        subject.textContent = item.subject || "Coursework";
+
+        const title = document.createElement("h3");
+        title.textContent = item.title || "Untitled";
+
+        const summary = document.createElement("p");
+        summary.textContent = item.summary || "";
+
+        const detail = document.createElement("button");
+        detail.className = "detail";
+        detail.textContent = "View details →";
+        detail.addEventListener("click", () => showDetail(item.title, item.content || item.summary || "No details yet."));
+
+        card.append(subject, title, summary, detail);
+        container.appendChild(card);
+      });
+
+      if (!items.length) container.textContent = "No coursework entries yet.";
+    }
+
+    function renderProjects(projects) {
+      const container = document.getElementById("projects-list");
+      container.innerHTML = "";
+
+      projects.forEach(item => {
+        const article = document.createElement("article");
+        article.className = "project";
+
+        const info = document.createElement("div");
+        const title = document.createElement("h3");
+        title.textContent = item.title || "Untitled";
+        const description = document.createElement("p");
+        description.textContent = item.description || "";
+        info.append(title, description);
+        article.appendChild(info);
+
+        if (item.link) {
+          const link = document.createElement("a");
+          link.href = item.link;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = "View ↗";
+          article.appendChild(link);
+        }
+
+        container.appendChild(article);
+      });
+    }
+
+    function showDetail(title, content) {
+      document.getElementById("dialog-title").textContent = title;
+      document.getElementById("dialog-content").textContent = content;
+      document.getElementById("detail-dialog").showModal();
+    }
+
+    loadData();
+  </script>
+</body>
+</html>
