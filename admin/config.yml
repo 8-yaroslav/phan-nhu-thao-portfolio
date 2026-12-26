@@ -5,7 +5,7 @@ backend:
   branch: main
 
 media_folder: "uploads"
-public_folder: "/uploads"
+public_folder: "/phan-nhu-thao-portfolio/uploads"
 
 publish_mode: simple
 
