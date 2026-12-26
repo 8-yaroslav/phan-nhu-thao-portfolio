@@ -1,1 +1,56 @@
 
+backend:
+  name: github
+  repo: 8-yaroslav/phan-nhu-thao-portfolio
+  branch: main
+
+media_folder: "uploads"
+public_folder: "/uploads"
+
+publish_mode: simple
+
+collections:
+  - name: "site"
+    label: "Website Information"
+    files:
+      - name: "site"
+        label: "About & Reflection"
+        file: "data/site.json"
+        format: json
+        fields:
+          - { label: "About", name: "about", widget: "text" }
+          - { label: "Reflection", name: "reflection", widget: "text" }
+
+  - name: "coursework"
+    label: "Coursework"
+    files:
+      - name: "coursework"
+        label: "Coursework Entries"
+        file: "data/coursework.json"
+        format: json
+        fields:
+          - label: "Entries"
+            name: "coursework"
+            widget: "list"
+            fields:
+              - { label: "Subject", name: "subject", widget: "string" }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Summary", name: "summary", widget: "text" }
+              - { label: "Content", name: "content", widget: "text" }
+
+  - name: "projects"
+    label: "Projects"
+    files:
+      - name: "projects"
+        label: "Project Entries"
+        file: "data/projects.json"
+        format: json
+        fields:
+          - label: "Entries"
+            name: "projects"
+            widget: "list"
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+              - { label: "Link", name: "link", widget: "string", required: false }
+
