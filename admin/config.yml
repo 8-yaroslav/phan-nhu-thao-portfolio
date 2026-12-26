@@ -38,6 +38,23 @@ collections:
               - { label: "Summary", name: "summary", widget: "text" }
               - { label: "Content", name: "content", widget: "text" }
 
+              - label: "Evidence Images"
+                name: "images"
+                widget: "list"
+                required: false
+                field:
+                  label: "Image"
+                  name: "image"
+                  widget: "image"
+
+              - label: "Attachments"
+                name: "attachments"
+                widget: "list"
+                required: false
+                fields:
+                  - { label: "File name", name: "name", widget: "string" }
+                  - { label: "File", name: "file", widget: "file" }
+
   - name: "projects"
     label: "Projects"
     files:
