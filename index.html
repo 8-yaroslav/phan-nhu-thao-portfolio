@@ -238,7 +238,33 @@
       font: 14px/1.8 Arial, sans-serif;
       margin: 18px 0;
     }
+.detail-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 16px 0;
+  border: 1px solid var(--beige);
+}
 
+.attachment-list {
+  display: grid;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.attachment-link {
+  display: block;
+  padding: 12px 16px;
+  border: 1px solid var(--beige);
+  color: var(--wine);
+  font: 13px Arial, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.attachment-link:hover {
+  background: var(--wine);
+  color: var(--ivory);
+}
     .close {
       background: var(--wine);
       color: white;
@@ -407,7 +433,7 @@
         const detail = document.createElement("button");
         detail.className = "detail";
         detail.textContent = "View details →";
-        detail.addEventListener("click", () => showDetail(item.title, item.content || item.summary || "No details yet."));
+        detail.addEventListener("click", () => showDetail(item));
 
         card.append(subject, title, summary, detail);
         container.appendChild(card);
@@ -445,11 +471,52 @@
       });
     }
 
-    function showDetail(title, content) {
-      document.getElementById("dialog-title").textContent = title;
-      document.getElementById("dialog-content").textContent = content;
-      document.getElementById("detail-dialog").showModal();
+function showDetail(item) {
+  document.getElementById("dialog-title").textContent = item.title || "";
+  document.getElementById("dialog-content").textContent =
+    item.content || item.summary || "No details yet.";
+
+  const media = document.getElementById("dialog-media");
+  media.replaceChildren();
+
+  // Hiển thị ảnh minh chứng
+  if (Array.isArray(item.images)) {
+    item.images.forEach((imagePath) => {
+      if (!imagePath) return;
+
+      const img = document.createElement("img");
+      img.src = imagePath;
+      img.alt = item.title || "Evidence image";
+      img.className = "detail-image";
+      media.appendChild(img);
+    });
+  }
+
+  // Hiển thị file đính kèm
+  if (Array.isArray(item.attachments)) {
+    const list = document.createElement("div");
+    list.className = "attachment-list";
+
+    item.attachments.forEach((attachment) => {
+      if (!attachment.file) return;
+
+      const link = document.createElement("a");
+      link.href = attachment.file;
+      link.textContent = attachment.name || "Open attachment";
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.className = "attachment-link";
+
+      list.appendChild(link);
+    });
+
+    if (list.children.length) {
+      media.appendChild(list);
     }
+  }
+
+  document.getElementById("detail-dialog").showModal();
+}
 
     loadData();
   </script>
