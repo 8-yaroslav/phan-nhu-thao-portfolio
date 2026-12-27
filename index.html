@@ -319,12 +319,67 @@
     padding: 65px 8%;
   }
 }
+    .about-intro {
+  max-width: 850px;
+  font-size: 19px;
+  line-height: 1.9;
+  margin-bottom: 55px;
+}
+
+.about-name {
+  color: var(--wine);
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin-bottom: 18px;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px;
+  border-top: 1px solid var(--beige);
+  padding-top: 30px;
+}
+
+.about-item {
+  padding-right: 20px;
+}
+
+.about-item-label {
+  color: var(--rose);
+  font: bold 12px Arial, sans-serif;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+}
+
+.about-item h3 {
+  color: var(--deep);
+  font: normal 25px Georgia, serif;
+  margin-bottom: 12px;
+}
+
+.about-item p {
+  color: #655B55;
+  font: 15px/1.9 Arial, sans-serif;
+}
+
+@media(max-width: 650px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .about-intro {
+    font-size: 17px;
+  }
+}
   </style>
 </head>
 
 <body>
   <header>
-    <a class="logo" href="#">  26000346</a>
+    <a class="logo" href="#">26000346 HUS VNU</a>
     <nav>
   <a href="#about">Giới thiệu</a>
   <a href="projects.html">Dự án ↗</a>
@@ -355,13 +410,47 @@
 
     </section>
 
-    <section class="section" id="about">
-     <div class="section-label">01 / Giới thiệu</div>
-       <h2>Đôi nét về tôi.</h2>
-       <p class="about-text" id="about-text">
-  Tôi là sinh viên ngành Khoa học dữ liệu, quan tâm đến công nghệ,
-  toán học và khả năng ứng dụng dữ liệu trong việc giải quyết các vấn đề thực tiễn.
-       </p>
+      <section class="section" id="about">
+
+        <div class="section-label">01 / Giới thiệu</div>
+
+        <h2>Đôi nét về tôi.</h2>
+
+        <div class="about-name">PHAN NHƯ THẢO</div>
+
+        <p class="about-intro" id="about-text">
+    Tôi là sinh viên ngành Khoa học dữ liệu, quan tâm đến công nghệ,
+    toán học và khả năng ứng dụng dữ liệu trong đời sống.
+    Tôi yêu thích việc tìm hiểu những kiến thức mới, khám phá công nghệ
+    và phát triển tư duy độc lập.
+        </p>
+
+        <div class="about-grid">
+
+          <div class="about-item">
+             <div class="about-item-label">01 — ĐỊNH HƯỚNG</div>
+             <h3>Mục tiêu học tập</h3>
+             <p>
+        Xây dựng nền tảng kiến thức vững chắc về Khoa học dữ liệu,
+        phát triển kỹ năng lập trình, phân tích dữ liệu và tư duy
+        giải quyết vấn đề. Đồng thời, chủ động học hỏi và vận dụng
+        kiến thức vào các tình huống thực tiễn.
+             </p>
+           </div>
+
+           <div class="about-item">
+              <div class="about-item-label">02 — MỤC ĐÍCH</div>
+              <h3>Portfolio cá nhân</h3>
+              <p>
+        Hệ thống hóa và lưu trữ kiến thức, giới thiệu các sản phẩm
+        học tập, thể hiện những kỹ năng số đã được tiếp cận và thực hành.
+        Đây cũng là không gian giúp tôi dễ dàng truy cập, cập nhật
+        và chia sẻ các thành quả cá nhân.
+              </p>
+            </div>
+
+        </div>
+
     </section>
 
     <section class="section" id="coursework">
