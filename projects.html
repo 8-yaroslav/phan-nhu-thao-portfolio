@@ -70,24 +70,111 @@
   max-width: 650px;
 }
 
+
 .hero-image {
+  position: relative;
   width: 100%;
-  height: 420px;
+  height: 440px;
+  perspective: 1100px;
   overflow: hidden;
-  border: 1px solid #D8C9B966;
 }
 
-.hero-image img {
+.carousel-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.carousel-slide {
+  position: absolute;
+  top: 10%;
+  left: 18%;
+  width: 64%;
+  height: 80%;
+  border: 1px solid #D8C9B966;
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--deep);
+  transition:
+    transform .65s cubic-bezier(.2,.75,.25,1),
+    opacity .65s ease,
+    filter .65s ease;
+}
+
+.carousel-slide img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform .6s ease;
 }
 
-.hero-image:hover img {
-  transform: scale(1.04);
+.carousel-slide.is-center {
+  box-shadow: 0 18px 45px #1b080d66;
 }
+
+.carousel-placeholder {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  color: var(--ivory);
+  text-align: center;
+  font: 18px Georgia, serif;
+}
+
+.carousel-controls {
+  position: absolute;
+  z-index: 20;
+  bottom: 5px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 22px;
+}
+
+.carousel-controls button {
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--beige);
+  border-radius: 50%;
+  background: var(--wine);
+  color: var(--ivory);
+  cursor: pointer;
+  font-size: 20px;
+}
+
+.carousel-controls button:hover {
+  background: var(--ivory);
+  color: var(--wine);
+}
+
+.carousel-counter {
+  color: var(--beige);
+  font: 12px Arial, sans-serif;
+  letter-spacing: 2px;
+}
+
+@media(max-width: 650px) {
+  .hero-image {
+    height: 330px;
+  }
+
+  .carousel-slide {
+    left: 13%;
+    width: 74%;
+    height: 75%;
+    top: 8%;
+  }
+
+  .carousel-controls {
+    bottom: 0;
+  }
+}
+
 
 .eyebrow {
   color: var(--beige);
@@ -312,9 +399,18 @@ h1 {
     </p>
   </div>
 
-  <div class="hero-image">
-    <img src="./uploads/hero.jpg" alt="Không gian học tập và công nghệ">
+
+  <div class="hero-image" id="hero-carousel">
+    <div class="carousel-stage" id="carousel-stage"></div>
+
+    <div class="carousel-controls">
+      <button type="button" id="carousel-prev" aria-label="Ảnh trước">‹</button>
+      <span class="carousel-counter" id="carousel-counter">01 / 06</span>
+      <button type="button" id="carousel-next" aria-label="Ảnh tiếp theo">›</button>
+    </div>
   </div>
+
+
 </section>
 
     <section class="section">
@@ -346,8 +442,131 @@ h1 {
   </dialog>
 
   <script>
-    let coursework = [];
-    let currentFilter = "all";
+    
+let coursework = [];
+let currentFilter = "all";
+
+let carouselItems = [];
+let carouselIndex = 0;
+
+function initCarousel() {
+  const stage = document.getElementById("carousel-stage");
+  if (!stage) return;
+
+  // Lấy tối đa 6 bài tập đầu tiên
+  carouselItems = coursework.slice(0, 6);
+  carouselIndex = 0;
+  stage.replaceChildren();
+
+  carouselItems.forEach((item, index) => {
+    const slide = document.createElement("div");
+    slide.className = "carousel-slide";
+
+    if (item.images && item.images[0]) {
+      const img = document.createElement("img");
+      img.src = item.images[0];
+      img.alt = item.title || "Ảnh minh họa bài tập";
+      slide.appendChild(img);
+    } else {
+      const placeholder = document.createElement("div");
+      placeholder.className = "carousel-placeholder";
+      placeholder.textContent = item.title || "Bài tập học phần";
+      slide.appendChild(placeholder);
+    }
+
+    slide.addEventListener("click", () => {
+      if (index === carouselIndex) {
+        showDetail(item);
+      } else {
+        carouselIndex = index;
+        updateCarousel();
+      }
+    });
+
+    stage.appendChild(slide);
+  });
+
+  document.getElementById("carousel-prev").onclick = () => {
+    carouselIndex =
+      (carouselIndex - 1 + carouselItems.length) % carouselItems.length;
+    updateCarousel();
+  };
+
+  document.getElementById("carousel-next").onclick = () => {
+    carouselIndex =
+      (carouselIndex + 1) % carouselItems.length;
+    updateCarousel();
+  };
+
+  updateCarousel();
+}
+
+function updateCarousel() {
+  const slides = document.querySelectorAll(".carousel-slide");
+  const total = carouselItems.length;
+
+  slides.forEach((slide, index) => {
+    let offset = index - carouselIndex;
+
+    if (offset > total / 2) offset -= total;
+    if (offset < -total / 2) offset += total;
+
+    const distance = Math.abs(offset);
+    const scales = [1, 0.78, 0.58];
+
+    if (distance > 2) {
+      slide.style.opacity = "0";
+      slide.style.pointerEvents = "none";
+      slide.style.zIndex = "0";
+    } else {
+      slide.style.opacity = distance === 0 ? "1" : "0.65";
+      slide.style.pointerEvents = "auto";
+      slide.style.zIndex = String(10 - distance);
+
+      slide.style.transform = `
+        translateX(${offset * 73}%)
+        scale(${scales[distance]})
+        rotateY(${offset * -15}deg)
+      `;
+    }
+
+    slide.classList.toggle("is-center", offset === 0);
+  });
+
+  const counter = document.getElementById("carousel-counter");
+  if (counter) {
+    counter.textContent =
+      `${String(carouselIndex + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
+  }
+}
+
+// Hỗ trợ vuốt ngang trên điện thoại
+let carouselTouchStart = 0;
+
+document.getElementById("hero-carousel").addEventListener(
+  "touchstart",
+  event => {
+    carouselTouchStart = event.changedTouches[0].screenX;
+  },
+  { passive: true }
+);
+
+document.getElementById("hero-carousel").addEventListener(
+  "touchend",
+  event => {
+    const difference =
+      event.changedTouches[0].screenX - carouselTouchStart;
+
+    if (Math.abs(difference) > 45) {
+      if (difference < 0) {
+        document.getElementById("carousel-next").click();
+      } else {
+        document.getElementById("carousel-prev").click();
+      }
+    }
+  },
+  { passive: true }
+);
 
     async function loadData() {
       try {
@@ -362,6 +581,7 @@ h1 {
 
         renderFilters();
         renderCoursework();
+        initCarousel();
       } catch (error) {
         document.getElementById("coursework-list").textContent =
           "Chưa thể tải dữ liệu bài tập. Vui lòng thử lại sau.";
