@@ -76,6 +76,10 @@ collections:
                   - { label: "Điểm mạnh", name: "strengths", widget: "text", required: false }
                   - { label: "Hạn chế", name: "limitations", widget: "text", required: false }
                   - { label: "Hướng cải thiện", name: "improvements", widget: "text", required: false }
+              - label: "Logo Coverflow"
+                name: "cover_logo"
+                widget: "image"
+                required: false
               - label: "Ảnh minh chứng / Ảnh bìa"
                 name: "images"
                 widget: "list"
