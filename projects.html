@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -15,15 +14,22 @@
       --beige: #D8C9B9;
       --ink: #292322;
       --rose: #A77B69;
+      --sage: #246A4F;
+      --amber: #C98A1E;
+      --slate: #2D5D8B;
+      --ease-out: cubic-bezier(.22, 1, .36, 1);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
 
     body {
       background: var(--ivory);
       color: var(--ink);
       font-family: Arial, Helvetica, sans-serif;
       line-height: 1.7;
+      overflow-x: hidden;
     }
 
     h1, h2, h3 {
@@ -32,12 +38,35 @@
 
     a { color: inherit; text-decoration: none; }
 
+    /* Scroll progress bar */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--rose), #E6C9A8, var(--ivory));
+      z-index: 100;
+      transition: width .12s linear;
+    }
+
     header {
-      padding: 24px 8%;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      padding: 20px 8%;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      background: rgba(243, 237, 227, 0.92);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--beige);
+      transition: padding .3s var(--ease-out), box-shadow .3s var(--ease-out);
+    }
+
+    header.is-scrolled {
+      padding: 14px 8%;
+      box-shadow: 0 8px 24px rgba(59, 23, 32, 0.08);
     }
 
     .logo {
@@ -45,7 +74,9 @@
       font-size: 20px;
       font-weight: bold;
       letter-spacing: 2px;
+      transition: transform .25s var(--ease-out);
     }
+    .logo:hover { transform: translateY(-1px); }
 
     nav {
       display: flex;
@@ -53,150 +84,210 @@
       font: 13px Arial, sans-serif;
     }
 
+    nav a {
+      position: relative;
+      padding-bottom: 3px;
+    }
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1.5px;
+      background: var(--wine);
+      transition: width .28s var(--ease-out);
+    }
     nav a:hover { color: var(--rose); }
+    nav a:hover::after { width: 100%; }
 
-.hero {
-  min-height: 570px;
-  padding: 80px 10%;
-  display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  align-items: center;
-  gap: 55px;
-  background: var(--wine);
-  color: var(--ivory);
-}
+    /* HERO */
+    .hero {
+      min-height: 570px;
+      padding: 80px 10%;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      gap: 55px;
+      background: radial-gradient(circle at 85% 20%, #862B3C 0%, var(--wine) 52%, var(--deep) 100%);
+      color: var(--ivory);
+      position: relative;
+      overflow: hidden;
+    }
 
-.hero-content {
-  max-width: 650px;
-}
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 460px;
+      height: 460px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(216, 201, 185, 0.14), transparent 70%);
+      top: -140px;
+      right: -120px;
+      animation: floatOrb 9s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
 
+    @keyframes floatOrb {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(-28px, 24px) scale(1.08); }
+    }
 
-.hero-image {
-  position: relative;
-  width: 100%;
-  height: 440px;
-  perspective: 1100px;
-  overflow: hidden;
-}
+    .hero-content {
+      max-width: 650px;
+      position: relative;
+      z-index: 2;
+      animation: heroEnter .85s var(--ease-out) both;
+    }
 
-.carousel-stage {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  transform-style: preserve-3d;
-}
+    @keyframes heroEnter {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
-.carousel-slide {
-  position: absolute;
-  top: 10%;
-  left: 18%;
-  width: 64%;
-  height: 80%;
-  border: 1px solid #D8C9B966;
-  overflow: hidden;
-  cursor: pointer;
-  background: var(--deep);
-  transition:
-    transform .65s cubic-bezier(.2,.75,.25,1),
-    opacity .65s ease,
-    filter .65s ease;
-}
+    .eyebrow {
+      color: var(--beige);
+      font: bold 13px Arial, sans-serif;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
 
-.carousel-slide img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
+    h1 {
+      font-size: clamp(42px, 6vw, 76px);
+      font-weight: normal;
+      line-height: 1.15;
+    }
 
-.carousel-slide.is-center {
-  box-shadow: 0 18px 45px #1b080d66;
-}
+    .hero p {
+      margin-top: 25px;
+      max-width: 500px;
+      font: 15px/1.9 Arial, sans-serif;
+      color: #E5D8CE;
+    }
 
-.carousel-placeholder {
-  width: 100%;
-  height: 100%;
-  display: grid;
-  place-items: center;
-  padding: 20px;
-  color: var(--ivory);
-  text-align: center;
-  font: 18px Georgia, serif;
-}
+    .hero-stats {
+      margin-top: 30px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
 
-.carousel-controls {
-  position: absolute;
-  z-index: 20;
-  bottom: 5px;
-  left: 0;
-  right: 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 22px;
-}
+    .stat-pill {
+      padding: 8px 14px;
+      border: 1px solid rgba(216, 201, 185, 0.45);
+      background: rgba(59, 23, 32, 0.45);
+      font-size: 12px;
+      color: var(--ivory);
+      letter-spacing: .5px;
+    }
 
-.carousel-controls button {
-  width: 38px;
-  height: 38px;
-  border: 1px solid var(--beige);
-  border-radius: 50%;
-  background: var(--wine);
-  color: var(--ivory);
-  cursor: pointer;
-  font-size: 20px;
-}
+    /* 3D CAROUSEL */
+    .hero-image {
+      position: relative;
+      width: 100%;
+      height: 440px;
+      perspective: 1100px;
+      overflow: hidden;
+      z-index: 2;
+    }
 
-.carousel-controls button:hover {
-  background: var(--ivory);
-  color: var(--wine);
-}
+    .carousel-stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+    }
 
-.carousel-counter {
-  color: var(--beige);
-  font: 12px Arial, sans-serif;
-  letter-spacing: 2px;
-}
+    .carousel-slide {
+      position: absolute;
+      top: 10%;
+      left: 18%;
+      width: 64%;
+      height: 80%;
+      border: 1px solid #D8C9B966;
+      overflow: hidden;
+      cursor: pointer;
+      background: var(--deep);
+      transition:
+        transform .65s cubic-bezier(.2, .75, .25, 1),
+        opacity .65s ease,
+        filter .65s ease;
+    }
 
-@media(max-width: 650px) {
-  .hero-image {
-    height: 330px;
-  }
+    .carousel-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
 
-  .carousel-slide {
-    left: 13%;
-    width: 74%;
-    height: 75%;
-    top: 8%;
-  }
+    .carousel-slide.is-center {
+      box-shadow: 0 18px 45px #1b080d66;
+    }
 
-  .carousel-controls {
-    bottom: 0;
-  }
-}
+    .carousel-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      padding: 24px;
+      color: var(--ivory);
+      text-align: center;
+      background: linear-gradient(155deg, rgba(100, 30, 43, 0.85), rgba(59, 23, 32, 0.96));
+    }
 
+    .carousel-placeholder small {
+      color: var(--beige);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-size: 10px;
+    }
 
-.eyebrow {
-  color: var(--beige);
-  font: bold 13px Arial, sans-serif;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  margin-bottom: 22px;
-}
+    .carousel-placeholder span {
+      font: 19px/1.35 Georgia, serif;
+    }
 
-h1 {
-  font-size: clamp(42px, 6vw, 76px);
-  font-weight: normal;
-  line-height: 1.15;
-}
+    .carousel-controls {
+      position: absolute;
+      z-index: 20;
+      bottom: 5px;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 22px;
+    }
 
-.hero p {
-  margin-top: 25px;
-  max-width: 500px;
-  font: 15px/1.9 Arial, sans-serif;
-  color: #E5D8CE;
-}
+    .carousel-controls button {
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--beige);
+      border-radius: 50%;
+      background: var(--wine);
+      color: var(--ivory);
+      cursor: pointer;
+      font-size: 20px;
+      transition: transform .2s var(--ease-out), background .2s, color .2s;
+    }
 
+    .carousel-controls button:hover {
+      background: var(--ivory);
+      color: var(--wine);
+      transform: scale(1.08);
+    }
+
+    .carousel-counter {
+      color: var(--beige);
+      font: 12px Arial, sans-serif;
+      letter-spacing: 2px;
+    }
+
+    /* SECTIONS */
     .section { padding: 75px 12%; }
 
     .section-label {
@@ -204,11 +295,12 @@ h1 {
       font: 11px Arial, sans-serif;
       letter-spacing: 3px;
       margin-bottom: 16px;
+      text-transform: uppercase;
     }
 
     h2 {
       color: var(--deep);
-      font: 42px Arial, sans-serif;
+      font: 42px Georgia, serif;
       font-weight: normal;
       margin-bottom: 20px;
     }
@@ -219,6 +311,109 @@ h1 {
       max-width: 650px;
     }
 
+    /* INFOGRAPHIC OVERVIEW BAND */
+    .infographic-band {
+      background: #ECE3D6;
+      border-top: 1px solid var(--beige);
+      border-bottom: 1px solid var(--beige);
+      padding: 65px 12%;
+    }
+
+    .infographic-grid {
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .info-panel {
+      background: #F8F4ED;
+      border: 1px solid var(--beige);
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .info-panel::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--wine);
+    }
+
+    .info-panel h3 {
+      font-size: 19px;
+      color: var(--deep);
+      margin-bottom: 12px;
+    }
+
+    .bar-row {
+      margin-top: 12px;
+    }
+
+    .bar-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #5C524C;
+      margin-bottom: 5px;
+    }
+
+    .bar-track {
+      height: 8px;
+      background: #E4D9CD;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--wine), var(--rose));
+      transition: width 1s var(--ease-out);
+    }
+
+    .pipeline-steps {
+      display: grid;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .pipeline-node {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      background: var(--ivory);
+      border-left: 3px solid var(--wine);
+      font-size: 12.5px;
+    }
+
+    .pipeline-node strong {
+      color: var(--wine);
+      min-width: 24px;
+    }
+
+    .ethics-mini {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .ethics-box {
+      padding: 12px;
+      font-size: 12px;
+      line-height: 1.5;
+      border: 1px solid var(--beige);
+    }
+    .ethics-box.do { background: rgba(36, 106, 79, 0.08); border-color: rgba(36, 106, 79, 0.35); }
+    .ethics-box.dont { background: rgba(168, 50, 45, 0.08); border-color: rgba(168, 50, 45, 0.35); }
+    .ethics-box.note { background: rgba(45, 93, 139, 0.08); border-color: rgba(45, 93, 139, 0.35); grid-column: span 2; }
+
+    /* FILTERS */
     .filters {
       display: flex;
       flex-wrap: wrap;
@@ -233,252 +428,351 @@ h1 {
       cursor: pointer;
       font: 12px Arial, sans-serif;
       color: var(--ink);
+      transition: all .22s var(--ease-out);
     }
 
     .filter.active, .filter:hover {
       background: var(--wine);
       color: var(--ivory);
       border-color: var(--wine);
+      transform: translateY(-2px);
     }
 
+    /* PROJECT INDEX */
     .cards {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      margin-top: 24px;
     }
 
     .card {
+      position: relative;
       background: #F8F4ED;
       border: 1px solid var(--beige);
-      padding: 27px;
-      transition: transform .2s;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(24px);
+      transition: transform .45s var(--ease-out), box-shadow .35s ease, opacity .6s var(--ease-out);
     }
 
+    .card.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
 
-/* PROJECT INDEX */
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 36px rgba(59, 23, 32, 0.12);
+    }
 
-.cards {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-  margin-top: 45px;
-}
+    .card-image {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #E4D9CD;
+    }
 
-.card {
-  position: relative;
-  background: #F8F4ED;
-  border: 1px solid var(--beige);
-  overflow: hidden;
-  transition: transform .35s ease, box-shadow .35s ease;
-}
+    .card-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .7s var(--ease-out);
+    }
 
-.card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 16px 35px #3B172015;
-}
+    .card:hover .card-image img {
+      transform: scale(1.06);
+    }
 
-.card-image {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  background: #E4D9CD;
-}
+    .card-image-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      padding: 20px;
+      background: linear-gradient(135deg, #EFE5D8 0%, #DFCFC0 100%);
+      color: var(--wine);
+      text-align: center;
+    }
 
-.card-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: transform .7s ease;
-}
+    .card-image-placeholder .num {
+      font: bold 34px Georgia, serif;
+      letter-spacing: 3px;
+    }
 
-.card:hover .card-image img {
-  transform: scale(1.06);
-}
+    .card-image-placeholder .tag {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--rose);
+    }
 
-.card-image-placeholder {
-  width: 100%;
-  height: 100%;
-  display: grid;
-  place-items: center;
-  color: var(--rose);
-  font: 24px Georgia, serif;
-}
+    .card-body {
+      padding: 25px 27px 28px;
+    }
 
-.card-body {
-  padding: 25px 27px 28px;
-}
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
 
-.card-meta {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 15px;
-}
+    .card-number {
+      color: var(--rose);
+      font: bold 11px Arial, sans-serif;
+      letter-spacing: 2px;
+    }
 
-.card-number {
-  color: var(--rose);
-  font: bold 11px Arial, sans-serif;
-  letter-spacing: 2px;
-}
+    .card small {
+      color: var(--rose);
+      font: 11px Arial, sans-serif;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
 
-.card small {
-  color: var(--rose);
-  font: 11px Arial, sans-serif;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
+    .card h3 {
+      color: var(--deep);
+      font: normal 24px/1.3 Georgia, serif;
+      margin: 0 0 12px;
+    }
 
-.card h3 {
-  color: var(--deep);
-  font: normal 25px/1.3 Georgia, serif;
-  margin: 0 0 12px;
-}
+    .card p {
+      color: #655B55;
+      font: 13px/1.8 Arial, sans-serif;
+    }
 
-.card p {
-  color: #655B55;
-  font: 13px/1.8 Arial, sans-serif;
-}
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-top: 22px;
+      padding-top: 15px;
+      border-top: 1px solid var(--beige);
+    }
 
-.card-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  margin-top: 22px;
-  padding-top: 15px;
-  border-top: 1px solid var(--beige);
-}
+    /* PROJECT COMPLETION TRACKER */
+    .card-progress {
+      flex: 1;
+    }
 
- 
-/* PROJECT COMPLETION TRACKER */
+    .progress-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
 
-.card-progress {
-  margin-top: 18px;
-  padding-top: 15px;
-  border-top: 1px solid var(--beige);
-}
+    .progress-label {
+      color: #766A62;
+      font: 10px Arial, sans-serif;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
 
-.progress-info {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 9px;
-}
+    .progress-value {
+      color: var(--wine);
+      font: bold 12px Arial, sans-serif;
+    }
 
-.progress-label {
-  color: #766A62;
-  font: 10px Arial, sans-serif;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
+    .progress-track {
+      height: 5px;
+      width: 100%;
+      background: #E5DAD0;
+      overflow: hidden;
+    }
 
-.progress-value {
-  color: var(--wine);
-  font: bold 12px Arial, sans-serif;
-}
+    .progress-fill {
+      height: 100%;
+      background: var(--wine);
+      transition: width .8s var(--ease-out);
+    }
 
-.progress-track {
-  height: 5px;
-  width: 100%;
-  background: #E5DAD0;
-  overflow: hidden;
-}
-
-.progress-fill {
-  height: 100%;
-  background: var(--wine);
-  transition: width .5s ease;
-}
-
-.progress-detail {
-  margin-top: 8px;
-  color: #766A62;
-  font: 11px/1.6 Arial, sans-serif;
-}
-   
-.card-status {
-  color: #766A62;
-  font: 10px Arial, sans-serif;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
-
-.detail {
-  display: inline-block;
-  margin: 0;
-  padding: 8px 0;
-  border: 0;
-  background: transparent;
-  color: var(--wine);
-  cursor: pointer;
-  font: bold 12px Arial, sans-serif;
-}
-
-.detail:hover {
-  color: var(--rose);
-}
-
-@media(max-width: 750px) {
-  .cards {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-
-  .card-body {
-    padding: 21px;
-  }
-}
-
+    .progress-detail {
+      margin-top: 7px;
+      color: #766A62;
+      font: 11px/1.5 Arial, sans-serif;
+    }
 
     .detail {
       display: inline-block;
-      margin-top: 22px;
-      padding: 10px 0;
-      border: 0;
-      border-top: 1px solid var(--beige);
+      padding: 9px 14px;
+      border: 1px solid var(--wine);
       background: transparent;
       color: var(--wine);
       cursor: pointer;
-      font: 12px Arial, sans-serif;
+      font: bold 12px Arial, sans-serif;
+      white-space: nowrap;
+      transition: all .22s var(--ease-out);
     }
 
+    .detail:hover {
+      background: var(--wine);
+      color: var(--ivory);
+    }
+
+    /* DIALOG — HỒ SƠ CHI TIẾT */
     dialog {
-      width: min(760px, 90%);
-      max-height: 85vh;
+      width: min(920px, 92%);
+      max-height: 88vh;
       margin: auto;
-      padding: 35px;
+      padding: 42px;
       border: 1px solid var(--beige);
       background: var(--ivory);
       color: var(--ink);
       overflow-y: auto;
+      opacity: 0;
+      transform: translateY(16px) scale(.98);
+      transition: opacity .3s var(--ease-out), transform .3s var(--ease-out);
     }
 
-    dialog::backdrop { background: #211116B8; }
+    dialog[open] {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
 
-    dialog h2 { font-size: 30px; }
+    dialog::backdrop {
+      background: rgba(33, 17, 22, 0.72);
+      backdrop-filter: blur(3px);
+    }
+
+    dialog h2 {
+      font: normal clamp(27px, 4vw, 38px) Georgia, serif;
+      line-height: 1.3;
+      margin-bottom: 12px;
+    }
 
     dialog p {
       white-space: pre-wrap;
       font: 14px/1.8 Arial, sans-serif;
-      margin: 18px 0;
+      margin: 14px 0;
     }
 
-    .detail-image {
-      display: block;
-      width: 100%;
-      height: auto;
-      margin: 16px 0;
+    .detail-section {
+      padding: 24px 0;
+      border-top: 1px solid var(--beige);
+    }
+
+    .detail-section h3 {
+      color: var(--wine);
+      font: normal 22px Georgia, serif;
+      margin-bottom: 14px;
+    }
+
+    .detail-section-label {
+      color: var(--rose);
+      font: bold 10px Arial, sans-serif;
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+    }
+
+    .detail-tool,
+    .detail-step {
+      background: #F8F4ED;
       border: 1px solid var(--beige);
+      padding: 18px;
+      margin: 12px 0;
+    }
+
+    .detail-tool h4,
+    .detail-step h4 {
+      color: var(--deep);
+      font: bold 15px Arial, sans-serif;
+      margin-bottom: 6px;
+    }
+
+    .detail-step-number {
+      color: var(--rose);
+      font: bold 11px Arial, sans-serif;
+      letter-spacing: 2px;
+      margin-bottom: 6px;
+    }
+
+    /* Infographic inside Dialog */
+    .info-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 12.5px;
+    }
+    .info-table th, .info-table td {
+      border: 1px solid var(--beige);
+      padding: 9px 11px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .info-table th {
+      background: var(--wine);
+      color: var(--ivory);
+      font-weight: bold;
+    }
+    .info-table tr:nth-child(even) td { background: #F8F4ED; }
+
+    .badge-tier {
+      display: inline-block;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: bold;
+      border-radius: 2px;
+    }
+    .tier-very-high { background: #D9EFE6; color: var(--sage); }
+    .tier-high { background: #E3ECF6; color: var(--slate); }
+    .tier-mid { background: #F9EED9; color: #8A5B0B; }
+    .tier-low { background: #F7DFDE; color: #9A2B26; }
+
+    .infographic-cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .infographic-card {
+      background: #F8F4ED;
+      border: 1px solid var(--beige);
+      padding: 14px;
+    }
+    .infographic-card strong {
+      display: block;
+      color: var(--wine);
+      margin-bottom: 4px;
+      font-size: 13px;
+    }
+
+    .detail-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .detail-gallery img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border: 1px solid var(--beige);
+    }
+
+    .detail-reference {
+      display: block;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--beige);
+      color: var(--wine);
+      font: 13px/1.6 Arial, sans-serif;
+      overflow-wrap: anywhere;
     }
 
     .attachment-list {
       display: grid;
       gap: 10px;
-      margin: 20px 0;
+      margin: 14px 0;
     }
 
     .attachment-link {
@@ -487,130 +781,16 @@ h1 {
       border: 1px solid var(--beige);
       color: var(--wine);
       font: 13px Arial, sans-serif;
-      overflow-wrap: anywhere;
     }
 
-    .attachment-link:hover {
-      background: var(--wine);
-      color: var(--ivory);
-    }
-
-/* PROJECT DETAIL — HỒ SƠ CHI TIẾT */
-
-dialog {
-  width: min(900px, 92%);
-  max-height: 88vh;
-  padding: 42px;
-}
-
-dialog h2 {
-  font: normal clamp(27px, 4vw, 38px) Georgia, serif;
-  line-height: 1.3;
-  margin-bottom: 12px;
-}
-
-.detail-subtitle {
-  color: var(--rose);
-  font: bold 11px Arial, sans-serif;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  margin-bottom: 30px;
-}
-
-.detail-section {
-  padding: 25px 0;
-  border-top: 1px solid var(--beige);
-}
-
-.detail-section h3 {
-  color: var(--wine);
-  font: normal 23px Georgia, serif;
-  margin-bottom: 14px;
-}
-
-.detail-section p {
-  color: #655B55;
-  font: 14px/1.9 Arial, sans-serif;
-  white-space: pre-wrap;
-  margin: 8px 0;
-}
-
-.detail-tool,
-.detail-step {
-  background: #F8F4ED;
-  border: 1px solid var(--beige);
-  padding: 20px;
-  margin: 14px 0;
-}
-
-.detail-tool h4,
-.detail-step h4 {
-  color: var(--deep);
-  font: bold 15px Arial, sans-serif;
-  margin-bottom: 8px;
-}
-
-.detail-step-number {
-  color: var(--rose);
-  font: bold 11px Arial, sans-serif;
-  letter-spacing: 2px;
-  margin-bottom: 8px;
-}
-
-.detail-gallery {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  margin-top: 15px;
-}
-
-.detail-gallery img {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  border: 1px solid var(--beige);
-}
-
-.detail-reference {
-  display: block;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--beige);
-  color: var(--wine);
-  font: 13px/1.6 Arial, sans-serif;
-  overflow-wrap: anywhere;
-}
-
-.detail-reference:hover {
-  color: var(--rose);
-}
-
-.detail-section-label {
-  color: var(--rose);
-  font: bold 10px Arial, sans-serif;
-  letter-spacing: 2px;
-  margin-bottom: 8px;
-}
-
-@media(max-width: 650px) {
-  dialog {
-    padding: 24px;
-  }
-
-  .detail-gallery {
-    grid-template-columns: 1fr;
-  }
-
-  .detail-tool,
-  .detail-step {
-    padding: 15px;
-  }
-}
     .close {
       background: var(--wine);
       color: white;
       border: 0;
-      padding: 10px 18px;
+      padding: 11px 22px;
       cursor: pointer;
+      margin-top: 12px;
+      font-size: 13px;
     }
 
     footer {
@@ -624,71 +804,125 @@ dialog h2 {
       gap: 12px;
     }
 
-    @media(max-width: 650px) {
-      header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 18px;
-     }
-      nav { flex-wrap: wrap; gap: 16px; }
-     .hero {
-        min-height: auto;
-        padding: 65px 8%;
-        grid-template-columns: 1fr;
-        gap: 35px;
-     }
+    @media(max-width: 900px) {
+      .infographic-grid { grid-template-columns: 1fr; }
+    }
 
-      .hero-image {
-        height: 300px;
-     }
-      .section { padding: 60px 8%; }
-     }
+    @media(max-width: 750px) {
+      .cards { grid-template-columns: 1fr; gap: 20px; }
+      .card-body { padding: 21px; }
+      .card-footer { flex-direction: column; align-items: stretch; }
+      .infographic-cards { grid-template-columns: 1fr; }
+    }
+
+    @media(max-width: 650px) {
+      header { flex-direction: column; align-items: flex-start; gap: 16px; }
+      nav { flex-wrap: wrap; gap: 16px; }
+      .hero { min-height: auto; padding: 65px 8%; grid-template-columns: 1fr; gap: 35px; }
+      .hero-image { height: 320px; }
+      .carousel-slide { left: 13%; width: 74%; height: 75%; top: 8%; }
+      .section, .infographic-band { padding: 60px 8%; }
+      dialog { padding: 24px; }
+      .detail-gallery { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 
 <body>
-  <header>
+  <div class="scroll-progress" id="scroll-progress"></div>
+
+  <header id="site-header">
     <a class="logo" href="index.html">26000346</a>
     <nav>
       <a href="index.html#about">Giới thiệu</a>
-      <a href="projects.html">Dự án</a>
+      <a href="#infographic-overview">Infographic</a>
+      <a href="#coursework-section">Dự án</a>
       <a href="index.html#reflection">Tổng kết</a>
     </nav>
   </header>
 
   <main>
-<section class="hero">
-  <div class="hero-content">
-    <div class="eyebrow">Hồ sơ học tập · VNU1001</div>
+    <section class="hero">
+      <div class="hero-content">
+        <div class="eyebrow">Hồ sơ học tập · VNU1001</div>
+        <h1>Dự án<br>&amp; sản phẩm.</h1>
+        <p>
+          Tổng hợp 6 bài tập học phần của Phan Như Thảo (K71A5 - Khoa học dữ liệu),
+          tích hợp infographic trực quan, phân tích phương pháp và minh chứng thực hành.
+        </p>
+        <div class="hero-stats">
+          <span class="stat-pill">6 / 6 Bài tập hoàn thiện</span>
+          <span class="stat-pill">Infographic tương tác</span>
+          <span class="stat-pill">3D Carousel &amp; Motion</span>
+        </div>
+      </div>
 
-    <h1>Dự án<br>& sản phẩm.</h1>
+      <div class="hero-image" id="hero-carousel">
+        <div class="carousel-stage" id="carousel-stage"></div>
+        <div class="carousel-controls">
+          <button type="button" id="carousel-prev" aria-label="Ảnh trước">‹</button>
+          <span class="carousel-counter" id="carousel-counter">01 / 06</span>
+          <button type="button" id="carousel-next" aria-label="Ảnh tiếp theo">›</button>
+        </div>
+      </div>
+    </section>
 
-    <p>
-      Tổng hợp các bài tập học phần, quá trình thực hiện
-      và những sản phẩm được hoàn thành trong hành trình học tập.
-    </p>
-  </div>
+    <!-- INFOGRAPHIC TỔNG QUAN -->
+    <section class="infographic-band" id="infographic-overview">
+      <div class="section-label">/ Infographic trực quan</div>
+      <h2>Bức tranh năng lực qua 6 bài tập.</h2>
+      <p class="intro">
+        Trích xuất nhanh độ tin cậy nguồn học thuật (Bài 2), quy trình sáng tạo AI đa công cụ (Bài 5)
+        và nguyên tắc AI có trách nhiệm (Bài 6). Nhấp vào từng dự án bên dưới để mở hồ sơ chi tiết.
+      </p>
 
+      <div class="infographic-grid" id="infographic-panels">
+        <article class="info-panel">
+          <h3>Độ tin cậy nguồn học thuật (Bài 2)</h3>
+          <p style="font-size:12.5px;color:#655B55;">15 tài liệu được chấm thang 10 (TC1–TC5):</p>
+          <div class="bar-row">
+            <div class="bar-head"><span>Rất cao (9–10đ)</span><span>3 nguồn</span></div>
+            <div class="bar-track"><div class="bar-fill" data-width="20%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-head"><span>Cao (7–8đ)</span><span>9 nguồn</span></div>
+            <div class="bar-track"><div class="bar-fill" data-width="60%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-head"><span>Trung bình (4–6đ)</span><span>2 nguồn</span></div>
+            <div class="bar-track"><div class="bar-fill" data-width="14%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-head"><span>Thấp (0–3đ)</span><span>1 nguồn</span></div>
+            <div class="bar-track"><div class="bar-fill" data-width="7%"></div></div>
+          </div>
+        </article>
 
-  <div class="hero-image" id="hero-carousel">
-    <div class="carousel-stage" id="carousel-stage"></div>
+        <article class="info-panel">
+          <h3>Chuỗi sáng tạo AI &amp; C.A.R.E. (Bài 3 &amp; 5)</h3>
+          <div class="pipeline-steps">
+            <div class="pipeline-node"><strong>01</strong><span>Gemini: Dàn ý &amp; Việt hóa ngữ cảnh (~70% giữ lại)</span></div>
+            <div class="pipeline-node"><strong>02</strong><span>MS Designer: Nhân vật &amp; icon flat vector (~75%)</span></div>
+            <div class="pipeline-node"><strong>03</strong><span>Canva AI: Tách nền &amp; lưới 12 cột Z-pattern (~55%)</span></div>
+          </div>
+        </article>
 
-    <div class="carousel-controls">
-      <button type="button" id="carousel-prev" aria-label="Ảnh trước">‹</button>
-      <span class="carousel-counter" id="carousel-counter">01 / 06</span>
-      <button type="button" id="carousel-next" aria-label="Ảnh tiếp theo">›</button>
-    </div>
-  </div>
+        <article class="info-panel">
+          <h3>AI có trách nhiệm · VNU-HUS (Bài 6)</h3>
+          <div class="ethics-mini">
+            <div class="ethics-box do"><strong>✓ Nên làm</strong>Hỏi hiểu khái niệm, gợi ý dàn ý, rà soát diễn đạt.</div>
+            <div class="ethics-box dont"><strong>✕ Không nên</strong>Nhờ làm bài hộ, tin ngay khi chưa kiểm chứng.</div>
+            <div class="ethics-box note"><strong>Thông điệp:</strong> AI là công cụ hỗ trợ — tư duy độc lập &amp; trách nhiệm thuộc về sinh viên.</div>
+          </div>
+        </article>
+      </div>
+    </section>
 
-
-</section>
-
-    <section class="section">
+    <section class="section" id="coursework-section">
       <div class="section-label">/ Lưu trữ học tập</div>
       <h2>Các bài tập học phần.</h2>
       <p class="intro">
-        Mỗi bài tập là một cơ hội để vận dụng kiến thức,
-        thực hành kỹ năng số và phát triển khả năng học tập độc lập.
+        Mỗi bài tập là một cơ hội để vận dụng kiến thức, thực hành kỹ năng số và phát triển khả năng học tập độc lập.
       </p>
 
       <div class="filters" id="filters">
@@ -701,169 +935,373 @@ dialog h2 {
 
   <footer>
     <span>© 2026 - Hồ sơ học tập cá nhân</span>
-    <span>Thiết kế và phát triển bởi Thảo</span>
+    <span>Thiết kế và phát triển bởi Thảo · MSSV 26000346</span>
   </footer>
 
   <dialog id="detail-dialog">
     <h2 id="dialog-title"></h2>
     <p id="dialog-content"></p>
     <div id="dialog-media"></div>
-    <button class="close" onclick="document.getElementById('detail-dialog').close()">Đóng</button>
+    <button class="close" type="button" onclick="document.getElementById('detail-dialog').close()">Đóng</button>
   </dialog>
 
   <script>
-    
-let coursework = [];
-let currentFilter = "all";
+    const FALLBACK_COURSEWORK = [
+      {
+        id: "bai-1",
+        subject: "Kỹ năng số cơ bản",
+        title: "Bài 1: Thao tác cơ bản với tệp tin và thư mục",
+        summary: "Thiết lập cấu trúc thư mục ThucHanh_PhanNhuThao trên ổ E:, thực hành tạo, đổi tên, sao chép, di chuyển, xóa và khôi phục tệp tin trên File Explorer.",
+        objective: "Làm chủ thao tác quản lý tệp và thư mục có hệ thống, áp dụng quy tắc đặt tên rõ ràng.",
+        requirements: "Trình bày cấu trúc thư mục tối ưu và quy tắc đặt tên tệp đã thiết lập, kèm ảnh chụp minh họa.",
+        tools: [
+          { name: "Windows File Explorer", purpose: "Quản lý ổ đĩa, thư mục và tệp tin", reason: "Công cụ mặc định, trực quan và hỗ trợ đầy đủ thao tác/phím tắt." }
+        ],
+        steps: [
+          { step_title: "Tạo thư mục gốc & thư mục con", description: "Tạo ThucHanh_PhanNhuThao trong New Volume (E:), sau đó tạo thư mục con TaiLieu.", outcome: "Cây thư mục phân cấp rõ ràng." },
+          { step_title: "Tạo, đổi tên, sao chép & di chuyển", description: "Tạo GhiChu.txt → đổi thành GhiChuQuanTrong.txt, sao chép sang TaiLieu, tạo DiChuyen.txt và di chuyển sang TaiLieu.", outcome: "Kiểm soát phiên bản và vị trí tệp chính xác." },
+          { step_title: "Xóa thường, xóa vĩnh viễn & khôi phục", description: "Kiểm tra Thùng rác, khôi phục tệp khi cần và phân biệt xóa tạm thời với xóa vĩnh viễn.", outcome: "Giảm rủi ro mất dữ liệu." }
+        ],
+        result: "Hoàn thiện bộ minh chứng 12 bước thao tác tệp/thư mục trên Windows 11.",
+        evaluation: {
+          achievements: "Nắm vững quy trình quản lý tệp an toàn và có thể khôi phục.",
+          strengths: "Ảnh chụp từng bước đầy đủ, dễ đối chiếu.",
+          limitations: "Tệp thực hành còn ở dạng .txt dung lượng 0 KB.",
+          improvements: "Bổ sung sơ đồ cây thư mục dạng sơ đồ khối (infographic) và quy ước đặt tên chuẩn cho dự án lớn."
+        },
+        infographic: {
+          type: "workflow",
+          items: [
+            { title: "Cấu trúc chuẩn", text: "E:\\ThucHanh_PhanNhuThao\\TaiLieu" },
+            { title: "Quy ước tệp", text: "GhiChuQuanTrong.txt · DiChuyen.txt" },
+            { title: "An toàn dữ liệu", text: "Recycle Bin (Restore) vs Shift+Delete" },
+            { title: "Phím tắt cốt lõi", text: "F2 đổi tên · Ctrl+C/X/V · Ctrl+Z" }
+          ]
+        }
+      },
+      {
+        id: "bai-2",
+        subject: "Nghiên cứu & Đánh giá thông tin",
+        title: "Bài 2: Tìm kiếm và đánh giá thông tin học thuật",
+        summary: "Báo cáo đánh giá 15 tài liệu về xử lý dữ liệu mất cân bằng trong dự báo khách hàng rời bỏ (churn), chấm điểm TC1–TC5 và cảnh báo rò rỉ dữ liệu.",
+        objective: "Xây dựng quy trình tìm kiếm có hệ thống và xếp hạng độ tin cậy nguồn học thuật (2002–2026).",
+        requirements: "Trình bày kết quả tìm kiếm học thuật bằng toán tử nâng cao và bảng đánh giá nguồn tin đã thực hiện.",
+        tools: [
+          { name: "CSDL & Tạp chí học thuật", purpose: "IEEE, Springer, JAIR, JMLR, TEM Journal", reason: "Nguồn bình duyệt có thông tin thư mục kiểm chứng được." },
+          { name: "Thang chấm TC1–TC5", purpose: "Đánh giá 0–2 điểm/tiêu chí (tối đa 10)", reason: "Chuẩn hóa mức Rất cao, Cao, Trung bình, Thấp." }
+        ],
+        steps: [
+          { step_title: "Xác định câu hỏi & phạm vi", description: "Tập trung dữ liệu bảng, phân loại nhị phân, 3 câu hỏi về kỹ thuật, hiệu quả và sai sót phương pháp luận.", outcome: "Phạm vi rõ ràng, loại trừ nguồn thiếu kiểm chứng." },
+          { step_title: "Đối chiếu nguồn & chấm điểm", description: "Mở trang gốc của 15 tài liệu (10 bài báo, 2 sách, 3 nguồn mở).", outcome: "3 nguồn đạt Rất cao (9/10), 9 Cao, 2 Trung bình, 1 Thấp." }
+        ],
+        result: "Kết luận 3 nguyên tắc: gắn kết luận với bộ dữ liệu/thước đo; resampling chỉ trên tập train; ưu tiên PR-AUC và F1.",
+        evaluation: {
+          achievements: "Phát hiện rủi ro rò rỉ dữ liệu khi oversampling trước cross-validation (Demircioğlu, 2024).",
+          strengths: "Bảng xếp hạng minh bạch và trích dẫn Harvard đầy đủ.",
+          limitations: "Số lượt trích dẫn cần đối chiếu lại trực tiếp trên Google Scholar.",
+          improvements: "Tái lập thí nghiệm trên IBM Telco bằng imbalanced-learn."
+        },
+        infographic: {
+          type: "reliability-table",
+          rows: [
+            { source: "Haddadi et al. (2024)", group: "CSDL học thuật", score: "9/10", tier: "Rất cao", cls: "tier-very-high" },
+            { source: "Saito & Rehmsmeier (2015)", group: "CSDL học thuật", score: "9/10", tier: "Rất cao", cls: "tier-very-high" },
+            { source: "Chawla et al. (2002)", group: "Tạp chí", score: "9/10", tier: "Rất cao", cls: "tier-very-high" },
+            { source: "Ong et al. (2024)", group: "Tạp chí", score: "7/10", tier: "Cao", cls: "tier-high" },
+            { source: "Google for Developers (2025)", group: "Nguồn mở", score: "5/10", tier: "Trung bình", cls: "tier-mid" },
+            { source: "Sun (2025), Medium", group: "Nguồn mở", score: "2/10", tier: "Thấp", cls: "tier-low" }
+          ]
+        }
+      },
+      {
+        id: "bai-3",
+        subject: "Prompt Engineering & AI",
+        title: "Bài 3: Viết Prompt hiệu quả cho các tác vụ học tập",
+        summary: "So sánh 3 cấp độ prompt (cơ bản, cải tiến, nâng cao) cho tóm tắt biến đổi khí hậu, giải thích Blockchain và bộ câu hỏi AI trong Y tế theo thang Bloom.",
+        objective: "Chứng minh tác động của Role Prompting, Chain-of-Thought và ràng buộc định dạng lên chất lượng đầu ra.",
+        requirements: "Trình bày sự so sánh giữa Prompt ban đầu và Prompt cải tiến cùng kết quả đầu ra từ AI.",
+        tools: [
+          { name: "Gemini (Pro & Flash)", purpose: "Thử nghiệm 3 tác vụ x 3 mức prompt", reason: "Đánh giá trực quan độ chính xác, sắc thái và cấu trúc." },
+          { name: "Khung C.A.R.E.", purpose: "Context · Action · Restrict · Evaluate", reason: "Chuẩn hóa cách viết prompt học thuật." }
+        ],
+        steps: [
+          { step_title: "Tác vụ 1: Tóm tắt học thuật", description: "Từ đoạn văn 300 từ sang cấu trúc 3 phần và bản tóm tắt có kiểm soát số từ + từ khóa.", outcome: "Tăng độ chính xác số liệu định lượng." },
+          { step_title: "Tác vụ 2 & 3: Feynman & Thang Bloom", description: "Ẩn dụ cuốn sổ tay chung cho Blockchain; bảng Markdown 4 mức Bloom cho AI trong Y tế.", outcome: "Đạt tính ứng dụng cao cho giảng dạy/ôn tập." }
+        ],
+        result: "Bộ tiêu chí so sánh 3 tác vụ và cẩm nang mẹo Reverse Prompting / Devil's Advocate.",
+        evaluation: {
+          achievements: "Ràng buộc cấu trúc giảm rõ rệt diễn giải lan man.",
+          strengths: "Có ảnh chụp đối chứng thực tế từng phiên bản.",
+          limitations: "Cần kiểm chứng lại số liệu/trích dẫn do AI sinh.",
+          improvements: "Thêm bộ mẫu prompt tái sử dụng theo từng môn học."
+        },
+        infographic: {
+          type: "care-cards",
+          items: [
+            { title: "C — Context", text: "Xác định vai trò chuyên gia, đối tượng người đọc và mục tiêu." },
+            { title: "A — Action", text: "Dùng động từ rõ ràng: trích xuất, đối chiếu, lập bảng." },
+            { title: "R — Restrict", text: "Giới hạn độ dài, ngữ điệu, định dạng Markdown/JSON." },
+            { title: "E — Evaluate", text: "Yêu cầu CoT từng bước, tự kiểm tra lỗi & rubric." }
+          ]
+        }
+      },
+      {
+        id: "bai-4",
+        subject: "Hợp tác trực tuyến",
+        title: "Bài 4: Sử dụng công cụ hợp tác trực tuyến cho dự án nhóm",
+        summary: "Báo cáo cá nhân 1 tuần trong dự án Cẩm nang Tân sinh viên thích nghi số & ATTT, phối hợp bộ 3 công cụ Trello, Google Docs và Google Drive.",
+        objective: "Quản lý nhiệm vụ, biên soạn cộng tác minh bạch và lưu trữ phiên bản khoa học.",
+        requirements: "Trình bày minh chứng về việc sử dụng công cụ quản lý dự án nhóm và cách thức phối hợp trực tuyến.",
+        tools: [
+          { name: "Trello", purpose: "Theo dõi thẻ Cần làm / Đang làm / Rà soát / Hoàn tất", reason: "Trực quan hóa deadline từng ngày." },
+          { name: "Google Docs", purpose: "Soạn thảo, Suggesting & Comment", reason: "Giữ lịch sử chỉnh sửa và lý do sửa." },
+          { name: "Google Drive", purpose: "Cây thư mục 01_AnToanThongTin & quy ước v1/v2", reason: "Đồng bộ và phân quyền chia sẻ." }
+        ],
+        steps: [
+          { step_title: "Ngày 1–2: Khởi tạo", description: "Lập bảng Trello và cây thư mục Drive.", outcome: "Hoàn thành đúng hạn." },
+          { step_title: "Ngày 3–7: Biên soạn & chốt bản", description: "Viết mục 2FA/mật khẩu/link giả mạo, rà soát bằng Suggesting, chuẩn hóa tên tệp.", outcome: "Bản thảo minh bạch, dễ truy vết." }
+        ],
+        result: "Hoàn thành phần An toàn thông tin cơ bản kèm ảnh chụp minh chứng cả 3 công cụ.",
+        evaluation: {
+          achievements: "Tránh dồn việc cuối tuần nhờ chia thẻ 30–60 phút.",
+          strengths: "Quy tắc đặt tên phiên bản rõ ràng.",
+          limitations: "Trello miễn phí hạn chế tự động hóa; đổi font dễ lệch lề.",
+          improvements: "Thiết lập template chuẩn ngay từ đầu cho nhóm."
+        },
+        infographic: {
+          type: "workflow",
+          items: [
+            { title: "Ngày 1–2", text: "Trello board + cây thư mục Drive" },
+            { title: "Ngày 3–4", text: "Biên soạn ATTT + Suggesting/Comment" },
+            { title: "Ngày 5–7", text: "Chuẩn hóa v1/v2 + chốt minh chứng" },
+            { title: "Bài học", text: "Chia nhỏ thẻ 30–60 phút để tránh trễ hạn" }
+          ]
+        }
+      },
+      {
+        id: "bai-5",
+        subject: "Sáng tạo nội dung AI",
+        title: "Bài 5: Sử dụng AI tạo sinh để hỗ trợ sáng tạo nội dung",
+        summary: "Thiết kế Infographic '5 Bước Nhận Diện Và Phòng Tránh Tin Giả' (1080×1920, 9:16) kết hợp Gemini, Microsoft Designer và Canva AI.",
+        objective: "Chuyển từ sản xuất thủ công sang đồng sáng tạo & giám tuyển, giữ bản sắc thiết kế cá nhân.",
+        requirements: "Trưng bày sản phẩm nội dung số hoàn thiện (hình ảnh, video hoặc bài viết) được hỗ trợ bởi AI.",
+        tools: [
+          { name: "Google Gemini", purpose: "Dàn ý 5 bước & Việt hóa ví dụ lừa đảo", reason: "Rút ngắn thời gian khởi tạo nội dung." },
+          { name: "Microsoft Designer", purpose: "Nhân vật sinh viên & bộ icon flat vector", reason: "Tạo tài nguyên minh họa nhanh." },
+          { name: "Canva AI", purpose: "Tách nền, mở rộng khung & lưới 12 cột", reason: "Hoàn thiện bố cục Z-pattern." }
+        ],
+        steps: [
+          { step_title: "Giai đoạn 1: Nội dung", description: "Tinh chỉnh prompt để rút gọn giải thích dưới 18 từ và gắn bối cảnh Việt Nam.", outcome: "Thông điệp 30 giây dễ đọc." },
+          { step_title: "Giai đoạn 2–3: Đồ họa & dàn trang", description: "Tạo nhân vật/icon, loại bỏ mẫu rập khuôn, tự thiết kế lưới 12 cột.", outcome: "Tỷ lệ đóng góp cá nhân ~70%." }
+        ],
+        result: "Nhật ký prompt, bảng so sánh 3 công cụ và phân tích đạo đức bản quyền/ảo giác AI.",
+        evaluation: {
+          achievements: "Giữ quyền kiểm soát thẩm mỹ và tính xác thực thông tin.",
+          strengths: "Đánh giá trung thực mức giữ lại nguyên bản (55–75%).",
+          limitations: "MS Designer khó đồng nhất nét vẽ 5 icon liên tiếp.",
+          improvements: "Xuất file ảnh Infographic hoàn chỉnh 1080×1920 để nhúng trực tiếp."
+        },
+        infographic: {
+          type: "care-cards",
+          items: [
+            { title: "Gemini (~70% giữ lại)", text: "Dàn ý & Việt hóa cảnh báo tin giả." },
+            { title: "MS Designer (~75%)", text: "Nhân vật & icon tông navy – vàng." },
+            { title: "Canva AI (~55%)", text: "Tách nền & lưới 12 cột Z-pattern." },
+            { title: "Đạo đức AI", text: "Công khai hỗ trợ AI & kiểm chứng nguồn." }
+          ]
+        }
+      },
+      {
+        id: "bai-6",
+        subject: "Liêm chính & Đạo đức AI",
+        title: "Bài 6: Sử dụng AI có trách nhiệm trong học tập và nghiên cứu",
+        summary: "Phân tích chính sách AI tại ĐHQGHN/VNU-HUS, ranh giới hỗ trợ hợp lý vs gian lận, xây dựng 6 nguyên tắc cá nhân và infographic tổng kết.",
+        objective: "Thực hành liêm chính học thuật, bảo mật dữ liệu và minh bạch khi sử dụng AI.",
+        requirements: "Trình bày bộ nguyên tắc cá nhân về sử dụng AI có trách nhiệm dựa trên các nghiên cứu đã thực hiện.",
+        tools: [
+          { name: "Chính sách VNU-HUS / ĐHQGHN", purpose: "Khung liêm chính học thuật & chuyển đổi số", reason: "Định hướng chuẩn mực cho sinh viên KHTN." },
+          { name: "Infographic tổng kết", purpose: "Trực quan hóa Nên làm / Không nên / Minh bạch", reason: "Dễ ghi nhớ và áp dụng hằng ngày." }
+        ],
+        steps: [
+          { step_title: "Tổng hợp định hướng & thử nghiệm", description: "Dùng AI gợi ý khung bài và từ khóa về chuyển đổi số, tự viết và kiểm chứng.", outcome: "Khai báo rõ phần có hỗ trợ AI." },
+          { step_title: "Thiết lập 6 nguyên tắc cá nhân", description: "Hỏi để hiểu, kiểm chứng, minh bạch, bảo vệ dữ liệu, giữ tiếng nói cá nhân, rèn kỹ năng cốt lõi.", outcome: "Khung hành động bền vững." }
+        ],
+        result: "Báo cáo hoàn chỉnh kèm infographic 'Sử dụng AI có trách nhiệm trong học thuật'.",
+        evaluation: {
+          achievements: "Phân định rõ ràng giữa đồng hành học tập và gian lận.",
+          strengths: "Infographic ngắn gọn, dễ áp dụng.",
+          limitations: "Cần cập nhật theo quy định riêng của từng học phần.",
+          improvements: "Áp dụng checklist khai báo AI ở mọi bài tiểu luận."
+        },
+        images: ["image_554527.jpg"],
+        infographic: {
+          type: "ethics-grid",
+          items: [
+            { title: "01 Nên làm", text: "Hỏi hiểu khái niệm · Gợi ý dàn ý · Góp ý diễn đạt" },
+            { title: "02 Không nên làm", text: "Nhờ làm bài hộ · Tin ngay chưa kiểm chứng" },
+            { title: "03 Minh bạch & An toàn", text: "Khai báo đúng quy định · Không đưa dữ liệu mật" },
+            { title: "04 Thông điệp", text: "AI hỗ trợ — tư duy độc lập & trách nhiệm thuộc về bạn" }
+          ]
+        }
+      }
+    ];
 
-let carouselItems = [];
-let carouselIndex = 0;
+    let coursework = [];
+    let currentFilter = "all";
+    let carouselItems = [];
+    let carouselIndex = 0;
+    let autoPlayTimer = null;
 
-function initCarousel() {
-  const stage = document.getElementById("carousel-stage");
-  if (!stage) return;
+    /* Scroll progress & sticky header */
+    window.addEventListener("scroll", () => {
+      const doc = document.documentElement;
+      const max = doc.scrollHeight - doc.clientHeight;
+      const pct = max > 0 ? (doc.scrollTop / max) * 100 : 0;
+      document.getElementById("scroll-progress").style.width = `${pct}%`;
+      document.getElementById("site-header").classList.toggle("is-scrolled", window.scrollY > 24);
+    }, { passive: true });
 
-  // Lấy tối đa 6 bài tập đầu tiên
-  carouselItems = coursework.slice(0, 6);
-  carouselIndex = 0;
-  stage.replaceChildren();
+    /* Animate infographic bars when visible */
+    const barObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.querySelectorAll(".bar-fill").forEach(bar => {
+            bar.style.width = bar.dataset.width || "0%";
+          });
+          barObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.25 });
 
-  carouselItems.forEach((item, index) => {
-    const slide = document.createElement("div");
-    slide.className = "carousel-slide";
+    const infoPanels = document.getElementById("infographic-panels");
+    if (infoPanels) barObserver.observe(infoPanels);
 
-    if (item.images && item.images[0]) {
-      const img = document.createElement("img");
-      img.src = item.images[0];
-      img.alt = item.title || "Ảnh minh họa bài tập";
-      slide.appendChild(img);
-    } else {
-      const placeholder = document.createElement("div");
-      placeholder.className = "carousel-placeholder";
-      placeholder.textContent = item.title || "Bài tập học phần";
-      slide.appendChild(placeholder);
-    }
+    /* Card reveal observer */
+    const cardObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry, idx) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add("is-visible"), idx * 70);
+          cardObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
 
-    slide.addEventListener("click", () => {
-      if (index === carouselIndex) {
-        showDetail(item);
-      } else {
-        carouselIndex = index;
+    /* 3D Carousel */
+    function initCarousel() {
+      const stage = document.getElementById("carousel-stage");
+      if (!stage) return;
+
+      carouselItems = coursework.slice(0, 6);
+      carouselIndex = 0;
+      stage.replaceChildren();
+
+      carouselItems.forEach((item, index) => {
+        const slide = document.createElement("div");
+        slide.className = "carousel-slide";
+
+        if (item.images && item.images[0]) {
+          const img = document.createElement("img");
+          img.src = item.images[0];
+          img.alt = item.title || "Ảnh minh họa bài tập";
+          slide.appendChild(img);
+        } else {
+          const placeholder = document.createElement("div");
+          placeholder.className = "carousel-placeholder";
+          placeholder.innerHTML = `<small>BÀI ${String(index + 1).padStart(2, "0")}</small><span>${item.title}</span>`;
+          slide.appendChild(placeholder);
+        }
+
+        slide.addEventListener("click", () => {
+          if (index === carouselIndex) showDetail(item);
+          else { carouselIndex = index; updateCarousel(); }
+        });
+
+        stage.appendChild(slide);
+      });
+
+      document.getElementById("carousel-prev").onclick = () => {
+        carouselIndex = (carouselIndex - 1 + carouselItems.length) % carouselItems.length;
         updateCarousel();
-      }
-    });
+      };
 
-    stage.appendChild(slide);
-  });
+      document.getElementById("carousel-next").onclick = () => {
+        carouselIndex = (carouselIndex + 1) % carouselItems.length;
+        updateCarousel();
+      };
 
-  document.getElementById("carousel-prev").onclick = () => {
-    carouselIndex =
-      (carouselIndex - 1 + carouselItems.length) % carouselItems.length;
-    updateCarousel();
-  };
-
-  document.getElementById("carousel-next").onclick = () => {
-    carouselIndex =
-      (carouselIndex + 1) % carouselItems.length;
-    updateCarousel();
-  };
-
-  updateCarousel();
-}
-
-function updateCarousel() {
-  const slides = document.querySelectorAll(".carousel-slide");
-  const total = carouselItems.length;
-
-  slides.forEach((slide, index) => {
-    let offset = index - carouselIndex;
-
-    if (offset > total / 2) offset -= total;
-    if (offset < -total / 2) offset += total;
-
-    const distance = Math.abs(offset);
-    const scales = [1, 0.78, 0.58];
-
-    if (distance > 2) {
-      slide.style.opacity = "0";
-      slide.style.pointerEvents = "none";
-      slide.style.zIndex = "0";
-    } else {
-      slide.style.opacity = distance === 0 ? "1" : "0.65";
-      slide.style.pointerEvents = "auto";
-      slide.style.zIndex = String(10 - distance);
-
-      slide.style.transform = `
-        translateX(${offset * 73}%)
-        scale(${scales[distance]})
-        rotateY(${offset * -15}deg)
-      `;
+      updateCarousel();
+      startAutoPlay();
     }
 
-    slide.classList.toggle("is-center", offset === 0);
-  });
+    function startAutoPlay() {
+      clearInterval(autoPlayTimer);
+      autoPlayTimer = setInterval(() => {
+        if (!carouselItems.length) return;
+        carouselIndex = (carouselIndex + 1) % carouselItems.length;
+        updateCarousel();
+      }, 4500);
+    }
 
-  const counter = document.getElementById("carousel-counter");
-  if (counter) {
-    counter.textContent =
-      `${String(carouselIndex + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
-  }
-}
+    function updateCarousel() {
+      const slides = document.querySelectorAll(".carousel-slide");
+      const total = carouselItems.length;
 
-// Hỗ trợ vuốt ngang trên điện thoại
-let carouselTouchStart = 0;
+      slides.forEach((slide, index) => {
+        let offset = index - carouselIndex;
+        if (offset > total / 2) offset -= total;
+        if (offset < -total / 2) offset += total;
 
-document.getElementById("hero-carousel").addEventListener(
-  "touchstart",
-  event => {
-    carouselTouchStart = event.changedTouches[0].screenX;
-  },
-  { passive: true }
-);
+        const distance = Math.abs(offset);
+        const scales = [1, 0.78, 0.58];
 
-document.getElementById("hero-carousel").addEventListener(
-  "touchend",
-  event => {
-    const difference =
-      event.changedTouches[0].screenX - carouselTouchStart;
+        if (distance > 2) {
+          slide.style.opacity = "0";
+          slide.style.pointerEvents = "none";
+          slide.style.zIndex = "0";
+        } else {
+          slide.style.opacity = distance === 0 ? "1" : "0.65";
+          slide.style.pointerEvents = "auto";
+          slide.style.zIndex = String(10 - distance);
+          slide.style.transform = `translateX(${offset * 73}%) scale(${scales[distance]}) rotateY(${offset * -15}deg)`;
+        }
+        slide.classList.toggle("is-center", offset === 0);
+      });
 
-    if (Math.abs(difference) > 45) {
-      if (difference < 0) {
-        document.getElementById("carousel-next").click();
-      } else {
-        document.getElementById("carousel-prev").click();
+      const counter = document.getElementById("carousel-counter");
+      if (counter && total) {
+        counter.textContent = `${String(carouselIndex + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
       }
     }
-  },
-  { passive: true }
-);
+
+    let carouselTouchStart = 0;
+    const heroCarousel = document.getElementById("hero-carousel");
+    heroCarousel.addEventListener("touchstart", e => {
+      carouselTouchStart = e.changedTouches[0].screenX;
+    }, { passive: true });
+    heroCarousel.addEventListener("touchend", e => {
+      const diff = e.changedTouches[0].screenX - carouselTouchStart;
+      if (Math.abs(diff) > 45) {
+        document.getElementById(diff < 0 ? "carousel-next" : "carousel-prev").click();
+      }
+    }, { passive: true });
 
     async function loadData() {
       try {
         const response = await fetch("./data/coursework.json");
-
-        if (!response.ok) {
-          throw new Error("Không thể tải dữ liệu bài tập.");
-        }
-
+        if (!response.ok) throw new Error("Fallback to embedded coursework.");
         const data = await response.json();
-        coursework = Array.isArray(data) ? data : (data.coursework || []);
-
-        renderFilters();
-        renderCoursework();
-        initCarousel();
-      } catch (error) {
-        document.getElementById("coursework-list").textContent =
-          "Chưa thể tải dữ liệu bài tập. Vui lòng thử lại sau.";
-        console.error(error);
+        const parsed = Array.isArray(data) ? data : (data.coursework || []);
+        coursework = parsed.length ? parsed : FALLBACK_COURSEWORK;
+      } catch {
+        coursework = FALLBACK_COURSEWORK;
       }
+      renderFilters();
+      renderCoursework();
+      initCarousel();
     }
 
     function renderFilters() {
-      const subjects = [...new Set(
-        coursework.map(item => item.subject).filter(Boolean)
-      )];
-
+      const subjects = [...new Set(coursework.map(item => item.subject).filter(Boolean))];
       const container = document.getElementById("filters");
       container.replaceChildren();
 
@@ -884,486 +1322,216 @@ document.getElementById("hero-carousel").addEventListener(
       container.querySelectorAll("button").forEach(button => {
         button.addEventListener("click", () => {
           currentFilter = button.dataset.filter;
-
-          container.querySelectorAll("button").forEach(item => {
-            item.classList.toggle("active", item === button);
-          });
-
+          container.querySelectorAll("button").forEach(item => item.classList.toggle("active", item === button));
           renderCoursework();
         });
       });
     }
 
+    function getProjectProgress(item) {
+      const evaluation = item.evaluation || {};
+      const hasStepImages = Array.isArray(item.steps) && item.steps.some(s => Array.isArray(s.images) && s.images.length > 0);
+      const hasImages = (Array.isArray(item.images) && item.images.length > 0) || hasStepImages;
+      const hasAttachments = Array.isArray(item.attachments) && item.attachments.some(f => f.file);
+      const hasReferences = Array.isArray(item.references) && item.references.some(r => r.title && r.url);
 
-function getProjectProgress(item) {
-  const evaluation = item.evaluation || {};
+      const checks = [
+        Boolean((item.objective && item.objective.trim()) || (item.requirements && item.requirements.trim())),
+        Array.isArray(item.tools) && item.tools.some(t => t.name && t.purpose),
+        Array.isArray(item.steps) && item.steps.some(s => s.step_title && s.description),
+        Boolean((item.result && item.result.trim()) || hasAttachments),
+        Boolean(evaluation.achievements || evaluation.strengths || evaluation.limitations || evaluation.improvements),
+        hasImages || hasAttachments || hasReferences || Boolean(item.infographic)
+      ];
 
-  const hasStepImages = Array.isArray(item.steps) &&
-    item.steps.some(step =>
-      Array.isArray(step.images) && step.images.length > 0
-    );
-
-  const hasImages =
-    (Array.isArray(item.images) && item.images.length > 0) ||
-    hasStepImages;
-
-  const hasAttachments =
-    Array.isArray(item.attachments) &&
-    item.attachments.some(file => file.file);
-
-  const hasReferences =
-    Array.isArray(item.references) &&
-    item.references.some(reference => reference.title && reference.url);
-
-  const checks = [
-    Boolean(
-      (item.objective && item.objective.trim()) ||
-      (item.requirements && item.requirements.trim())
-    ),
-
-    Array.isArray(item.tools) &&
-      item.tools.some(tool => tool.name && tool.purpose),
-
-    Array.isArray(item.steps) &&
-      item.steps.some(step =>
-        step.step_title && step.description
-      ),
-
-    Boolean(
-      (item.result && item.result.trim()) ||
-      hasAttachments
-    ),
-
-    Boolean(
-      evaluation.achievements ||
-      evaluation.strengths ||
-      evaluation.limitations ||
-      evaluation.improvements
-    ),
-
-    hasImages || hasAttachments || hasReferences
-  ];
-
-  const completed = checks.filter(Boolean).length;
-
-  return {
-    completed,
-    total: checks.length,
-    percentage: Math.round(completed / checks.length * 100)
-  };
-}
-
-function renderCoursework() {
-  const container = document.getElementById("coursework-list");
-  container.replaceChildren();
-
-  const items = coursework.filter(item =>
-    currentFilter === "all" || item.subject === currentFilter
-  );
-
-  items.forEach(item => {
-    const originalIndex = coursework.indexOf(item);
-    const number = String(originalIndex + 1).padStart(2, "0");
-
-    const card = document.createElement("article");
-    card.className = "card";
-
-    // Tìm ảnh đại diện:
-    // Ưu tiên ảnh tổng hợp, nếu không có thì lấy ảnh ở bước đầu tiên.
-    let coverImage = "";
-
-    if (Array.isArray(item.images) && item.images.length) {
-      const firstImage = item.images[0];
-      coverImage = typeof firstImage === "string"
-        ? firstImage
-        : firstImage?.image || "";
+      const completed = checks.filter(Boolean).length;
+      return { completed, total: checks.length, percentage: Math.round(completed / checks.length * 100) };
     }
 
-    if (!coverImage && Array.isArray(item.steps)) {
-      for (const step of item.steps) {
-        if (Array.isArray(step.images) && step.images.length) {
-          const firstImage = step.images[0];
-          coverImage = typeof firstImage === "string"
-            ? firstImage
-            : firstImage?.image || "";
-          if (coverImage) break;
+    function renderCoursework() {
+      const container = document.getElementById("coursework-list");
+      container.replaceChildren();
+
+      const items = coursework.filter(item => currentFilter === "all" || item.subject === currentFilter);
+
+      items.forEach(item => {
+        const originalIndex = coursework.indexOf(item);
+        const number = String(originalIndex + 1).padStart(2, "0");
+
+        const card = document.createElement("article");
+        card.className = "card";
+
+        let coverImage = "";
+        if (Array.isArray(item.images) && item.images.length) {
+          coverImage = typeof item.images[0] === "string" ? item.images[0] : (item.images[0]?.image || "");
         }
-      }
+
+        const imageArea = document.createElement("div");
+        imageArea.className = "card-image";
+
+        if (coverImage) {
+          const img = document.createElement("img");
+          img.src = coverImage;
+          img.alt = item.title || "Ảnh minh chứng bài tập";
+          img.loading = "lazy";
+          img.onerror = () => {
+            imageArea.innerHTML = `<div class="card-image-placeholder"><div class="num">${number}</div><div class="tag">${item.subject || "Hồ sơ"}</div></div>`;
+          };
+          imageArea.appendChild(img);
+        } else {
+          imageArea.innerHTML = `<div class="card-image-placeholder"><div class="num">${number}</div><div class="tag">${item.subject || "Hồ sơ"}</div></div>`;
+        }
+
+        const body = document.createElement("div");
+        body.className = "card-body";
+
+        const meta = document.createElement("div");
+        meta.className = "card-meta";
+        meta.innerHTML = `<span class="card-number">PROJECT / ${number}</span><small>${item.subject || "Bài tập học phần"}</small>`;
+
+        const title = document.createElement("h3");
+        title.textContent = item.title || "Chưa có tiêu đề";
+
+        const summary = document.createElement("p");
+        summary.textContent = item.summary || "";
+
+        const progress = getProjectProgress(item);
+        const footer = document.createElement("div");
+        footer.className = "card-footer";
+        footer.innerHTML = `
+          <div class="card-progress">
+            <div class="progress-info">
+              <span class="progress-label">Độ đầy đủ hồ sơ</span>
+              <span class="progress-value">${progress.completed}/${progress.total}</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width:${progress.percentage}%"></div></div>
+            <div class="progress-detail">Đã hoàn thiện ${progress.percentage}% các nhóm nội dung</div>
+          </div>
+        `;
+
+        const detail = document.createElement("button");
+        detail.className = "detail";
+        detail.type = "button";
+        detail.textContent = "Khám phá hồ sơ ↗";
+        detail.addEventListener("click", () => showDetail(item));
+
+        footer.appendChild(detail);
+        body.append(meta, title, summary, footer);
+        card.append(imageArea, body);
+        container.appendChild(card);
+        cardObserver.observe(card);
+      });
+
+      if (!items.length) container.textContent = "Chưa có bài tập nào.";
     }
 
-    // Khu vực ảnh
-    const imageArea = document.createElement("div");
-    imageArea.className = "card-image";
+    function showDetail(item) {
+      const dialog = document.getElementById("detail-dialog");
+      const title = document.getElementById("dialog-title");
+      const content = document.getElementById("dialog-content");
+      const media = document.getElementById("dialog-media");
 
-    if (coverImage) {
-      const img = document.createElement("img");
-      img.src = coverImage;
-      img.alt = item.title || "Ảnh minh chứng bài tập";
-      img.loading = "lazy";
-      imageArea.appendChild(img);
-    } else {
-      const placeholder = document.createElement("div");
-      placeholder.className = "card-image-placeholder";
-      placeholder.textContent = number;
-      imageArea.appendChild(placeholder);
-    }
+      title.textContent = item.title || "Bài tập học phần";
+      content.textContent = item.summary || "";
+      media.replaceChildren();
 
-    // Nội dung thẻ
-    const body = document.createElement("div");
-    body.className = "card-body";
-
-    const meta = document.createElement("div");
-    meta.className = "card-meta";
-
-    const cardNumber = document.createElement("span");
-    cardNumber.className = "card-number";
-    cardNumber.textContent = "PROJECT / " + number;
-
-    const subject = document.createElement("small");
-    subject.textContent = item.subject || "Bài tập học phần";
-
-    meta.append(cardNumber, subject);
-
-    const title = document.createElement("h3");
-    title.textContent = item.title || "Chưa có tiêu đề";
-
-    const summary = document.createElement("p");
-    summary.textContent = item.summary || "";
-
-    const footer = document.createElement("div");
-    footer.className = "card-footer";
-
-
-    const progress = getProjectProgress(item);
-
-    const progressBox = document.createElement("div");
-    progressBox.className = "card-progress";
-
-    const progressInfo = document.createElement("div");
-    progressInfo.className = "progress-info";
-
-    const progressLabel = document.createElement("span");
-    progressLabel.className = "progress-label";
-    progressLabel.textContent = "Độ đầy đủ hồ sơ";
-
-    const progressValue = document.createElement("span");
-    progressValue.className = "progress-value";
-    progressValue.textContent = `${progress.completed}/${progress.total}`;
-
-    progressInfo.append(progressLabel, progressValue);
-
-    const track = document.createElement("div");
-    track.className = "progress-track";
-
-    const fill = document.createElement("div");
-    fill.className = "progress-fill";
-    fill.style.width = `${progress.percentage}%`;
-
-    track.appendChild(fill);
-
-    const progressDetail = document.createElement("div");
-    progressDetail.className = "progress-detail";
-    progressDetail.textContent =
-       `Đã hoàn thiện ${progress.percentage}% các nhóm nội dung`;
-
-    progressBox.append(progressInfo, track, progressDetail);
-
-    const detail = document.createElement("button");
-    detail.className = "detail";
-    detail.textContent = "Khám phá hồ sơ ↗";
-    detail.addEventListener("click", () => showDetail(item));
-
-    footer.append(progressBox, detail);
-
-    body.append(meta, title, summary, footer);
-    card.append(imageArea, body);
-
-    container.appendChild(card);
-  });
-
-  if (!items.length) {
-    container.textContent = "Chưa có bài tập nào.";
-  }
-}
-
-function showDetail(item) {
-  const dialog = document.getElementById("detail-dialog");
-  const title = document.getElementById("dialog-title");
-  const content = document.getElementById("dialog-content");
-  const media = document.getElementById("dialog-media");
-
-  title.textContent = item.title || "Bài tập học phần";
-  content.textContent = item.content || item.summary || "";
-  media.replaceChildren();
-
-  // Hàm tạo một khu vực nội dung
-  function addSection(label, heading, text) {
-    if (!text || !String(text).trim()) return;
-
-    const section = document.createElement("section");
-    section.className = "detail-section";
-
-    const small = document.createElement("div");
-    small.className = "detail-section-label";
-    small.textContent = label;
-
-    const h3 = document.createElement("h3");
-    h3.textContent = heading;
-
-    const p = document.createElement("p");
-    p.textContent = text;
-
-    section.append(small, h3, p);
-    media.appendChild(section);
-  }
-
-  // Hàm tạo thư viện ảnh
-  function addGallery(images, parent) {
-    if (!Array.isArray(images) || !images.length) return;
-
-    const gallery = document.createElement("div");
-    gallery.className = "detail-gallery";
-
-    images.forEach(imagePath => {
-      if (!imagePath) return;
-
-      const img = document.createElement("img");
-      img.src = imagePath;
-      img.alt = item.title || "Ảnh minh chứng";
-      img.loading = "lazy";
-
-      gallery.appendChild(img);
-    });
-
-    if (gallery.children.length) {
-      parent.appendChild(gallery);
-    }
-  }
-
-  // 01 — MỤC TIÊU VÀ YÊU CẦU
-  addSection(
-    "01 / OBJECTIVE",
-    "Mục tiêu thực hiện",
-    item.objective
-  );
-
-  addSection(
-    "02 / REQUIREMENTS",
-    "Yêu cầu nhiệm vụ",
-    item.requirements
-  );
-
-  // 03 — CÔNG CỤ SỬ DỤNG
-  if (Array.isArray(item.tools) && item.tools.length) {
-    const section = document.createElement("section");
-    section.className = "detail-section";
-
-    section.innerHTML = `
-      <div class="detail-section-label">03 / TOOLS & METHODS</div>
-      <h3>Công cụ và phương pháp</h3>
-    `;
-
-    item.tools.forEach(tool => {
-      if (!tool.name) return;
-
-      const box = document.createElement("div");
-      box.className = "detail-tool";
-
-      const h4 = document.createElement("h4");
-      h4.textContent = tool.name;
-      box.appendChild(h4);
-
-      if (tool.purpose) {
-        const purpose = document.createElement("p");
-        purpose.textContent = "Mục đích: " + tool.purpose;
-        box.appendChild(purpose);
+      function addSection(label, heading, text) {
+        if (!text || !String(text).trim()) return;
+        const section = document.createElement("section");
+        section.className = "detail-section";
+        section.innerHTML = `<div class="detail-section-label">${label}</div><h3>${heading}</h3><p></p>`;
+        section.querySelector("p").textContent = text;
+        media.appendChild(section);
       }
 
-      if (tool.reason) {
-        const reason = document.createElement("p");
-        reason.textContent = "Lý do lựa chọn: " + tool.reason;
-        box.appendChild(reason);
+      addSection("01 / OBJECTIVE", "Mục tiêu thực hiện", item.objective);
+      addSection("02 / REQUIREMENTS", "Yêu cầu nhiệm vụ", item.requirements);
+
+      if (item.infographic) {
+        const sec = document.createElement("section");
+        sec.className = "detail-section";
+        sec.innerHTML = `<div class="detail-section-label">INFOGRAPHIC</div><h3>Tóm tắt trực quan</h3>`;
+
+        if (item.infographic.type === "reliability-table") {
+          const rowsHtml = item.infographic.rows.map(r => `
+            <tr>
+              <td>${r.source}</td>
+              <td>${r.group}</td>
+              <td><strong>${r.score}</strong></td>
+              <td><span class="badge-tier ${r.cls}">${r.tier}</span></td>
+            </tr>
+          `).join("");
+          sec.innerHTML += `<table class="info-table"><thead><tr><th>Tài liệu</th><th>Nhóm</th><th>Điểm</th><th>Xếp hạng</th></tr></thead><tbody>${rowsHtml}</tbody></table>`;
+        } else {
+          const cardsHtml = item.infographic.items.map(c => `
+            <div class="infographic-card"><strong>${c.title}</strong><span>${c.text}</span></div>
+          `).join("");
+          sec.innerHTML += `<div class="infographic-cards">${cardsHtml}</div>`;
+        }
+        media.appendChild(sec);
       }
 
-      section.appendChild(box);
-    });
-
-    if (section.querySelector(".detail-tool")) {
-      media.appendChild(section);
-    }
-  }
-
-  // 04 — QUY TRÌNH THỰC HIỆN
-  if (Array.isArray(item.steps) && item.steps.length) {
-    const section = document.createElement("section");
-    section.className = "detail-section";
-
-    section.innerHTML = `
-      <div class="detail-section-label">04 / PROCESS</div>
-      <h3>Quá trình thực hiện</h3>
-    `;
-
-    item.steps.forEach((step, index) => {
-      const box = document.createElement("div");
-      box.className = "detail-step";
-
-      const number = document.createElement("div");
-      number.className = "detail-step-number";
-      number.textContent =
-        "STEP " + String(index + 1).padStart(2, "0");
-
-      const h4 = document.createElement("h4");
-      h4.textContent = step.step_title || "Bước thực hiện";
-
-      box.append(number, h4);
-
-      if (step.description) {
-        const description = document.createElement("p");
-        description.textContent = step.description;
-        box.appendChild(description);
+      if (Array.isArray(item.tools) && item.tools.length) {
+        const sec = document.createElement("section");
+        sec.className = "detail-section";
+        sec.innerHTML = `<div class="detail-section-label">03 / TOOLS</div><h3>Công cụ &amp; phương pháp</h3>`;
+        item.tools.forEach(t => {
+          const box = document.createElement("div");
+          box.className = "detail-tool";
+          box.innerHTML = `<h4>${t.name}</h4><p>Mục đích: ${t.purpose || ""}<br>Lý do: ${t.reason || ""}</p>`;
+          sec.appendChild(box);
+        });
+        media.appendChild(sec);
       }
 
-      if (step.outcome) {
-        const outcome = document.createElement("p");
-        outcome.textContent = "Kết quả: " + step.outcome;
-        box.appendChild(outcome);
+      if (Array.isArray(item.steps) && item.steps.length) {
+        const sec = document.createElement("section");
+        sec.className = "detail-section";
+        sec.innerHTML = `<div class="detail-section-label">04 / PROCESS</div><h3>Quá trình thực hiện</h3>`;
+        item.steps.forEach((s, i) => {
+          const box = document.createElement("div");
+          box.className = "detail-step";
+          box.innerHTML = `<div class="detail-step-number">STEP ${String(i + 1).padStart(2, "0")}</div><h4>${s.step_title}</h4><p>${s.description || ""}</p><p><strong>Kết quả:</strong> ${s.outcome || ""}</p>`;
+          sec.appendChild(box);
+        });
+        media.appendChild(sec);
       }
 
-      addGallery(step.images, box);
-      section.appendChild(box);
-    });
+      addSection("05 / RESULT", "Sản phẩm hoàn thiện", item.result);
 
-    media.appendChild(section);
-  }
-
-  // 05 — SẢN PHẨM HOÀN THIỆN
-  addSection(
-    "05 / FINAL PRODUCT",
-    "Sản phẩm hoàn thiện",
-    item.result
-  );
-
-  // 06 — PHÂN TÍCH VÀ ĐÁNH GIÁ
-  if (item.evaluation) {
-    const evaluation = item.evaluation;
-
-    const section = document.createElement("section");
-    section.className = "detail-section";
-
-    section.innerHTML = `
-      <div class="detail-section-label">06 / EVALUATION</div>
-      <h3>Phân tích và đánh giá</h3>
-    `;
-
-    const fields = [
-      ["Kết quả đạt được", evaluation.achievements],
-      ["Điểm nổi bật", evaluation.strengths],
-      ["Hạn chế và khó khăn", evaluation.limitations],
-      ["Hướng cải tiến", evaluation.improvements]
-    ];
-
-    fields.forEach(([heading, text]) => {
-      if (!text || !text.trim()) return;
-
-      const box = document.createElement("div");
-      const h4 = document.createElement("h4");
-      const p = document.createElement("p");
-
-      h4.textContent = heading;
-      p.textContent = text;
-
-      box.append(h4, p);
-      section.appendChild(box);
-    });
-
-    if (section.children.length > 2) {
-      media.appendChild(section);
-    }
-  }
-
-  // 07 — THƯ VIỆN ẢNH MINH CHỨNG
-  if (Array.isArray(item.images) && item.images.length) {
-    const section = document.createElement("section");
-    section.className = "detail-section";
-
-    section.innerHTML = `
-      <div class="detail-section-label">07 / EVIDENCE</div>
-      <h3>Thư viện ảnh minh chứng</h3>
-    `;
-
-    addGallery(item.images, section);
-    media.appendChild(section);
-  }
-
-  // 08 — FILE SẢN PHẨM VÀ TỆP ĐÍNH KÈM
-  if (Array.isArray(item.attachments) && item.attachments.length) {
-    const section = document.createElement("section");
-    section.className = "detail-section";
-
-    section.innerHTML = `
-      <div class="detail-section-label">08 / DELIVERABLES</div>
-      <h3>Sản phẩm và tài liệu</h3>
-    `;
-
-    const list = document.createElement("div");
-    list.className = "attachment-list";
-
-    item.attachments.forEach(attachment => {
-      if (!attachment.file) return;
-
-      const link = document.createElement("a");
-      link.href = attachment.file;
-      link.textContent = attachment.name || "Mở tệp đính kèm";
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.className = "attachment-link";
-
-      list.appendChild(link);
-    });
-
-    section.appendChild(list);
-
-    if (list.children.length) {
-      media.appendChild(section);
-    }
-  }
-
-  // 09 — TÀI LIỆU THAM KHẢO
-  if (Array.isArray(item.references) && item.references.length) {
-    const section = document.createElement("section");
-    section.className = "detail-section";
-
-    section.innerHTML = `
-      <div class="detail-section-label">09 / REFERENCES</div>
-      <h3>Tài liệu tham khảo</h3>
-    `;
-
-    item.references.forEach(reference => {
-      if (!reference.title || !reference.url) return;
-
-      const link = document.createElement("a");
-      link.className = "detail-reference";
-      link.href = reference.url;
-      link.textContent = reference.title;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-
-      section.appendChild(link);
-
-      if (reference.note) {
-        const note = document.createElement("p");
-        note.textContent = reference.note;
-        section.appendChild(note);
+      if (item.evaluation) {
+        const e = item.evaluation;
+        const sec = document.createElement("section");
+        sec.className = "detail-section";
+        sec.innerHTML = `
+          <div class="detail-section-label">06 / EVALUATION</div>
+          <h3>Phân tích &amp; đánh giá</h3>
+          <p><strong>Đạt được:</strong> ${e.achievements || ""}</p>
+          <p><strong>Điểm nổi bật:</strong> ${e.strengths || ""}</p>
+          <p><strong>Hạn chế:</strong> ${e.limitations || ""}</p>
+          <p><strong>Hướng cải tiến:</strong> ${e.improvements || ""}</p>
+        `;
+        media.appendChild(sec);
       }
-    });
 
-    if (section.querySelector("a")) {
-      media.appendChild(section);
+      if (Array.isArray(item.images) && item.images.length) {
+        const sec = document.createElement("section");
+        sec.className = "detail-section";
+        sec.innerHTML = `<div class="detail-section-label">07 / EVIDENCE</div><h3>Ảnh minh chứng</h3>`;
+        const gal = document.createElement("div");
+        gal.className = "detail-gallery";
+        item.images.forEach(src => {
+          const img = document.createElement("img");
+          img.src = src;
+          img.alt = item.title;
+          gal.appendChild(img);
+        });
+        sec.appendChild(gal);
+        media.appendChild(sec);
+      }
+
+      dialog.showModal();
     }
-  }
-
-  dialog.showModal();
-}
 
     loadData();
   </script>
