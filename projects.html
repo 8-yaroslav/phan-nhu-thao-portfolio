@@ -371,6 +371,33 @@
       opacity: 0;
       transform: translateY(16px) scale(.98);
       transition: opacity .3s var(--ease-out), transform .3s var(--ease-out);
+      position: relative;
+    }
+    .dialog-close-circle {
+      position: sticky;
+      top: 0;
+      float: right;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--beige);
+      background: var(--ivory);
+      color: var(--wine);
+      font-size: 24px;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      z-index: 10;
+      margin: -10px -10px 10px 14px;
+      transition: background .2s ease, color .2s ease, transform .2s ease, border-color .2s ease;
+    }
+
+    .dialog-close-circle:hover {
+      background: var(--wine);
+      color: var(--ivory);
+      border-color: var(--wine);
+      transform: scale(1.06);
     }
     dialog[open] { opacity: 1; transform: translateY(0) scale(1); }
     dialog::backdrop { background: rgba(33, 17, 22, 0.72); backdrop-filter: blur(3px); }
@@ -545,6 +572,7 @@
   </footer>
 
   <dialog id="detail-dialog">
+    <button class="dialog-close-circle" type="button" aria-label="Đóng hồ sơ" onclick="document.getElementById('detail-dialog').close()">&times;</button>
     <h2 id="dialog-title"></h2>
     <p id="dialog-content"></p>
     <div id="dialog-media"></div>
@@ -1165,6 +1193,7 @@
       }
 
       dialog.showModal();
+      dialog.scrollTop = 0;
     }
 
     loadData();
