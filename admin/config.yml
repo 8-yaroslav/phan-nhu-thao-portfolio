@@ -1,0 +1,113 @@
+backend:
+  name: turbo-github
+  turbo_site_id: d692f8ee-7996-4d54-ac09-cb0bc29c1fac
+  branch: main
+
+media_folder: "uploads"
+public_folder: "/phan-nhu-thao-portfolio/uploads"
+publish_mode: simple
+
+collections:
+  - name: "site"
+    label: "Thông tin website"
+    files:
+      - name: "site"
+        label: "Giới thiệu & Tổng kết"
+        file: "data/site.json"
+        format: json
+        fields:
+          - { label: "Giới thiệu", name: "about", widget: "text" }
+          - { label: "Tổng kết / Reflection", name: "reflection", widget: "text" }
+
+  - name: "coursework"
+    label: "Bài tập & sản phẩm học tập"
+    files:
+      - name: "coursework"
+        label: "Danh sách 6 bài tập"
+        file: "data/coursework.json"
+        format: json
+        fields:
+          - label: "Các bài tập"
+            name: "coursework"
+            widget: "list"
+            summary: "{{fields.title}}"
+            fields:
+              - { label: "Mã bài (ví dụ: bai-1)", name: "id", widget: "string" }
+              - { label: "Tham chiếu học phần", name: "module_ref", widget: "string", required: false }
+              - { label: "Chủ đề / Nhóm kỹ năng", name: "subject", widget: "string" }
+              - { label: "Tên bài tập", name: "title", widget: "string" }
+              - { label: "Tóm tắt", name: "summary", widget: "text" }
+              - label: "Điểm chính"
+                name: "highlights"
+                widget: "list"
+                required: false
+                field: { label: "Ý chính", name: "highlight", widget: "string" }
+              - { label: "Nội dung thực hiện", name: "content", widget: "text", required: false }
+              - { label: "Mục tiêu", name: "objective", widget: "text", required: false }
+              - { label: "Yêu cầu bài tập", name: "requirements", widget: "text", required: false }
+              - label: "Công cụ sử dụng"
+                name: "tools"
+                widget: "list"
+                required: false
+                fields:
+                  - { label: "Tên công cụ", name: "name", widget: "string" }
+                  - { label: "Mục đích sử dụng", name: "purpose", widget: "text" }
+                  - { label: "Lý do lựa chọn", name: "reason", widget: "text", required: false }
+              - label: "Quy trình thực hiện"
+                name: "steps"
+                widget: "list"
+                required: false
+                fields:
+                  - { label: "Tên bước / Giai đoạn", name: "step_title", widget: "string" }
+                  - { label: "Mô tả", name: "description", widget: "text" }
+                  - { label: "Kết quả của bước", name: "outcome", widget: "text", required: false }
+                  - label: "Ảnh của bước"
+                    name: "images"
+                    widget: "list"
+                    required: false
+                    field: { label: "Ảnh", name: "image", widget: "image" }
+              - { label: "Kết quả / Sản phẩm", name: "result", widget: "text", required: false }
+              - label: "Tự đánh giá"
+                name: "evaluation"
+                widget: "object"
+                required: false
+                fields:
+                  - { label: "Điểm đạt được", name: "achievements", widget: "text", required: false }
+                  - { label: "Điểm mạnh", name: "strengths", widget: "text", required: false }
+                  - { label: "Hạn chế", name: "limitations", widget: "text", required: false }
+                  - { label: "Hướng cải thiện", name: "improvements", widget: "text", required: false }
+              - label: "Ảnh minh chứng / Ảnh bìa"
+                name: "images"
+                widget: "list"
+                required: false
+                field: { label: "Ảnh", name: "image", widget: "image" }
+              - label: "Tệp sản phẩm đính kèm"
+                name: "attachments"
+                widget: "list"
+                required: false
+                fields:
+                  - { label: "Tên tệp", name: "name", widget: "string" }
+                  - { label: "Tệp", name: "file", widget: "file" }
+              - label: "Tóm tắt trực quan"
+                name: "infographic"
+                widget: "object"
+                required: false
+                fields:
+                  - { label: "Kiểu trình bày", name: "type", widget: "string", required: false }
+                  - label: "Các ô nội dung"
+                    name: "items"
+                    widget: "list"
+                    required: false
+                    fields:
+                      - { label: "Tiêu đề", name: "title", widget: "string" }
+                      - { label: "Nội dung", name: "text", widget: "text" }
+                  - label: "Các dòng bảng (nếu có)"
+                    name: "rows"
+                    widget: "list"
+                    required: false
+                    fields:
+                      - { label: "Nguồn", name: "source", widget: "string" }
+                      - { label: "Nhóm", name: "group", widget: "string", required: false }
+                      - { label: "Điểm", name: "score", widget: "string", required: false }
+                      - { label: "Mức đánh giá", name: "tier", widget: "string", required: false }
+                      - { label: "Lớp hiển thị", name: "cls", widget: "string", required: false }
