@@ -526,9 +526,9 @@
 
     <section class="section" id="coursework-section">
       <div class="section-label">/ Lưu trữ học tập</div>
-      <h2>Các bài tập học phần.</h2>
+      <h2>Các bài tập</h2>
       <p class="intro">
-        Mỗi module đã được hệ thống hóa từ bài 1 đến bài 6 kèm tóm tắt trích xuất trực tiếp trên thẻ và hồ sơ đầy đủ khi mở chi tiết.
+        Mỗi module đã được hệ thống hóa từ bài 1 đến bài 6, hồ sơ đầy đủ khi mở chi tiết.
       </p>
 
       <div class="filters" id="filters">
@@ -1019,7 +1019,7 @@
         const extract = document.createElement("div");
         extract.className = "card-extract";
         const bullets = (item.highlights || []).map(h => `<li>${h}</li>`).join("");
-        extract.innerHTML = `<div class="card-extract-title">Nội dung trích xuất &amp; tóm tắt</div><ul>${bullets}</ul>`;
+        extract.innerHTML = `<div class="card-extract-title">Tóm tắt</div><ul>${bullets}</ul>`;
 
         const progress = getProjectProgress(item);
         const footer = document.createElement("div");
