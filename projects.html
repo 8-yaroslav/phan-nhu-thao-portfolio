@@ -22,8 +22,12 @@
     body {
       background: var(--ivory);
       color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.7;
+    }
+
+    h1, h2, h3 {
       font-family: Georgia, "Times New Roman", serif;
-      line-height: 1.6;
     }
 
     a { color: inherit; text-decoration: none; }
@@ -51,32 +55,60 @@
 
     nav a:hover { color: var(--rose); }
 
-    .hero {
-      background: var(--wine);
-      color: var(--ivory);
-      padding: 100px 12%;
-    }
+.hero {
+  min-height: 570px;
+  padding: 80px 10%;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 55px;
+  background: var(--wine);
+  color: var(--ivory);
+}
 
-    .eyebrow {
-      color: var(--beige);
-      font: 17px Arial, sans-serif;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      margin-bottom: 20px;
-    }
+.hero-content {
+  max-width: 650px;
+}
 
-    h1 {
-      font-size: clamp(38px, 7vw, 82px);
-      font-weight: normal;
-      line-height: 1.2;
-    }
+.hero-image {
+  width: 100%;
+  height: 420px;
+  overflow: hidden;
+  border: 1px solid #D8C9B966;
+}
 
-    .hero p {
-      margin-top: 24px;
-      max-width: 550px;
-      font: 16px/1.8 Arial, sans-serif;
-      color: #E5D8CE;
-    }
+.hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .6s ease;
+}
+
+.hero-image:hover img {
+  transform: scale(1.04);
+}
+
+.eyebrow {
+  color: var(--beige);
+  font: bold 13px Arial, sans-serif;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 22px;
+}
+
+h1 {
+  font-size: clamp(42px, 6vw, 76px);
+  font-weight: normal;
+  line-height: 1.15;
+}
+
+.hero p {
+  margin-top: 25px;
+  max-width: 500px;
+  font: 15px/1.9 Arial, sans-serif;
+  color: #E5D8CE;
+}
 
     .section { padding: 75px 12%; }
 
@@ -240,11 +272,20 @@
         flex-direction: column;
         align-items: flex-start;
         gap: 18px;
-      }
+     }
       nav { flex-wrap: wrap; gap: 16px; }
-      .hero { padding: 75px 8%; }
+     .hero {
+        min-height: auto;
+        padding: 65px 8%;
+        grid-template-columns: 1fr;
+        gap: 35px;
+     }
+
+      .hero-image {
+        height: 300px;
+     }
       .section { padding: 60px 8%; }
-    }
+     }
   </style>
 </head>
 
@@ -259,14 +300,22 @@
   </header>
 
   <main>
-    <section class="hero">
-      <div class="eyebrow">Hồ sơ học tập · VNU1001</div>
-      <h1>Dự án<br>& sản phẩm.</h1>
-      <p>
-        Tổng hợp các bài tập học phần, quá trình thực hiện
-        và những sản phẩm được hoàn thành trong hành trình học tập.
-      </p>
-    </section>
+<section class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">Hồ sơ học tập · VNU1001</div>
+
+    <h1>Dự án<br>& sản phẩm.</h1>
+
+    <p>
+      Tổng hợp các bài tập học phần, quá trình thực hiện
+      và những sản phẩm được hoàn thành trong hành trình học tập.
+    </p>
+  </div>
+
+  <div class="hero-image">
+    <img src="./uploads/hero.jpg" alt="Không gian học tập và công nghệ">
+  </div>
+</section>
 
     <section class="section">
       <div class="section-label">/ Lưu trữ học tập</div>
