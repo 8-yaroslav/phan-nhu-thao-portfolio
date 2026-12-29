@@ -335,6 +335,116 @@ h1 {
       color: var(--ivory);
     }
 
+/* PROJECT DETAIL — HỒ SƠ CHI TIẾT */
+
+dialog {
+  width: min(900px, 92%);
+  max-height: 88vh;
+  padding: 42px;
+}
+
+dialog h2 {
+  font: normal clamp(27px, 4vw, 38px) Georgia, serif;
+  line-height: 1.3;
+  margin-bottom: 12px;
+}
+
+.detail-subtitle {
+  color: var(--rose);
+  font: bold 11px Arial, sans-serif;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 30px;
+}
+
+.detail-section {
+  padding: 25px 0;
+  border-top: 1px solid var(--beige);
+}
+
+.detail-section h3 {
+  color: var(--wine);
+  font: normal 23px Georgia, serif;
+  margin-bottom: 14px;
+}
+
+.detail-section p {
+  color: #655B55;
+  font: 14px/1.9 Arial, sans-serif;
+  white-space: pre-wrap;
+  margin: 8px 0;
+}
+
+.detail-tool,
+.detail-step {
+  background: #F8F4ED;
+  border: 1px solid var(--beige);
+  padding: 20px;
+  margin: 14px 0;
+}
+
+.detail-tool h4,
+.detail-step h4 {
+  color: var(--deep);
+  font: bold 15px Arial, sans-serif;
+  margin-bottom: 8px;
+}
+
+.detail-step-number {
+  color: var(--rose);
+  font: bold 11px Arial, sans-serif;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.detail-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.detail-gallery img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: 1px solid var(--beige);
+}
+
+.detail-reference {
+  display: block;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--beige);
+  color: var(--wine);
+  font: 13px/1.6 Arial, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.detail-reference:hover {
+  color: var(--rose);
+}
+
+.detail-section-label {
+  color: var(--rose);
+  font: bold 10px Arial, sans-serif;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+@media(max-width: 650px) {
+  dialog {
+    padding: 24px;
+  }
+
+  .detail-gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-tool,
+  .detail-step {
+    padding: 15px;
+  }
+}
     .close {
       background: var(--wine);
       color: white;
@@ -659,47 +769,285 @@ document.getElementById("hero-carousel").addEventListener(
       }
     }
 
-    function showDetail(item) {
-      document.getElementById("dialog-title").textContent = item.title || "";
-      document.getElementById("dialog-content").textContent =
-        item.content || item.summary || "Chưa có nội dung chi tiết.";
 
-      const media = document.getElementById("dialog-media");
-      media.replaceChildren();
+function showDetail(item) {
+  const dialog = document.getElementById("detail-dialog");
+  const title = document.getElementById("dialog-title");
+  const content = document.getElementById("dialog-content");
+  const media = document.getElementById("dialog-media");
 
-      if (Array.isArray(item.images)) {
-        item.images.forEach(imagePath => {
-          if (!imagePath) return;
+  title.textContent = item.title || "Bài tập học phần";
+  content.textContent = item.content || item.summary || "";
+  media.replaceChildren();
 
-          const img = document.createElement("img");
-          img.src = imagePath;
-          img.alt = item.title || "Ảnh minh chứng";
-          img.className = "detail-image";
-          media.appendChild(img);
-        });
-      }
+  // Hàm tạo một khu vực nội dung
+  function addSection(label, heading, text) {
+    if (!text || !String(text).trim()) return;
 
-      if (Array.isArray(item.attachments)) {
-        const list = document.createElement("div");
-        list.className = "attachment-list";
+    const section = document.createElement("section");
+    section.className = "detail-section";
 
-        item.attachments.forEach(attachment => {
-          if (!attachment.file) return;
+    const small = document.createElement("div");
+    small.className = "detail-section-label";
+    small.textContent = label;
 
-          const link = document.createElement("a");
-          link.href = attachment.file;
-          link.textContent = attachment.name || "Mở tệp đính kèm";
-          link.target = "_blank";
-          link.rel = "noopener noreferrer";
-          link.className = "attachment-link";
-          list.appendChild(link);
-        });
+    const h3 = document.createElement("h3");
+    h3.textContent = heading;
 
-        if (list.children.length) media.appendChild(list);
-      }
+    const p = document.createElement("p");
+    p.textContent = text;
 
-      document.getElementById("detail-dialog").showModal();
+    section.append(small, h3, p);
+    media.appendChild(section);
+  }
+
+  // Hàm tạo thư viện ảnh
+  function addGallery(images, parent) {
+    if (!Array.isArray(images) || !images.length) return;
+
+    const gallery = document.createElement("div");
+    gallery.className = "detail-gallery";
+
+    images.forEach(imagePath => {
+      if (!imagePath) return;
+
+      const img = document.createElement("img");
+      img.src = imagePath;
+      img.alt = item.title || "Ảnh minh chứng";
+      img.loading = "lazy";
+
+      gallery.appendChild(img);
+    });
+
+    if (gallery.children.length) {
+      parent.appendChild(gallery);
     }
+  }
+
+  // 01 — MỤC TIÊU VÀ YÊU CẦU
+  addSection(
+    "01 / OBJECTIVE",
+    "Mục tiêu thực hiện",
+    item.objective
+  );
+
+  addSection(
+    "02 / REQUIREMENTS",
+    "Yêu cầu nhiệm vụ",
+    item.requirements
+  );
+
+  // 03 — CÔNG CỤ SỬ DỤNG
+  if (Array.isArray(item.tools) && item.tools.length) {
+    const section = document.createElement("section");
+    section.className = "detail-section";
+
+    section.innerHTML = `
+      <div class="detail-section-label">03 / TOOLS & METHODS</div>
+      <h3>Công cụ và phương pháp</h3>
+    `;
+
+    item.tools.forEach(tool => {
+      if (!tool.name) return;
+
+      const box = document.createElement("div");
+      box.className = "detail-tool";
+
+      const h4 = document.createElement("h4");
+      h4.textContent = tool.name;
+      box.appendChild(h4);
+
+      if (tool.purpose) {
+        const purpose = document.createElement("p");
+        purpose.textContent = "Mục đích: " + tool.purpose;
+        box.appendChild(purpose);
+      }
+
+      if (tool.reason) {
+        const reason = document.createElement("p");
+        reason.textContent = "Lý do lựa chọn: " + tool.reason;
+        box.appendChild(reason);
+      }
+
+      section.appendChild(box);
+    });
+
+    if (section.querySelector(".detail-tool")) {
+      media.appendChild(section);
+    }
+  }
+
+  // 04 — QUY TRÌNH THỰC HIỆN
+  if (Array.isArray(item.steps) && item.steps.length) {
+    const section = document.createElement("section");
+    section.className = "detail-section";
+
+    section.innerHTML = `
+      <div class="detail-section-label">04 / PROCESS</div>
+      <h3>Quá trình thực hiện</h3>
+    `;
+
+    item.steps.forEach((step, index) => {
+      const box = document.createElement("div");
+      box.className = "detail-step";
+
+      const number = document.createElement("div");
+      number.className = "detail-step-number";
+      number.textContent =
+        "STEP " + String(index + 1).padStart(2, "0");
+
+      const h4 = document.createElement("h4");
+      h4.textContent = step.step_title || "Bước thực hiện";
+
+      box.append(number, h4);
+
+      if (step.description) {
+        const description = document.createElement("p");
+        description.textContent = step.description;
+        box.appendChild(description);
+      }
+
+      if (step.outcome) {
+        const outcome = document.createElement("p");
+        outcome.textContent = "Kết quả: " + step.outcome;
+        box.appendChild(outcome);
+      }
+
+      addGallery(step.images, box);
+      section.appendChild(box);
+    });
+
+    media.appendChild(section);
+  }
+
+  // 05 — SẢN PHẨM HOÀN THIỆN
+  addSection(
+    "05 / FINAL PRODUCT",
+    "Sản phẩm hoàn thiện",
+    item.result
+  );
+
+  // 06 — PHÂN TÍCH VÀ ĐÁNH GIÁ
+  if (item.evaluation) {
+    const evaluation = item.evaluation;
+
+    const section = document.createElement("section");
+    section.className = "detail-section";
+
+    section.innerHTML = `
+      <div class="detail-section-label">06 / EVALUATION</div>
+      <h3>Phân tích và đánh giá</h3>
+    `;
+
+    const fields = [
+      ["Kết quả đạt được", evaluation.achievements],
+      ["Điểm nổi bật", evaluation.strengths],
+      ["Hạn chế và khó khăn", evaluation.limitations],
+      ["Hướng cải tiến", evaluation.improvements]
+    ];
+
+    fields.forEach(([heading, text]) => {
+      if (!text || !text.trim()) return;
+
+      const box = document.createElement("div");
+      const h4 = document.createElement("h4");
+      const p = document.createElement("p");
+
+      h4.textContent = heading;
+      p.textContent = text;
+
+      box.append(h4, p);
+      section.appendChild(box);
+    });
+
+    if (section.children.length > 2) {
+      media.appendChild(section);
+    }
+  }
+
+  // 07 — THƯ VIỆN ẢNH MINH CHỨNG
+  if (Array.isArray(item.images) && item.images.length) {
+    const section = document.createElement("section");
+    section.className = "detail-section";
+
+    section.innerHTML = `
+      <div class="detail-section-label">07 / EVIDENCE</div>
+      <h3>Thư viện ảnh minh chứng</h3>
+    `;
+
+    addGallery(item.images, section);
+    media.appendChild(section);
+  }
+
+  // 08 — FILE SẢN PHẨM VÀ TỆP ĐÍNH KÈM
+  if (Array.isArray(item.attachments) && item.attachments.length) {
+    const section = document.createElement("section");
+    section.className = "detail-section";
+
+    section.innerHTML = `
+      <div class="detail-section-label">08 / DELIVERABLES</div>
+      <h3>Sản phẩm và tài liệu</h3>
+    `;
+
+    const list = document.createElement("div");
+    list.className = "attachment-list";
+
+    item.attachments.forEach(attachment => {
+      if (!attachment.file) return;
+
+      const link = document.createElement("a");
+      link.href = attachment.file;
+      link.textContent = attachment.name || "Mở tệp đính kèm";
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.className = "attachment-link";
+
+      list.appendChild(link);
+    });
+
+    section.appendChild(list);
+
+    if (list.children.length) {
+      media.appendChild(section);
+    }
+  }
+
+  // 09 — TÀI LIỆU THAM KHẢO
+  if (Array.isArray(item.references) && item.references.length) {
+    const section = document.createElement("section");
+    section.className = "detail-section";
+
+    section.innerHTML = `
+      <div class="detail-section-label">09 / REFERENCES</div>
+      <h3>Tài liệu tham khảo</h3>
+    `;
+
+    item.references.forEach(reference => {
+      if (!reference.title || !reference.url) return;
+
+      const link = document.createElement("a");
+      link.className = "detail-reference";
+      link.href = reference.url;
+      link.textContent = reference.title;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+
+      section.appendChild(link);
+
+      if (reference.note) {
+        const note = document.createElement("p");
+        note.textContent = reference.note;
+        section.appendChild(note);
+      }
+    });
+
+    if (section.querySelector("a")) {
+      media.appendChild(section);
+    }
+  }
+
+  dialog.showModal();
+}
 
     loadData();
   </script>
