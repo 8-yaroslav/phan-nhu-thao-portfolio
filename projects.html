@@ -18,6 +18,14 @@ dialog{width:min(980px,92vw);max-height:90vh;margin:auto;border:1px solid var(--
 @media(max-width:800px){.hero{grid-template-columns:1fr;padding:65px 8%;gap:20px}.carousel{height:330px}.section,.overview{padding:60px 8%}.overview-grid{grid-template-columns:1fr}.section-head{display:block}.stats{margin-top:22px}.cards{grid-template-columns:1fr}.detail-grid{grid-template-columns:1fr}.detail-box.full{grid-column:auto}}
 @media(max-width:560px){header{height:auto;min-height:65px;padding:14px 6%;align-items:flex-start;flex-direction:column;gap:10px}nav{gap:17px;flex-wrap:wrap;font-size:12px}.hero h1{font-size:43px}.carousel{height:285px}.section,.overview{padding:48px 6%}.gallery{grid-template-columns:1fr 1fr}.evaluation-grid,.infographic-list{grid-template-columns:1fr}footer{padding:22px 6%}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+  /* Toàn bộ trang dùng Arial, riêng tiêu đề chính giữ Georgia */
+body, body * {
+    font-family: Arial, Helvetica, sans-serif !important;
+}
+
+.hero h1 {
+    font-family: Georgia, "Times New Roman", serif !important;
+}
 </style>
 </head>
 <body>
