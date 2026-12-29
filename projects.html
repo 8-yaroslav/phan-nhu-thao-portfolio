@@ -352,6 +352,54 @@ h1 {
   border-top: 1px solid var(--beige);
 }
 
+ 
+/* PROJECT COMPLETION TRACKER */
+
+.card-progress {
+  margin-top: 18px;
+  padding-top: 15px;
+  border-top: 1px solid var(--beige);
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 9px;
+}
+
+.progress-label {
+  color: #766A62;
+  font: 10px Arial, sans-serif;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.progress-value {
+  color: var(--wine);
+  font: bold 12px Arial, sans-serif;
+}
+
+.progress-track {
+  height: 5px;
+  width: 100%;
+  background: #E5DAD0;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--wine);
+  transition: width .5s ease;
+}
+
+.progress-detail {
+  margin-top: 8px;
+  color: #766A62;
+  font: 11px/1.6 Arial, sans-serif;
+}
+   
 .card-status {
   color: #766A62;
   font: 10px Arial, sans-serif;
@@ -847,6 +895,64 @@ document.getElementById("hero-carousel").addEventListener(
     }
 
 
+function getProjectProgress(item) {
+  const evaluation = item.evaluation || {};
+
+  const hasStepImages = Array.isArray(item.steps) &&
+    item.steps.some(step =>
+      Array.isArray(step.images) && step.images.length > 0
+    );
+
+  const hasImages =
+    (Array.isArray(item.images) && item.images.length > 0) ||
+    hasStepImages;
+
+  const hasAttachments =
+    Array.isArray(item.attachments) &&
+    item.attachments.some(file => file.file);
+
+  const hasReferences =
+    Array.isArray(item.references) &&
+    item.references.some(reference => reference.title && reference.url);
+
+  const checks = [
+    Boolean(
+      (item.objective && item.objective.trim()) ||
+      (item.requirements && item.requirements.trim())
+    ),
+
+    Array.isArray(item.tools) &&
+      item.tools.some(tool => tool.name && tool.purpose),
+
+    Array.isArray(item.steps) &&
+      item.steps.some(step =>
+        step.step_title && step.description
+      ),
+
+    Boolean(
+      (item.result && item.result.trim()) ||
+      hasAttachments
+    ),
+
+    Boolean(
+      evaluation.achievements ||
+      evaluation.strengths ||
+      evaluation.limitations ||
+      evaluation.improvements
+    ),
+
+    hasImages || hasAttachments || hasReferences
+  ];
+
+  const completed = checks.filter(Boolean).length;
+
+  return {
+    completed,
+    total: checks.length,
+    percentage: Math.round(completed / checks.length * 100)
+  };
+}
+
 function renderCoursework() {
   const container = document.getElementById("coursework-list");
   container.replaceChildren();
@@ -927,16 +1033,48 @@ function renderCoursework() {
     const footer = document.createElement("div");
     footer.className = "card-footer";
 
-    const status = document.createElement("span");
-    status.className = "card-status";
-    status.textContent = "Hồ sơ học tập";
+
+    const progress = getProjectProgress(item);
+
+    const progressBox = document.createElement("div");
+    progressBox.className = "card-progress";
+
+    const progressInfo = document.createElement("div");
+    progressInfo.className = "progress-info";
+
+    const progressLabel = document.createElement("span");
+    progressLabel.className = "progress-label";
+    progressLabel.textContent = "Độ đầy đủ hồ sơ";
+
+    const progressValue = document.createElement("span");
+    progressValue.className = "progress-value";
+    progressValue.textContent = `${progress.completed}/${progress.total}`;
+
+    progressInfo.append(progressLabel, progressValue);
+
+    const track = document.createElement("div");
+    track.className = "progress-track";
+
+    const fill = document.createElement("div");
+    fill.className = "progress-fill";
+    fill.style.width = `${progress.percentage}%`;
+
+    track.appendChild(fill);
+
+    const progressDetail = document.createElement("div");
+    progressDetail.className = "progress-detail";
+    progressDetail.textContent =
+       `Đã hoàn thiện ${progress.percentage}% các nhóm nội dung`;
+
+    progressBox.append(progressInfo, track, progressDetail);
 
     const detail = document.createElement("button");
     detail.className = "detail";
     detail.textContent = "Khám phá hồ sơ ↗";
     detail.addEventListener("click", () => showDetail(item));
 
-    footer.append(status, detail);
+    footer.append(progressBox, detail);
+
     body.append(meta, title, summary, footer);
     card.append(imageArea, body);
 
