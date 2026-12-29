@@ -4,37 +4,49 @@
       "subject": "Module 01 · Digital Organization",
       "title": "Thao tác cơ bản với tệp tin và thư mục",
       "summary": "Thiết lập cấu trúc thư mục tối ưu và quy tắc đặt tên tệp tin, kèm minh chứng trực quan. cms test",
-      "content": "BÀI TẬP 1 — MỤC 1.4\n\n1. MỤC TIÊU\nTrình bày cấu trúc thư mục tối ưu và quy tắc đặt tên tệp đã thiết lập.\n\n2. NỘI DUNG THỰC HIỆN\n- Sơ đồ cấu trúc thư mục.\n- Quy tắc đặt tên tệp.\n- Nguyên tắc phân loại và lưu trữ dữ liệu.\n\n3. MINH CHỨNG\n[Thêm ảnh chụp cấu trúc thư mục tại đây]\n\n4. ĐÁNH GIÁ VÀ RÚT KINH NGHIỆM\n[Điền nội dung của bạn]"
+      "content": "BÀI TẬP 1 — MỤC 1.4\n\n1. MỤC TIÊU\nTrình bày cấu trúc thư mục tối ưu và quy tắc đặt tên tệp đã thiết lập.\n\n2. NỘI DUNG THỰC HIỆN\n- Sơ đồ cấu trúc thư mục.\n- Quy tắc đặt tên tệp.\n- Nguyên tắc phân loại và lưu trữ dữ liệu.\n\n3. MINH CHỨNG\n[Thêm ảnh chụp cấu trúc thư mục tại đây]\n\n4. ĐÁNH GIÁ VÀ RÚT KINH NGHIỆM\n[Điền nội dung của bạn]",
+      "logo": "/phan-nhu-thao-portfolio/uploads/—pngtree—folder-vector-icon_3725290.png",
+      "id": "bai-1"
     },
     {
       "subject": "Module 02 · Academic Research",
       "title": "Tìm kiếm và đánh giá thông tin học thuật",
       "summary": "Thực hành tìm kiếm bằng toán tử nâng cao và đánh giá độ tin cậy của các nguồn học thuật.",
-      "content": "BÀI TẬP 2 — MỤC 2.4\n\n1. MỤC TIÊU\nTìm kiếm và đánh giá thông tin học thuật có hệ thống.\n\n2. NỘI DUNG THỰC HIỆN\n- Các từ khóa tìm kiếm.\n- Toán tử tìm kiếm nâng cao.\n- Kết quả tìm kiếm.\n- Bảng đánh giá nguồn tin.\n\n3. MINH CHỨNG\n[Thêm ảnh chụp kết quả tìm kiếm và bảng đánh giá]\n\n4. ĐÁNH GIÁ VÀ RÚT KINH NGHIỆM\n[Điền nội dung của bạn]"
+      "content": "BÀI TẬP 2 — MỤC 2.4\n\n1. MỤC TIÊU\nTìm kiếm và đánh giá thông tin học thuật có hệ thống.\n\n2. NỘI DUNG THỰC HIỆN\n- Các từ khóa tìm kiếm.\n- Toán tử tìm kiếm nâng cao.\n- Kết quả tìm kiếm.\n- Bảng đánh giá nguồn tin.\n\n3. MINH CHỨNG\n[Thêm ảnh chụp kết quả tìm kiếm và bảng đánh giá]\n\n4. ĐÁNH GIÁ VÀ RÚT KINH NGHIỆM\n[Điền nội dung của bạn]",
+      "logo": "/phan-nhu-thao-portfolio/uploads/noun_searchbar_6727629_-700.png",
+      "id": "bai-2"
     },
     {
       "subject": "Module 03 · Prompt Engineering",
       "title": "Viết Prompt hiệu quả cho các tác vụ học tập",
       "summary": "So sánh Prompt ban đầu và Prompt cải tiến, phân tích sự khác biệt trong kết quả đầu ra của AI.",
-      "content": "BÀI TẬP 2 — MỤC 3.4\n\n1. MỤC TIÊU\nBiết cách xây dựng Prompt rõ ràng và phù hợp với tác vụ học tập.\n\n2. NỘI DUNG THỰC HIỆN\n- Tác vụ được lựa chọn.\n- Prompt ban đầu.\n- Hạn chế của Prompt ban đầu.\n- Prompt cải tiến.\n- So sánh kết quả đầu ra AI.\n\n3. MINH CHỨNG\n[Thêm ảnh chụp Prompt và kết quả AI]\n\n4. ĐÁNH GIÁ VÀ RÚT KINH NGHIỆM\n[Điền nội dung của bạn]"
+      "content": "BÀI TẬP 2 — MỤC 3.4\n\n1. MỤC TIÊU\nBiết cách xây dựng Prompt rõ ràng và phù hợp với tác vụ học tập.\n\n2. NỘI DUNG THỰC HIỆN\n- Tác vụ được lựa chọn.\n- Prompt ban đầu.\n- Hạn chế của Prompt ban đầu.\n- Prompt cải tiến.\n- So sánh kết quả đầu ra AI.\n\n3. MINH CHỨNG\n[Thêm ảnh chụp Prompt và kết quả AI]\n\n4. ĐÁNH GIÁ VÀ RÚT KINH NGHIỆM\n[Điền nội dung của bạn]",
+      "logo": "/phan-nhu-thao-portfolio/uploads/noun_prompt_8486884_-700.png",
+      "id": "bai-3"
     },
     {
       "subject": "Module 04 · Online Collaboration",
       "title": "Sử dụng công cụ hợp tác trực tuyến cho dự án nhóm",
       "summary": "Trình bày công cụ quản lý dự án, phân công nhiệm vụ và minh chứng phối hợp trực tuyến.",
-      "content": "BÀI TẬP 3 — MỤC 4.4\n\n1. MỤC TIÊU\nỨng dụng công cụ trực tuyến trong quản lý và phối hợp dự án nhóm.\n\n2. NỘI DUNG THỰC HIỆN\n- Công cụ được lựa chọn.\n- Cách tổ chức dự án.\n- Phân công nhiệm vụ.\n- Theo dõi tiến độ.\n- Phương thức phối hợp trực tuyến.\n\n3. MINH CHỨNG\n[Thêm ảnh chụp không gian làm việc và tiến độ dự án]\n\n4. ĐÁNH GIÁ VÀ RÚT KINH NGHIỆM\n[Điền nội dung của bạn]"
+      "content": "BÀI TẬP 3 — MỤC 4.4\n\n1. MỤC TIÊU\nỨng dụng công cụ trực tuyến trong quản lý và phối hợp dự án nhóm.\n\n2. NỘI DUNG THỰC HIỆN\n- Công cụ được lựa chọn.\n- Cách tổ chức dự án.\n- Phân công nhiệm vụ.\n- Theo dõi tiến độ.\n- Phương thức phối hợp trực tuyến.\n\n3. MINH CHỨNG\n[Thêm ảnh chụp không gian làm việc và tiến độ dự án]\n\n4. ĐÁNH GIÁ VÀ RÚT KINH NGHIỆM\n[Điền nội dung của bạn]",
+      "logo": "/phan-nhu-thao-portfolio/uploads/noun_teamwork_8116426_-700.png",
+      "id": "bai-4"
     },
     {
       "subject": "Module 05 · Generative AI",
       "title": "Sử dụng AI tạo sinh để hỗ trợ sáng tạo nội dung",
       "summary": "Trưng bày sản phẩm nội dung số hoàn thiện được hỗ trợ bởi công cụ AI tạo sinh.",
-      "content": "BÀI TẬP 2 — MỤC 5.4\n\n1. MỤC TIÊU\nỨng dụng AI tạo sinh vào quá trình sáng tạo nội dung số.\n\n2. NỘI DUNG THỰC HIỆN\n- Ý tưởng và mục đích sản phẩm.\n- Công cụ AI sử dụng.\n- Quy trình thực hiện.\n- Quá trình chỉnh sửa và hoàn thiện.\n\n3. SẢN PHẨM\n[Đính kèm hình ảnh, video hoặc bài viết hoàn thiện]\n\n4. ĐÁNH GIÁ VÀ RÚT KINH NGHIỆM\n[Điền nội dung của bạn]"
+      "content": "BÀI TẬP 2 — MỤC 5.4\n\n1. MỤC TIÊU\nỨng dụng AI tạo sinh vào quá trình sáng tạo nội dung số.\n\n2. NỘI DUNG THỰC HIỆN\n- Ý tưởng và mục đích sản phẩm.\n- Công cụ AI sử dụng.\n- Quy trình thực hiện.\n- Quá trình chỉnh sửa và hoàn thiện.\n\n3. SẢN PHẨM\n[Đính kèm hình ảnh, video hoặc bài viết hoàn thiện]\n\n4. ĐÁNH GIÁ VÀ RÚT KINH NGHIỆM\n[Điền nội dung của bạn]",
+      "logo": "/phan-nhu-thao-portfolio/uploads/—pngtree—friendly-ai-assistant-robot-icon_21334634.png",
+      "id": "bai-5"
     },
     {
       "subject": "Module 06 · Responsible AI",
       "title": "Sử dụng AI có trách nhiệm trong học tập và nghiên cứu",
       "summary": "Xây dựng bộ nguyên tắc cá nhân về sử dụng AI có trách nhiệm dựa trên các nghiên cứu đã thực hiện.",
-      "content": "BÀI TẬP 4 — MỤC 6.4\n\n1. MỤC TIÊU\nNhận thức được trách nhiệm và giới hạn khi sử dụng AI trong học tập, nghiên cứu.\n\n2. NỘI DUNG THỰC HIỆN\n- Tổng hợp các nghiên cứu liên quan.\n- Phân tích những vấn đề đạo đức và rủi ro.\n- Xây dựng bộ nguyên tắc cá nhân.\n- Đề xuất cách kiểm chứng thông tin do AI cung cấp.\n\n3. SẢN PHẨM\n[Bộ nguyên tắc cá nhân]\n\n4. ĐÁNH GIÁ VÀ RÚT KINH NGHIỆM\n[Điền nội dung của bạn]"
+      "content": "BÀI TẬP 4 — MỤC 6.4\n\n1. MỤC TIÊU\nNhận thức được trách nhiệm và giới hạn khi sử dụng AI trong học tập, nghiên cứu.\n\n2. NỘI DUNG THỰC HIỆN\n- Tổng hợp các nghiên cứu liên quan.\n- Phân tích những vấn đề đạo đức và rủi ro.\n- Xây dựng bộ nguyên tắc cá nhân.\n- Đề xuất cách kiểm chứng thông tin do AI cung cấp.\n\n3. SẢN PHẨM\n[Bộ nguyên tắc cá nhân]\n\n4. ĐÁNH GIÁ VÀ RÚT KINH NGHIỆM\n[Điền nội dung của bạn]",
+      "logo": "/phan-nhu-thao-portfolio/uploads/noun_aiethics_8368408_-700.png",
+      "id": "bai-6"
     }
   ]
 }
