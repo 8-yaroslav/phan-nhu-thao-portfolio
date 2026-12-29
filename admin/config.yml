@@ -1,148 +1,32 @@
-
-backend:
-  name: turbo-github
-  turbo_site_id: d692f8ee-7996-4d54-ac09-cb0bc29c1fac
-  branch: main
-
-media_folder: "uploads"
-public_folder: "/phan-nhu-thao-portfolio/uploads"
-
-publish_mode: simple
-
-collections:
-
-  # =====================================
-  # 1. THÔNG TIN WEBSITE
-  # =====================================
-
-  - name: "site"
-    label: "Thông tin website"
-    files:
-      - name: "site"
-        label: "Giới thiệu và tổng kết"
-        file: "data/site.json"
-        format: json
-        fields:
-          - { label: "Giới thiệu bản thân", name: "about", widget: "text" }
-          - { label: "Tổng kết hành trình", name: "reflection", widget: "text" }
-
-  # =====================================
-  # 2. KHO LƯU TRỮ BÀI TẬP
-  # =====================================
-
-  - name: "coursework"
-    label: "Kho bài tập học phần"
-    files:
-      - name: "coursework"
-        label: "Quản lý các nhiệm vụ"
-        file: "data/coursework.json"
-        format: json
-        fields:
-
-          - label: "Danh sách bài tập"
-            name: "coursework"
-            widget: "list"
-            summary: "{{fields.title}}"
-            fields:
-
-              # THÔNG TIN CHUNG
-              - { label: "Môn học / Chủ đề", name: "subject", widget: "string" }
-              - { label: "Tên nhiệm vụ", name: "title", widget: "string" }
-              - { label: "Mô tả ngắn", name: "summary", widget: "text" }
-              - { label: "Nội dung tổng quan", name: "content", widget: "text" }
-
-              # MỤC TIÊU VÀ YÊU CẦU
-              - { label: "Mục tiêu thực hiện", name: "objective", widget: "text", required: false }
-              - { label: "Yêu cầu nhiệm vụ", name: "requirements", widget: "text", required: false }
-
-              # CÔNG CỤ VÀ PHƯƠNG PHÁP
-              - label: "Công cụ sử dụng"
-                name: "tools"
-                widget: "list"
                 required: false
-                fields:
-                  - { label: "Tên công cụ", name: "name", widget: "string" }
-                  - { label: "Mục đích sử dụng", name: "purpose", widget: "text" }
-                  - { label: "Lý do lựa chọn", name: "reason", widget: "text", required: false }
-
-              # QUY TRÌNH THỰC HIỆN
-              - label: "Các bước thực hiện"
-                name: "steps"
-                widget: "list"
-                required: false
-                summary: "{{fields.step_title}}"
-                fields:
-                  - { label: "Tên bước", name: "step_title", widget: "string" }
-                  - { label: "Mô tả công việc", name: "description", widget: "text" }
-                  - { label: "Kết quả của bước", name: "outcome", widget: "text", required: false }
-                  - label: "Ảnh minh chứng của bước"
-                    name: "images"
-                    widget: "list"
-                    required: false
-                    field:
-                      label: "Ảnh"
-                      name: "image"
-                      widget: "image"
-
-              # SẢN PHẨM HOÀN THIỆN
-              - { label: "Mô tả sản phẩm cuối cùng", name: "result", widget: "text", required: false }
-
-              # PHÂN TÍCH VÀ ĐÁNH GIÁ
-              - label: "Phân tích và đánh giá"
-                name: "evaluation"
-                widget: "object"
-                required: false
-                fields:
-                  - { label: "Kết quả đạt được", name: "achievements", widget: "text", required: false }
-                  - { label: "Điểm nổi bật", name: "strengths", widget: "text", required: false }
-                  - { label: "Hạn chế và khó khăn", name: "limitations", widget: "text", required: false }
-                  - { label: "Hướng cải tiến", name: "improvements", widget: "text", required: false }
-
-              # ẢNH MINH CHỨNG TỔNG HỢP
-              - label: "Thư viện ảnh minh chứng"
-                name: "images"
-                widget: "list"
-                required: false
-                field:
-                  label: "Ảnh"
-                  name: "image"
-                  widget: "image"
-
-              # FILE SẢN PHẨM
-              - label: "Sản phẩm và tệp đính kèm"
+                field: { label: "Ảnh", name: "image", widget: "image" }
+              - label: "Tệp sản phẩm đính kèm"
                 name: "attachments"
                 widget: "list"
                 required: false
                 fields:
-                  - { label: "Tên tệp / sản phẩm", name: "name", widget: "string" }
-                  - { label: "Tệp đính kèm", name: "file", widget: "file" }
-
-              # TÀI LIỆU THAM KHẢO
-              - label: "Tài liệu tham khảo"
-                name: "references"
-                widget: "list"
+                  - { label: "Tên tệp", name: "name", widget: "string" }
+                  - { label: "Tệp", name: "file", widget: "file" }
+              - label: "Tóm tắt trực quan"
+                name: "infographic"
+                widget: "object"
                 required: false
                 fields:
-                  - { label: "Tên tài liệu / nguồn", name: "title", widget: "string" }
-                  - { label: "Đường dẫn", name: "url", widget: "string" }
-                  - { label: "Ghi chú", name: "note", widget: "text", required: false }
-
-  # =====================================
-  # 3. DỰ ÁN KHÁC (GIỮ LẠI DỮ LIỆU CŨ)
-  # =====================================
-
-  - name: "projects"
-    label: "Dự án bổ sung"
-    files:
-      - name: "projects"
-        label: "Danh sách dự án"
-        file: "data/projects.json"
-        format: json
-        fields:
-          - label: "Danh sách"
-            name: "projects"
-            widget: "list"
-            fields:
-              - { label: "Tên dự án", name: "title", widget: "string" }
-              - { label: "Mô tả", name: "description", widget: "text" }
-              - { label: "Liên kết", name: "link", widget: "string", required: false }
+                  - { label: "Kiểu trình bày", name: "type", widget: "string", required: false }
+                  - label: "Các ô nội dung"
+                    name: "items"
+                    widget: "list"
+                    required: false
+                    fields:
+                      - { label: "Tiêu đề", name: "title", widget: "string" }
+                      - { label: "Nội dung", name: "text", widget: "text" }
+                  - label: "Các dòng bảng (nếu có)"
+                    name: "rows"
+                    widget: "list"
+                    required: false
+                    fields:
+                      - { label: "Nguồn", name: "source", widget: "string" }
+                      - { label: "Nhóm", name: "group", widget: "string", required: false }
+                      - { label: "Điểm", name: "score", widget: "string", required: false }
+                      - { label: "Mức đánh giá", name: "tier", widget: "string", required: false }
+                      - { label: "Lớp hiển thị", name: "cls", widget: "string", required: false }
