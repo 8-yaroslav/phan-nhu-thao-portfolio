@@ -121,6 +121,201 @@ dialog{width:min(980px,92vw);max-height:90vh;margin:auto;border:1px solid var(--
     position: relative;
     z-index: 2;
 }
+    /* ===== TIMELINE ===== */
+.timeline-wrap {
+    margin: 38px 0 42px;
+    padding: 25px 24px 30px;
+    background: #ece3d6;
+    border: 1px solid var(--beige);
+}
+
+.timeline-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.timeline-heading p {
+    max-width: 440px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.timeline {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    position: relative;
+    gap: 8px;
+}
+
+.timeline-track {
+    position: absolute;
+    top: 17px;
+    left: 8%;
+    right: 8%;
+    height: 1px;
+    background: var(--rose);
+    opacity: .55;
+}
+
+.timeline-item {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    cursor: pointer;
+    min-width: 0;
+}
+
+.timeline-dot {
+    width: 35px;
+    height: 35px;
+    margin: 0 auto 12px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--rose);
+    border-radius: 50%;
+    background: var(--paper);
+    color: var(--wine);
+    font: 13px 'Noto Serif', serif;
+    transition: .25s;
+}
+
+.timeline-item:hover .timeline-dot,
+.timeline-item.active .timeline-dot {
+    background: var(--wine);
+    color: var(--ivory);
+    transform: scale(1.12);
+    border-color: var(--wine);
+}
+
+.timeline-item strong {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: var(--wine);
+}
+
+.timeline-item span {
+    display: block;
+    margin-top: 4px;
+    font-size: 10px;
+    line-height: 1.45;
+    color: var(--muted);
+}
+
+/* ===== LOADING / ERROR ===== */
+.loading-state,
+.error-state,
+.empty {
+    padding: 30px;
+    border: 1px dashed var(--beige);
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+}
+
+.card-image img,
+.gallery img {
+    display: block;
+}
+
+.card-image img.image-error {
+    display: none;
+}
+
+/* ===== SCROLL REVEAL ===== */
+.reveal-item {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity .6s var(--ease), transform .6s var(--ease);
+}
+
+.reveal-item.revealed {
+    opacity: 1;
+    transform: none;
+}
+
+/* ===== BACK TO TOP ===== */
+.back-top {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 80;
+    width: 43px;
+    height: 43px;
+    border: 1px solid var(--beige);
+    border-radius: 50%;
+    background: var(--wine);
+    color: var(--ivory);
+    font-size: 19px;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: .25s;
+}
+
+.back-top.show {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+}
+
+.back-top:hover {
+    background: var(--deep);
+    transform: translateY(-3px);
+}
+
+/* ===== DIALOG IMAGE ===== */
+.gallery a {
+    display: block;
+    overflow: hidden;
+    background: var(--paper);
+}
+
+.gallery img {
+    transition: transform .4s var(--ease);
+}
+
+.gallery a:hover img {
+    transform: scale(1.04);
+}
+
+@media(max-width:800px) {
+    .timeline {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        row-gap: 25px;
+    }
+
+    .timeline-track {
+        display: none;
+    }
+
+    .timeline-heading {
+        display: block;
+    }
+
+    .timeline-heading p {
+        margin-top: 10px;
+    }
+}
+
+@media(max-width:480px) {
+    .timeline-wrap {
+        padding: 20px 14px;
+    }
+
+    .timeline {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .back-top {
+        right: 15px;
+        bottom: 15px;
+    }
+}
 </style>
 </head>
 <body>
@@ -128,7 +323,15 @@ dialog{width:min(980px,92vw);max-height:90vh;margin:auto;border:1px solid var(--
 <header id="header"><a class="brand" href="index.html">26000346</a><nav><a href="index.html#about">Giới thiệu</a><a href="#coursework">Bài tập</a><a href="index.html#reflection">Tổng kết</a></nav></header>
 <main>
 <section class="hero"><div class="hero-copy"><div class="eyebrow">Hồ sơ học tập · VNU1001</div><h1>Bài tập<br>& sản phẩm.</h1><p>Hành trình thực hành, tìm kiếm thông tin, làm việc với công cụ số và phát triển tư duy có trách nhiệm trong môi trường học tập.</p><div class="hero-note">PHAN NHƯ THẢO · KHOA HỌC DỮ LIỆU</div></div><div class="carousel" id="carousel"><div class="stage" id="stage"></div><div class="carousel-controls"><button id="prev" aria-label="Ảnh trước">‹</button><span class="counter" id="counter">01 / 06</span><button id="next" aria-label="Ảnh tiếp theo">›</button></div></div></section>
-<section class="section" id="coursework"><div class="section-head"><div><div class="section-label">/ Lưu trữ học tập</div><h2>Sáu bài tập, sáu lát cắt kỹ năng.</h2><p class="lead">Mỗi hồ sơ ghi lại mục tiêu, cách thực hiện, công cụ đã sử dụng và kết quả. Chọn một bài để xem nội dung chi tiết cùng ảnh minh chứng và tệp sản phẩm.</p></div><div class="stats"><div class="stat"><strong id="total-count">06</strong><span>Bài tập</span></div><div class="stat"><strong>01-06</strong><span>Modules</span></div></div></div><div class="filters" id="filters"><button class="filter active" data-filter="all">Tất cả</button></div><div class="cards" id="cards"><div class="empty">Đang tải dữ liệu bài tập…</div></div></section>
+<section class="section" id="coursework"><div class="section-head"><div><div class="section-label">/ Lưu trữ học tập</div><h2>Sáu bài tập, sáu lát cắt kỹ năng.</h2><p class="lead">Mỗi hồ sơ ghi lại mục tiêu, cách thực hiện, công cụ đã sử dụng và kết quả. Chọn một bài để xem nội dung chi tiết cùng ảnh minh chứng và tệp sản phẩm.</p></div><div class="stats"><div class="stat"><strong id="total-count">06</strong><span>Bài tập</span></div><div class="stat"><strong>01-06</strong><span>Modules</span></div></div></div><div class="timeline-wrap">
+    <div class="timeline-heading">
+        <span class="section-label">/ Lộ trình thực hành</span>
+        <p>Sáu chặng học tập, từ kỹ năng số nền tảng đến tư duy sử dụng AI có trách nhiệm.</p>
+    </div>
+    <div class="timeline" id="timeline">
+        <div class="timeline-track"></div>
+    </div>
+</div><div class="filters" id="filters"><button class="filter active" data-filter="all">Tất cả</button></div><div class="cards" id="cards"><div class="empty">Đang tải dữ liệu bài tập…</div></div></section>
 <section class="overview"><div class="section-label">/ Nội dung trọng tâm</div><h2 style="font:34px 'Noto Serif',serif;color:var(--deep)">Từ thao tác đến tư duy.</h2><div class="overview-grid"><article class="overview-card"><small>01 — 02</small><h3>Nền tảng & nghiên cứu</h3><p>Quản lý tệp tin có hệ thống; tìm kiếm, đánh giá và tổng hợp nguồn thông tin học thuật.</p></article><article class="overview-card"><small>03 — 04</small><h3>Công cụ & cộng tác</h3><p>Thử nghiệm prompt cho các tác vụ học tập; phối hợp nhóm bằng nền tảng số.</p></article><article class="overview-card"><small>05 — 06</small><h3>Sáng tạo & trách nhiệm</h3><p>Thiết kế nội dung số với AI và xây dựng nguyên tắc sử dụng AI có trách nhiệm.</p></article></div></section>
 </main>
 <footer><span>© 2026 · Hồ sơ học tập cá nhân</span><span>PHAN NHƯ THẢO · KHOA HỌC DỮ LIỆU</span></footer>
@@ -150,6 +353,9 @@ dialog{width:min(980px,92vw);max-height:90vh;margin:auto;border:1px solid var(--
         <button class="primary-close" id="close-bottom">Đóng hồ sơ</button>
     </div>
 </dialog>
+<button class="back-top" id="back-top"
+        type="button" aria-label="Quay về đầu trang"
+        title="Lên đầu trang">↑</button>
 <script>
 const FALLBACK=[
 {id:'bai-1',module_ref:'Mục 1.4 · Bài tập 1',subject:'Kỹ năng số cơ bản',title:'Bài 1: Thao tác cơ bản với tệp tin và thư mục',summary:'Thực hành tạo, đổi tên, sao chép, di chuyển, xóa và khôi phục tệp; trình bày cấu trúc thư mục và quy tắc đặt tên.',highlights:['Tạo thư mục gốc và thư mục con theo cấu trúc phân cấp.','Thực hành tạo, đổi tên, sao chép và di chuyển tệp.','Phân biệt xóa vào Thùng rác, xóa vĩnh viễn và khôi phục.'],objective:'Làm chủ thao tác quản lý tệp và thư mục có hệ thống, áp dụng quy tắc đặt tên rõ ràng.',requirements:'Trình bày cấu trúc thư mục tối ưu và quy tắc đặt tên tệp đã thiết lập, kèm ảnh chụp minh họa.',tools:[{name:'Windows File Explorer',purpose:'Quản lý ổ đĩa, thư mục và tệp tin.',reason:'Công cụ mặc định để thực hành thao tác tệp.'}],steps:[{step_title:'Tạo thư mục gốc và thư mục con',description:'Tạo thư mục thực hành và thư mục con bên trong.',outcome:'Cây thư mục phân cấp rõ ràng.'},{step_title:'Tạo, đổi tên, sao chép và di chuyển',description:'Thực hiện các thao tác với tệp văn bản.',outcome:'Kiểm soát vị trí và tên tệp.'},{step_title:'Xóa và khôi phục',description:'Thử xóa tệp, kiểm tra Thùng rác và khôi phục.',outcome:'Phân biệt các cách xóa dữ liệu.'}],result:'Bộ ảnh minh chứng các thao tác quản lý tệp và thư mục.',evaluation:{achievements:'Thực hiện được các thao tác quản lý tệp cơ bản.',strengths:'Quy trình được minh họa bằng ảnh chụp từng bước.',limitations:'Bài thực hành tập trung vào thao tác cơ bản.',improvements:'Có thể mở rộng quy ước đặt tên cho dự án nhiều thư mục.'}},
@@ -159,49 +365,224 @@ const FALLBACK=[
 {id:'bai-5',module_ref:'Mục 5.4 · Bài tập 2',subject:'Sáng tạo nội dung AI',title:'Bài 5: Sáng tạo nội dung số với AI tạo sinh',summary:'Thiết kế infographic “5 Bước Nhận Diện Và Phòng Tránh Tin Giả Trên Mạng Xã Hội Dành Cho Sinh Viên”.',highlights:['Nội dung hướng dẫn nhận diện và phòng tránh tin giả.','Phối hợp Google Gemini, Microsoft Designer và Canva AI.','Phân tích giới hạn của AI, tính minh bạch và trách nhiệm kiểm chứng.'],objective:'Thực hành tạo nội dung số có sự hỗ trợ của AI và đánh giá vai trò biên tập của con người.',requirements:'Trình bày quá trình tạo sản phẩm, công cụ AI đã dùng, sản phẩm hoàn thiện và đánh giá đạo đức.',tools:[{name:'Google Gemini',purpose:'Gợi ý dàn ý và cô đọng nội dung.',reason:'Hỗ trợ giai đoạn khởi tạo.'},{name:'Microsoft Designer',purpose:'Tạo nhân vật và hình ảnh minh họa.',reason:'Phác thảo tài nguyên thị giác.'},{name:'Canva AI',purpose:'Hỗ trợ tách nền, mở rộng khung và dàn trang.',reason:'Hoàn thiện bố cục infographic.'}],steps:[{step_title:'Xây dựng nội dung',description:'Phát triển thông điệp thành năm bước nhận diện và phòng tránh tin giả.',outcome:'Có cấu trúc nội dung để thiết kế.'},{step_title:'Tạo tài nguyên minh họa',description:'Sử dụng công cụ tạo ảnh để xây dựng nhân vật và icon.',outcome:'Có bộ hình ảnh phục vụ infographic.'},{step_title:'Dàn trang và kiểm chứng',description:'Biên tập bố cục, rà soát nội dung và xem xét các vấn đề đạo đức AI.',outcome:'Hoàn thiện sản phẩm truyền thông.'}],result:'Infographic về năm bước nhận diện và phòng tránh tin giả, kèm báo cáo quá trình thực hiện.',evaluation:{achievements:'Kết hợp được công cụ tạo văn bản, hình ảnh và thiết kế.',strengths:'Có đánh giá hạn chế của từng công cụ và vai trò chỉnh sửa cá nhân.',limitations:'AI có thể tạo thông tin hoặc hình ảnh thiếu chính xác, thiếu nhất quán.',improvements:'Tiếp tục kiểm chứng nguồn và tinh chỉnh bố cục trước khi công bố.'}},
 {id:'bai-6',module_ref:'Mục 6 · Báo cáo bài 6',subject:'Liêm chính & đạo đức AI',title:'Bài 6: Sử dụng AI có trách nhiệm, đạo đức trong học tập và nghiên cứu',summary:'Tìm hiểu định hướng sử dụng AI tại VNU-HUS/ĐHQGHN, thử nghiệm nhiệm vụ học tập có hỗ trợ AI và xây dựng bộ nguyên tắc cá nhân.',highlights:['AI hỗ trợ học tập nhưng không thay thế tư duy độc lập và bài làm của sinh viên.','Phân tích ranh giới giữa hỗ trợ hợp lý và gian lận học thuật.','Xây dựng sáu nguyên tắc: hỏi để hiểu, kiểm chứng, minh bạch, bảo vệ dữ liệu, giữ tiếng nói cá nhân và rèn kỹ năng cốt lõi.'],objective:'Thực hành liêm chính học thuật, bảo mật dữ liệu và minh bạch khi sử dụng AI.',requirements:'Phân tích định hướng sử dụng AI, thực hiện một nhiệm vụ có hỗ trợ AI và trình bày bộ nguyên tắc cá nhân.',tools:[{name:'Công cụ AI',purpose:'Gợi ý khung nội dung và từ khóa cho đề tài về chuyển đổi số và kỹ năng tự học.',reason:'Hỗ trợ bước phác thảo ban đầu; nội dung được người viết chọn lọc, chỉnh sửa và kiểm chứng.'}],steps:[{step_title:'Tìm hiểu định hướng và chính sách',description:'Tổng hợp định hướng sử dụng AI gắn với liêm chính học thuật tại VNU-HUS/ĐHQGHN.',outcome:'Xác định yêu cầu minh bạch và bảo mật.'},{step_title:'Thực hiện nhiệm vụ có hỗ trợ AI',description:'Dùng AI gợi ý khung nội dung và từ khóa, sau đó tự tìm tài liệu, chỉnh sửa và kiểm chứng.',outcome:'Ghi nhận rõ phần có hỗ trợ AI.'},{step_title:'Phân tích đạo đức và xây dựng nguyên tắc',description:'Phân biệt hỗ trợ hợp lý với làm thay; xây dựng sáu nguyên tắc cá nhân.',outcome:'Có bộ nguyên tắc áp dụng trong học tập.'}],result:'Báo cáo về sử dụng AI có trách nhiệm, kèm bộ sáu nguyên tắc cá nhân và infographic tổng kết.',evaluation:{achievements:'Phân định rõ vai trò hỗ trợ của AI và trách nhiệm của người học.',strengths:'Có quy tắc cụ thể về kiểm chứng, minh bạch và bảo vệ dữ liệu.',limitations:'Cần tiếp tục đối chiếu quy định cụ thể của từng học phần.',improvements:'Áp dụng thói quen khai báo AI và kiểm chứng thông tin trong các bài học tiếp theo.'},infographic:{type:'ethics-grid',items:[{title:'Hỏi để hiểu',text:'Dùng AI giải thích và gợi ý, không nhờ làm thay.'},{title:'Kiểm chứng',text:'Đối chiếu thông tin với nguồn đáng tin cậy.'},{title:'Minh bạch',text:'Khai báo phần có hỗ trợ AI theo quy định.'},{title:'Bảo vệ dữ liệu',text:'Không nhập dữ liệu cá nhân hoặc tài liệu nội bộ.'},{title:'Giữ tiếng nói cá nhân',text:'Tự diễn đạt và chịu trách nhiệm về bài làm.'},{title:'Rèn kỹ năng cốt lõi',text:'Tự đọc, tự lập luận và tự giải quyết vấn đề.'}]}}
 ];
-let coursework=[],activeFilter='all',slides=[],slideIndex=0,autoTimer;
-const $=id=>document.getElementById(id);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const arr=v=>Array.isArray(v)?v:[];
-function imageUrl(v){if(typeof v==='string')return v;if(v&&typeof v==='object')return v.image||v.url||v.src||'';return ''}
-function getImages(item){return [...arr(item.images).map(imageUrl),...arr(item.steps).flatMap(s=>arr(s.images).map(imageUrl))].filter(Boolean)}
-function renderCarousel() {
-    slides = coursework.slice(0, 6);
+let coursework = [];
+let activeFilter = 'all';
+let slides = [];
+let slideIndex = 0;
+let autoTimer = null;
+let revealObserver = null;
+let usedFallback = false;
 
-    $('stage').innerHTML = slides.map((item, i) => {
+const $ = id => document.getElementById(id);
+
+const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+}[char]));
+
+const arr = value => Array.isArray(value) ? value : [];
+
+function safeUrl(value) {
+    if (typeof value !== 'string' || !value.trim()) return '';
+
+    const url = value.trim();
+
+    try {
+        const parsed = new URL(url, document.baseURI);
+
+        if (!['http:', 'https:'].includes(parsed.protocol)) return '';
+
+        return url;
+    } catch {
+        return '';
+    }
+}
+
+function imageUrl(value) {
+    if (typeof value === 'string') return safeUrl(value);
+
+    if (value && typeof value === 'object') {
+        return safeUrl(value.image || value.url || value.src || '');
+    }
+
+    return '';
+}
+
+function getImages(item) {
+    if (!item || typeof item !== 'object') return [];
+
+    const mainImages = arr(item.images).map(imageUrl);
+
+    const stepImages = arr(item.steps).flatMap(step => {
+        if (!step || typeof step !== 'object') return [];
+        return arr(step.images).map(imageUrl);
+    });
+
+    return [...new Set([...mainImages, ...stepImages].filter(Boolean))];
+}
+
+/* Ghép dữ liệu CMS với FALLBACK bằng ID, không phụ thuộc thứ tự */
+function mergeItem(fallback, cmsItem) {
+    if (!fallback) return { ...cmsItem };
+    if (!cmsItem) return { ...fallback };
+
+    const merged = { ...fallback };
+
+    Object.entries(cmsItem).forEach(([key, value]) => {
+        if (value !== null && value !== undefined) {
+            merged[key] = value;
+        }
+    });
+
+    if (fallback.evaluation || cmsItem.evaluation) {
+        merged.evaluation = {
+            ...(fallback.evaluation || {}),
+            ...(cmsItem.evaluation || {})
+        };
+    }
+
+    if (fallback.infographic || cmsItem.infographic) {
+        merged.infographic = {
+            ...(fallback.infographic || {}),
+            ...(cmsItem.infographic || {})
+        };
+
+        if (
+            !Array.isArray(cmsItem.infographic?.items) &&
+            Array.isArray(fallback.infographic?.items)
+        ) {
+            merged.infographic.items = fallback.infographic.items;
+        }
+    }
+
+    return merged;
+}
+
+function normalizeCoursework(data) {
+    let parsed = [];
+
+    if (Array.isArray(data)) {
+        parsed = data;
+    } else if (data && Array.isArray(data.coursework)) {
+        parsed = data.coursework;
+    } else if (data && Array.isArray(data.items)) {
+        parsed = data.items;
+    }
+
+    parsed = parsed.filter(item =>
+        item && typeof item === 'object' && !Array.isArray(item)
+    );
+
+    const cmsById = new Map(
+        parsed
+            .filter(item => item.id)
+            .map(item => [String(item.id), item])
+    );
+
+    const result = FALLBACK.map(item =>
+        mergeItem(item, cmsById.get(String(item.id)))
+    );
+
+    const fallbackIds = new Set(FALLBACK.map(item => String(item.id)));
+
+    /* Giữ lại những bài mới được thêm từ CMS */
+    parsed.forEach(item => {
+        if (!item.id || !fallbackIds.has(String(item.id))) {
+            result.push(item);
+        }
+    });
+
+    return result;
+}
+
+/* ===== CAROUSEL ===== */
+
+function stopCarousel() {
+    if (autoTimer) {
+        clearInterval(autoTimer);
+        autoTimer = null;
+    }
+}
+
+function renderCarousel() {
+    stopCarousel();
+
+    slides = coursework.slice(0, 6);
+    slideIndex = Math.min(slideIndex, Math.max(0, slides.length - 1));
+
+    if (!slides.length) {
+        $('stage').innerHTML = `
+            <div class="empty">Chưa có bài tập để hiển thị.</div>
+        `;
+        $('counter').textContent = '00 / 00';
+        return;
+    }
+
+    $('stage').innerHTML = slides.map((item, index) => {
         const logo = imageUrl(item.logo);
 
         return `
-            <div class="slide" data-index="${i}">
-                ${
-                    logo
-                    ? `<div class="slide-content">
-                          <div class="slide-logo">
-                             <img src="${esc(logo)}"
-                                alt="Logo ${esc(item.title)}">
-                          </div>
-                          <div class="slide-label">
-                             BÀI ${String(i + 1).padStart(2, '0')}
-                          </div>
-                       </div>`
-                    : `<div class="slide-placeholder">
-                           <small>BÀI ${String(i + 1).padStart(2, '0')}</small>
-                           <span>${esc(item.title)}</span>
-                       </div>`
-                }
+            <div class="slide" data-index="${index}" role="button"
+                 tabindex="0" aria-label="Mở ${esc(item.title || 'bài tập')}">
+
+                ${logo ? `
+                    <div class="slide-content">
+                        <div class="slide-logo">
+                            <img src="${esc(logo)}"
+                                 alt="Logo ${esc(item.title || '')}"
+                                 loading="lazy">
+                        </div>
+                        <div class="slide-label">
+                            BÀI ${String(index + 1).padStart(2, '0')}
+                        </div>
+                    </div>
+                ` : `
+                    <div class="slide-placeholder">
+                        <small>BÀI ${String(index + 1).padStart(2, '0')}</small>
+                        <span>${esc(item.title || 'Bài tập')}</span>
+                    </div>
+                `}
             </div>
         `;
     }).join('');
 
-    $('stage').querySelectorAll('.slide').forEach((el, i) => {
-        el.addEventListener('click', () => {
-            if (i === slideIndex) {
-                openDetail(slides[i]);
+    $('stage').querySelectorAll('.slide').forEach((element, index) => {
+        const selectSlide = () => {
+            if (index === slideIndex) {
+                openDetail(slides[index]);
             } else {
-                slideIndex = i;
+                slideIndex = index;
                 updateCarousel();
             }
+        };
+
+        element.addEventListener('click', selectSlide);
+
+        element.addEventListener('keydown', event => {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                selectSlide();
+            }
         });
+    });
+
+    $('stage').querySelectorAll('img').forEach(img => {
+        img.addEventListener('error', () => {
+            const slide = img.closest('.slide');
+            if (!slide) return;
+
+            const item = slides[Number(slide.dataset.index)];
+
+            slide.innerHTML = `
+                <div class="slide-placeholder">
+                    <small>HỒ SƠ HỌC TẬP</small>
+                    <span>${esc(item?.title || 'Bài tập')}</span>
+                </div>
+            `;
+        }, { once: true });
     });
 
     $('prev').onclick = () => moveSlide(-1);
@@ -209,17 +590,511 @@ function renderCarousel() {
 
     updateCarousel();
 
-    clearInterval(autoTimer);
-    autoTimer = setInterval(() => moveSlide(1), 5000);
+    if (slides.length > 1) {
+        autoTimer = setInterval(() => moveSlide(1), 5000);
+    }
 }
-function moveSlide(d){if(!slides.length)return;slideIndex=(slideIndex+d+slides.length)%slides.length;updateCarousel()}
-function updateCarousel(){const total=slides.length;$('stage').querySelectorAll('.slide').forEach((el,i)=>{let off=i-slideIndex;if(off>total/2)off-=total;if(off< -total/2)off+=total;const dist=Math.abs(off);el.style.opacity=dist>2?'0':dist===0?'1':'.62';el.style.pointerEvents=dist>2?'none':'auto';el.style.zIndex=10-dist;el.style.transform=`translateX(${off*73}%) scale(${[1,.78,.58][dist]||.58}) rotateY(${-off*14}deg)`});$('counter').textContent=`${String(slideIndex+1).padStart(2,'0')} / ${String(total).padStart(2,'0')}`}
-function renderFilters(){const subjects=[...new Set(coursework.map(x=>x.subject).filter(Boolean))];$('filters').innerHTML=['<button class="filter active" data-filter="all">Tất cả</button>',...subjects.map(s=>`<button class="filter" data-filter="${esc(s)}">${esc(s)}</button>`)].join('');$('filters').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{activeFilter=b.dataset.filter;$('filters').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));renderCards()}))}
-function renderCards(){const items=coursework.filter(x=>activeFilter==='all'||x.subject===activeFilter);$('cards').innerHTML=items.length?items.map((item)=>{const n=coursework.indexOf(item)+1,src=getImages(item)[0],high=arr(item.highlights).slice(0,3);return `<article class="card"><div class="card-image">${src?`<img src="${esc(src)}" alt="${esc(item.title)}" loading="lazy">`:`<div class="image-placeholder"><b>${String(n).padStart(2,'0')}</b><span>HỒ SƠ HỌC TẬP</span></div>`}</div><div class="card-body"><div class="card-meta"><span>BÀI ${String(n).padStart(2,'0')}</span><span>${esc(item.subject||'Học tập')}</span></div><h3>${esc(item.title||`Bài tập ${n}`)}</h3><p>${esc(item.summary||'')}</p>${high.length?`<div class="card-highlights"><ul>${high.map(h=>`<li>${esc(h)}</li>`).join('')}</ul></div>`:''}<div class="card-bottom"><small>${esc(item.module_ref||'Sản phẩm học tập')}</small><button class="open-detail" data-id="${esc(item.id||n)}">Xem hồ sơ ↗</button></div></div></article>`}).join(''):'<div class="empty">Không có bài tập thuộc nhóm này.</div>';$('cards').querySelectorAll('.card').forEach((c,i)=>{setTimeout(()=>c.classList.add('visible'),i*65)});$('cards').querySelectorAll('.open-detail').forEach(b=>b.addEventListener('click',()=>openDetail(coursework.find(x=>String(x.id)===b.dataset.id)||items[0])))}
-function section(title,body,full=false){return `<section class="detail-box${full?' full':''}"><h3>${title}</h3>${body}</section>`}
-function list(items){return arr(items).length?`<ul>${items.map(x=>`<li>${esc(typeof x==='string'?x:(x.text||x.title||''))}</li>`).join('')}</ul>`:'<p>Chưa có nội dung.</p>'}
-function openDetail(item){if(!item)return;$('dialog-kicker').textContent=item.module_ref||item.subject||'Hồ sơ học tập';$('dialog-title').textContent=item.title||'Bài tập';$('dialog-summary').textContent=item.summary||'';let html='';if(item.objective)html+=section('Mục tiêu',`<p>${esc(item.objective)}</p>`);if(item.requirements)html+=section('Yêu cầu',`<p>${esc(item.requirements)}</p>`);if(arr(item.highlights).length)html+=section('Điểm chính',list(item.highlights),true);if(item.content)html+=section('Nội dung thực hiện',`<p>${esc(item.content)}</p>`,true);if(arr(item.tools).length)html+=section('Công cụ sử dụng',`<div class="tool-list">${item.tools.map(t=>`<div class="tool"><strong>${esc(t.name||'Công cụ')}</strong><span>${esc(t.purpose||'')}${t.reason?`<br><i>Lý do: ${esc(t.reason)}</i>`:''}</span></div>`).join('')}</div>`,true);if(arr(item.steps).length)html+=section('Quy trình thực hiện',`<div class="step-list">${item.steps.map((s,i)=>`<div class="step"><strong>${String(i+1).padStart(2,'0')} · ${esc(s.step_title||'Bước thực hiện')}</strong><span>${esc(s.description||'')}</span>${s.outcome?`<em>Kết quả: ${esc(s.outcome)}</em>`:''}</div>`).join('')}</div>`,true);if(item.result)html+=section('Kết quả',`<p>${esc(item.result)}</p>`,true);if(item.evaluation){const e=item.evaluation;const fields=[['Điểm đạt được',e.achievements],['Điểm mạnh',e.strengths],['Hạn chế',e.limitations],['Hướng cải thiện',e.improvements]].filter(x=>x[1]);if(fields.length)html+=section('Tự đánh giá',`<div class="evaluation-grid">${fields.map(x=>`<div><b>${x[0]}</b><p>${esc(x[1])}</p></div>`).join('')}</div>`,true)}if(item.infographic?.items?.length)html+=section('Tóm tắt trực quan',`<div class="infographic-list">${item.infographic.items.map(x=>`<div class="infographic-item"><b>${esc(x.title||'')}</b><span>${esc(x.text||'')}</span></div>`).join('')}</div>`,true);const imgs=getImages(item);if(imgs.length)html+=section('Ảnh minh chứng',`<div class="gallery">${imgs.map(src=>`<a href="${esc(src)}" target="_blank" rel="noopener"><img src="${esc(src)}" loading="lazy" alt="Ảnh minh chứng"></a>`).join('')}</div>`,true);if(arr(item.attachments).length)html+=section('Tệp sản phẩm',`<div class="files">${item.attachments.map(f=>{const url=typeof f==='string'?f:(f.file||f.url||'');const name=typeof f==='string'?f:(f.name||'Mở tệp');return url?`<a class="file-link" href="${esc(url)}" target="_blank" rel="noopener"><span>${esc(name)}</span><b>↗</b></a>`:''}).join('')}</div>`,true);$('dialog-body').innerHTML=html||'<div class="empty">Chưa có nội dung chi tiết.</div>';$('detail').showModal()}
-async function load(){try{const r=await fetch('./data/coursework.json',{cache:'no-store'});if(!r.ok)throw Error('no data');const d=await r.json();const parsed=Array.isArray(d)?d:(d.coursework||[]);coursework=parsed.length?parsed.map((x,i)=>({...FALLBACK[i],...x})):FALLBACK}catch(e){coursework=FALLBACK} $('total-count').textContent=String(coursework.length).padStart(2,'0');renderFilters();renderCards();renderCarousel()}
-$('close-x').onclick=()=>$('detail').close();$('close-bottom').onclick=()=>$('detail').close();$('detail').addEventListener('click',e=>{if(e.target===$('detail'))$('detail').close()});window.addEventListener('scroll',()=>{const d=document.documentElement;$('progress').style.width=((d.scrollTop/(d.scrollHeight-d.clientHeight||1))*100)+'%';$('header').classList.toggle('scrolled',scrollY>20)},{passive:true});let touchX=0;$('carousel').addEventListener('touchstart',e=>touchX=e.changedTouches[0].screenX,{passive:true});$('carousel').addEventListener('touchend',e=>{const dx=e.changedTouches[0].screenX-touchX;if(Math.abs(dx)>40)moveSlide(dx<0?1:-1)},{passive:true});load();
+
+function moveSlide(direction) {
+    if (!slides.length) return;
+
+    slideIndex = (slideIndex + direction + slides.length) % slides.length;
+    updateCarousel();
+}
+
+function updateCarousel() {
+    const total = slides.length;
+
+    if (!total) {
+        $('counter').textContent = '00 / 00';
+        return;
+    }
+
+    $('stage').querySelectorAll('.slide').forEach((element, index) => {
+        let offset = index - slideIndex;
+
+        if (offset > total / 2) offset -= total;
+        if (offset < -total / 2) offset += total;
+
+        const distance = Math.abs(offset);
+        const scale = [1, .78, .58][distance] || .58;
+
+        element.style.opacity = distance > 2 ? '0' : distance === 0 ? '1' : '.62';
+        element.style.pointerEvents = distance > 2 ? 'none' : 'auto';
+        element.style.zIndex = 10 - distance;
+        element.style.transform =
+            `translateX(${offset * 73}%) scale(${scale}) rotateY(${-offset * 14}deg)`;
+    });
+
+    $('counter').textContent =
+        `${String(slideIndex + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+}
+
+/* ===== TIMELINE ===== */
+
+function renderTimeline() {
+    const timeline = $('timeline');
+    if (!timeline) return;
+
+    timeline.innerHTML = `
+        <div class="timeline-track"></div>
+        ${coursework.slice(0, 6).map((item, index) => `
+            <button class="timeline-item" type="button"
+                    data-index="${index}"
+                    aria-label="Xem bài ${index + 1}">
+                <span class="timeline-dot">${String(index + 1).padStart(2, '0')}</span>
+                <strong>BÀI ${String(index + 1).padStart(2, '0')}</strong>
+                <span>${esc(item.subject || item.module_ref || 'Bài tập')}</span>
+            </button>
+        `).join('')}
+    `;
+
+    timeline.querySelectorAll('.timeline-item').forEach(button => {
+        button.addEventListener('click', () => {
+            const index = Number(button.dataset.index);
+            const item = coursework[index];
+
+            if (!item) return;
+
+            timeline.querySelectorAll('.timeline-item')
+                .forEach(element => element.classList.toggle('active', element === button));
+
+            openDetail(item);
+        });
+    });
+}
+
+/* ===== FILTERS ===== */
+
+function renderFilters() {
+    const subjects = [...new Set(
+        coursework.map(item => item.subject).filter(Boolean)
+    )];
+
+    $('filters').innerHTML = [
+        '<button class="filter active" data-filter="all">Tất cả</button>',
+        ...subjects.map(subject => `
+            <button class="filter" data-filter="${esc(subject)}">
+                ${esc(subject)}
+            </button>
+        `)
+    ].join('');
+
+    $('filters').querySelectorAll('button').forEach(button => {
+        button.addEventListener('click', () => {
+            activeFilter = button.dataset.filter;
+
+            $('filters').querySelectorAll('.filter').forEach(element => {
+                element.classList.toggle('active', element === button);
+            });
+
+            renderCards();
+        });
+    });
+}
+
+/* ===== PROJECT CARDS ===== */
+
+function renderCards() {
+    const items = coursework.filter(item =>
+        activeFilter === 'all' || item.subject === activeFilter
+    );
+
+    if (!items.length) {
+        $('cards').innerHTML = `
+            <div class="empty">Không có bài tập thuộc nhóm này.</div>
+        `;
+        return;
+    }
+
+    $('cards').innerHTML = items.map(item => {
+        const index = coursework.indexOf(item);
+        const number = index + 1;
+        const src = getImages(item)[0];
+        const highlights = arr(item.highlights).slice(0, 3);
+
+        return `
+            <article class="card reveal-item">
+                <div class="card-image">
+                    ${src ? `
+                        <img src="${esc(src)}"
+                             alt="${esc(item.title || 'Ảnh bài tập')}"
+                             loading="lazy">
+                    ` : `
+                        <div class="image-placeholder">
+                            <b>${String(number).padStart(2, '0')}</b>
+                            <span>HỒ SƠ HỌC TẬP</span>
+                        </div>
+                    `}
+                </div>
+
+                <div class="card-body">
+                    <div class="card-meta">
+                        <span>BÀI ${String(number).padStart(2, '0')}</span>
+                        <span>${esc(item.subject || 'Học tập')}</span>
+                    </div>
+
+                    <h3>${esc(item.title || `Bài tập ${number}`)}</h3>
+                    <p>${esc(item.summary || 'Chưa có mô tả.')}</p>
+
+                    ${highlights.length ? `
+                        <div class="card-highlights">
+                            <ul>
+                                ${highlights.map(text => `<li>${esc(text)}</li>`).join('')}
+                            </ul>
+                        </div>
+                    ` : ''}
+
+                    <div class="card-bottom">
+                        <small>${esc(item.module_ref || 'Sản phẩm học tập')}</small>
+                        <button class="open-detail" type="button"
+                                data-id="${esc(item.id || number)}">
+                            Xem hồ sơ ↗
+                        </button>
+                    </div>
+                </div>
+            </article>
+        `;
+    }).join('');
+
+    $('cards').querySelectorAll('.card-image img').forEach(img => {
+        img.addEventListener('error', () => {
+            img.remove();
+
+            const placeholder = document.createElement('div');
+            placeholder.className = 'image-placeholder';
+            placeholder.innerHTML = `
+                <b>HỒ SƠ</b>
+                <span>CHƯA CÓ ẢNH MINH HỌA</span>
+            `;
+
+            img.closest('.card-image')?.appendChild(placeholder);
+        }, { once: true });
+    });
+
+    $('cards').querySelectorAll('.open-detail').forEach(button => {
+        button.addEventListener('click', () => {
+            const item = coursework.find(
+                entry => String(entry.id) === button.dataset.id
+            );
+
+            if (item) openDetail(item);
+        });
+    });
+
+    observeReveal();
+}
+
+/* ===== DETAIL DIALOG ===== */
+
+function section(title, body, full = false) {
+    return `
+        <section class="detail-box${full ? ' full' : ''}">
+            <h3>${title}</h3>
+            ${body}
+        </section>
+    `;
+}
+
+function list(items) {
+    const validItems = arr(items).filter(item => item !== null && item !== undefined);
+
+    if (!validItems.length) return '<p>Chưa có nội dung.</p>';
+
+    return `
+        <ul>
+            ${validItems.map(item => {
+                const value = typeof item === 'string'
+                    ? item
+                    : item.text || item.title || '';
+
+                return `<li>${esc(value)}</li>`;
+            }).join('')}
+        </ul>
+    `;
+}
+
+function openDetail(item) {
+    if (!item || typeof item !== 'object') return;
+
+    $('dialog-kicker').textContent =
+        item.module_ref || item.subject || 'Hồ sơ học tập';
+
+    $('dialog-title').textContent = item.title || 'Bài tập';
+    $('dialog-summary').textContent = item.summary || 'Chưa có mô tả.';
+
+    let html = '';
+
+    if (item.objective) {
+        html += section('Mục tiêu', `<p>${esc(item.objective)}</p>`);
+    }
+
+    if (item.requirements) {
+        html += section('Yêu cầu', `<p>${esc(item.requirements)}</p>`);
+    }
+
+    if (arr(item.highlights).length) {
+        html += section('Điểm chính', list(item.highlights), true);
+    }
+
+    if (item.content) {
+        html += section('Nội dung thực hiện', `<p>${esc(item.content)}</p>`, true);
+    }
+
+    const tools = arr(item.tools).filter(Boolean);
+
+    if (tools.length) {
+        html += section('Công cụ sử dụng', `
+            <div class="tool-list">
+                ${tools.map(tool => `
+                    <div class="tool">
+                        <strong>${esc(tool.name || 'Công cụ')}</strong>
+                        <span>
+                            ${esc(tool.purpose || '')}
+                            ${tool.reason ? `<br><i>Lý do: ${esc(tool.reason)}</i>` : ''}
+                        </span>
+                    </div>
+                `).join('')}
+            </div>
+        `, true);
+    }
+
+    const steps = arr(item.steps).filter(Boolean);
+
+    if (steps.length) {
+        html += section('Quy trình thực hiện', `
+            <div class="step-list">
+                ${steps.map((step, index) => `
+                    <div class="step">
+                        <strong>
+                            ${String(index + 1).padStart(2, '0')}
+                            · ${esc(step.step_title || 'Bước thực hiện')}
+                        </strong>
+                        <span>${esc(step.description || '')}</span>
+                        ${step.outcome ? `<em>Kết quả: ${esc(step.outcome)}</em>` : ''}
+                    </div>
+                `).join('')}
+            </div>
+        `, true);
+    }
+
+    if (item.result) {
+        html += section('Kết quả', `<p>${esc(item.result)}</p>`, true);
+    }
+
+    if (item.evaluation && typeof item.evaluation === 'object') {
+        const evaluation = item.evaluation;
+
+        const fields = [
+            ['Điểm đạt được', evaluation.achievements],
+            ['Điểm mạnh', evaluation.strengths],
+            ['Hạn chế', evaluation.limitations],
+            ['Hướng cải thiện', evaluation.improvements]
+        ].filter(field => field[1]);
+
+        if (fields.length) {
+            html += section('Tự đánh giá', `
+                <div class="evaluation-grid">
+                    ${fields.map(field => `
+                        <div>
+                            <b>${field[0]}</b>
+                            <p>${esc(field[1])}</p>
+                        </div>
+                    `).join('')}
+                </div>
+            `, true);
+        }
+    }
+
+    const infographicItems = arr(item.infographic?.items).filter(Boolean);
+
+    if (infographicItems.length) {
+        html += section('Tóm tắt trực quan', `
+            <div class="infographic-list">
+                ${infographicItems.map(entry => `
+                    <div class="infographic-item">
+                        <b>${esc(entry.title || '')}</b>
+                        <span>${esc(entry.text || '')}</span>
+                    </div>
+                `).join('')}
+            </div>
+        `, true);
+    }
+
+    const images = getImages(item);
+
+    if (images.length) {
+        html += section('Ảnh minh chứng', `
+            <div class="gallery">
+                ${images.map(src => `
+                    <a href="${esc(src)}" target="_blank" rel="noopener noreferrer">
+                        <img src="${esc(src)}"
+                             loading="lazy"
+                             alt="Ảnh minh chứng">
+                    </a>
+                `).join('')}
+            </div>
+        `, true);
+    }
+
+    const attachments = arr(item.attachments).filter(Boolean);
+
+    if (attachments.length) {
+        const files = attachments.map(file => {
+            const url = typeof file === 'string'
+                ? safeUrl(file)
+                : safeUrl(file.file || file.url || '');
+
+            const name = typeof file === 'string'
+                ? file.split('/').pop()
+                : file.name || 'Mở tệp';
+
+            if (!url) return '';
+
+            return `
+                <a class="file-link" href="${esc(url)}"
+                   target="_blank" rel="noopener noreferrer">
+                    <span>${esc(name)}</span>
+                    <b>↗</b>
+                </a>
+            `;
+        }).filter(Boolean);
+
+        if (files.length) {
+            html += section('Tệp sản phẩm', `
+                <div class="files">${files.join('')}</div>
+            `, true);
+        }
+    }
+
+    $('dialog-body').innerHTML = html ||
+        '<div class="empty">Chưa có nội dung chi tiết.</div>';
+
+    if (!$('detail').open) $('detail').showModal();
+}
+
+/* ===== SCROLL EFFECTS ===== */
+
+function observeReveal() {
+    if (revealObserver) revealObserver.disconnect();
+
+    const elements = document.querySelectorAll('.reveal-item');
+
+    if (!('IntersectionObserver' in window)) {
+        elements.forEach(element => element.classList.add('revealed'));
+        return;
+    }
+
+    revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('revealed');
+                revealObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: .08 });
+
+    elements.forEach(element => revealObserver.observe(element));
+}
+
+function updateScrollUI() {
+    const doc = document.documentElement;
+    const maxScroll = doc.scrollHeight - doc.clientHeight;
+    const percentage = maxScroll > 0 ? (doc.scrollTop / maxScroll) * 100 : 0;
+
+    $('progress').style.width = `${percentage}%`;
+    $('header').classList.toggle('scrolled', window.scrollY > 20);
+
+    const backTop = $('back-top');
+
+    if (backTop) {
+        backTop.classList.toggle('show', window.scrollY > 450);
+    }
+}
+
+/* ===== LOAD DATA ===== */
+
+async function load() {
+    $('cards').innerHTML = '<div class="loading-state">Đang tải hồ sơ học tập…</div>';
+
+    try {
+        const response = await fetch('./data/coursework.json', {
+            cache: 'no-store'
+        });
+
+        if (!response.ok) {
+            throw new Error(`Không thể tải dữ liệu (${response.status}).`);
+        }
+
+        const data = await response.json();
+        coursework = normalizeCoursework(data);
+
+    } catch (error) {
+        console.warn('Không tải được coursework.json:', error);
+        usedFallback = true;
+        coursework = FALLBACK.map(item => ({ ...item }));
+
+        $('cards').innerHTML = `
+            <div class="loading-state">
+                Không tải được dữ liệu CMS. Trang đang sử dụng dữ liệu dự phòng.
+            </div>
+        `;
+    }
+
+    $('total-count').textContent =
+        String(coursework.length).padStart(2, '0');
+
+    renderFilters();
+    renderTimeline();
+    renderCards();
+    if (usedFallback) {
+        $('cards').insertAdjacentHTML('afterbegin', `
+           <div class="loading-state" style="grid-column:1/-1">
+              Không thể kết nối dữ liệu CMS. Trang hiện đang hiển thị dữ liệu dự phòng.
+           </div>
+        `);
+    }
+    renderCarousel();
+}
+
+/* ===== EVENTS ===== */
+
+$('close-x').addEventListener('click', () => $('detail').close());
+$('close-bottom').addEventListener('click', () => $('detail').close());
+
+$('detail').addEventListener('click', event => {
+    if (event.target === $('detail')) $('detail').close();
+});
+
+$('detail').addEventListener('close', () => {
+    /* Dừng thao tác phụ khi đóng hồ sơ */
+});
+
+window.addEventListener('scroll', updateScrollUI, { passive: true });
+
+let touchX = 0;
+
+$('carousel').addEventListener('touchstart', event => {
+    touchX = event.changedTouches[0].screenX;
+}, { passive: true });
+
+$('carousel').addEventListener('touchend', event => {
+    const difference = event.changedTouches[0].screenX - touchX;
+
+    if (Math.abs(difference) > 40) {
+        moveSlide(difference < 0 ? 1 : -1);
+    }
+}, { passive: true });
+
+document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+        stopCarousel();
+    } else if (slides.length > 1 && !autoTimer) {
+        autoTimer = setInterval(() => moveSlide(1), 5000);
+    }
+});
+
+load();
+updateScrollUI();
 </script>
 </body></html>
