@@ -1,4 +1,4 @@
-# Thảo — Hybrid Portfolio
+# 26000346 Portfolio
 
 ## What's included
 - `index.html`: public portfolio (HTML/CSS/JS).
