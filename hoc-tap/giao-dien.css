@@ -39,6 +39,13 @@ h3{font-size:clamp(1.45rem,1.9vw,1.9rem);line-height:1.42;letter-spacing:-.034em
 .mast-row,.brand,nav,.actions,.btn,.circle,.foot-row,.eyebrow,.tool-head,.switch,.flourish{display:flex;align-items:center}
 .mast-row{height:var(--nav);justify-content:space-between;position:relative}
 .brand{gap:13px;font:600 clamp(1.2rem,1.7vw,1.55rem)/1.32 var(--serif);letter-spacing:-.045em;color:var(--wine)}
+.brand img{
+  width:auto;height:calc(var(--nav) - 26px);object-fit:contain;flex:none;
+  /* Nền be của thanh điều hướng hiện quanh huy hiệu, giữ màu trắng bên trong. */
+  --vien-hus:url("data:image/svg+xml,%3Csvg xmlns%3D%22http://www.w3.org/2000/svg%22 viewBox%3D%220 0 551 734%22%3E%3Cpath fill%3D%22white%22 d%3D%22M473 1 C522 12 550 66 550.5 139 C550 270 545 449 540 538 C535 634 434 733 302 733.5 C220 734 141 710 98 660 Q77 654 62 634 Q66 631 74 630 Q52 614 37 594 Q42 590 52 589 Q30 565 18 540 L27 538 Q8 512 6 494 Q11 493 18 495 Q2 463 .5 446 Q8 445 15 449 Q12 420 14 399 Q23 399 29 405 Q23 373 34 350 L43 358 Q49 333 62 318 L72 317 L72 275 L46 212 C18 194 6 168 6.5 133 C7 77 48 55.5 109 55.5 C198 55.5 323 71 415 66 C476 63 488 53 473 1 Z%22/%3E%3C/svg%3E");
+  -webkit-mask:var(--vien-hus) center/100% 100% no-repeat;
+  mask:var(--vien-hus) center/100% 100% no-repeat;
+}
 nav{gap:clamp(24px,3vw,52px);font-weight:500;font-size:.95rem}
 nav a{position:relative;padding:11px 0;color:#4a3835}
 nav a::after{content:"";position:absolute;bottom:3px;height:1.5px;left:0;right:0;background:var(--wine);transform:scaleX(0);transition:.32s var(--ease)}
@@ -275,7 +282,7 @@ th{background:var(--cream)}
 }
 @media(max-width:960px){
  :root{--nav:72px}
- .brand{gap:9px}.brand img{width:39px}
+ .brand{gap:9px}
  nav{gap:20px;font-size:.875rem}
  .cover{grid-template-columns:56% 44%;padding-block:56px}
  .cover .lead{max-width:92%;line-height:1.7}
