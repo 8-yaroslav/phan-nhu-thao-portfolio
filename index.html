@@ -13,6 +13,13 @@
 <script defer src="hoc-tap/du-lieu.js"></script>
 <script defer src="hoc-tap/chung.js"></script>
 <script defer src="hoc-tap/trang-chu.js"></script>
+<style>
+  .cover-art{mix-blend-mode:normal;max-width:500px}
+  .cover-art>svg{display:block;width:100%;height:auto}
+  @media(prefers-reduced-motion:no-preference){
+    .cover-art>svg{animation:zoom 2.1s var(--ease) both}
+  }
+</style>
 </head>
 <body id="home">
 <a class="skip" href="#main">Đến nội dung chính</a>
@@ -44,7 +51,28 @@
         </div>
       </div>
       <figure class="cover-art">
-        <img src="hoc-tap/thien-cau.webp" width="1254" height="1254" alt="Minh họa một thiên cầu với những đường quỹ đạo phía trên cuốn sách mở" fetchpriority="high">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 24 512 464" role="img" aria-labelledby="ten-minh-hoa">
+          <title id="ten-minh-hoa">Sinh viên đọc sách bên bàn học</title>
+          <g fill="#f7e8d2" stroke="#711a30" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Người đọc -->
+            <path d="M144 110h96v52a48 48 0 1 1-96 0z"/>
+            <path fill="#d8ae78" d="M144 162c-11-17-17-31-17-50 0-24 5-36 25-30 29-16 58-16 79-4 28 16 33 51 16 84l-7 2v-18c-25 2-48-9-64-32l-32 8z"/>
+            <path d="M109 282c11-35 42-56 83-56s72 21 83 56l-83 48z"/>
+            <!-- Ba quyển sách -->
+            <path d="M352 170h48v168h-48zM400 210h32v128h-32zM432 194h40v144h-40z"/>
+            <path fill="#d8ae78" d="M352 170h48v32h-48zM400 210h32v24h-32zM432 194h40v24h-40z"/>
+            <path stroke="#d8ae78" d="M376 266v24"/>
+            <!-- Sách mở -->
+            <path d="M88 294l104 22 104-22v44H88z"/>
+            <path fill="#d8ae78" d="M192 306c-32-22-72-31-108-26-9 1-14 7-12 15 1 7 6 11 14 10 39-5 75 6 106 33 31-27 67-38 106-33 8 1 13-3 14-10 2-8-3-14-12-15-36-5-76 4-108 26z"/>
+            <path d="M192 306v32"/>
+            <!-- Bàn học -->
+            <path d="M88 362h336v64H88z"/>
+            <path fill="#d8ae78" stroke="none" d="M96 402h320v16H96z"/>
+            <path d="M48 362h48v64q0 16-16 16H64q-16 0-16-16zM416 362h48v64q0 16-16 16h-16q-16 0-16-16z"/>
+            <rect x="24" y="338" width="464" height="32" rx="16"/>
+          </g>
+        </svg>
       </figure>
     </div>
     <div class="ruling" aria-hidden="true"><i></i></div>
