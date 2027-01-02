@@ -5,17 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bài tập và sản phẩm · Phan Như Thảo · VNU1001</title>
 <meta name="description" content="Khám phá các bài thực hành học phần Nhập môn công nghệ số và ứng dụng trí tuệ nhân tạo.">
-<meta name="theme-color" content="#fffdf4">
-<link rel="icon" href="meo/chan.svg" type="image/svg+xml">
-<link rel="preload" href="meo/chu/BeVietnamPro-Black.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#faf6ed">
+<link rel="icon" href="hoc-tap/dau-sach.svg" type="image/svg+xml">
+<link rel="preload" as="font" href="hoc-tap/chu/notoserif-n500.woff2" type="font/woff2" crossorigin>
 <link rel="preload" as="font" href="hoc-tap/chu/bevietnampro-n400.woff2" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="hoc-tap/giao-dien.css">
 <script defer src="hoc-tap/du-lieu.js"></script>
-<script defer src="meo/chung.js"></script>
-<script defer src="meo/nhan-vo.js"></script>
-<script defer src="meo/bai-tap.js"></script>
-<link rel="stylesheet" href="meo/so-tay.css">
-<script src="meo/chuyen-dong.js"></script>
+<script defer src="hoc-tap/chung.js"></script>
+<script defer src="hoc-tap/bai-tap.js"></script>
 </head>
 <body id="home">
 <a class="skip" href="#main">Đến nội dung chính</a>
@@ -33,22 +30,42 @@
       <a href="projects.html" aria-current="page">Bài tập</a>
       <a href="index.html#reflection">Tổng kết</a>
     </nav>
-    <button type="button" id="motion" role="switch" aria-label="Hiệu ứng chuyển động" aria-checked="true"><span>Hiệu ứng</span><span class="track"><i></i></span></button>
   </div>
   <div class="read-track" role="progressbar" aria-label="Tiến độ đọc" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progress"></div></div>
 </header>
+<!-- Bộ lọc chỉ đổi màu hiển thị. Giữ nguyên kênh trong suốt của ảnh gốc. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="muc-do-do" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 .443137
+        0 0 0 0 .101961
+        0 0 0 0 .188235
+        0 0 0 1 0"/>
+    </filter>
+    <filter id="mau-thu-muc" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="
+        1.951426 0 .631777 0 -1.509351
+        1.033157 0 .982105 0 -1.046037
+        1.011193 0 .727375 0 -.901762
+        0 0 0 1 0"/>
+    </filter>
+    <filter id="mau-tro-ly" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 1 0"/>
+      <feComponentTransfer>
+        <feFuncR type="table" tableValues=".32 .45 .76 .63 .62 .69 .83 .98 1"/>
+        <feFuncG type="table" tableValues=".06 .10 .52 .27 .24 .36 .63 .89 .99"/>
+        <feFuncB type="table" tableValues=".12 .17 .22 .23 .31 .40 .56 .77 .94"/>
+      </feComponentTransfer>
+    </filter>
+  </defs>
+</svg>
 <main id="main">
   <section class="shelf" aria-labelledby="course-title">
     <div class="wrap">
       <div class="feature" id="feature">
         <div class="focus-copy">
-          <p class="eyebrow line"><svg class="print" viewBox="0 0 56 52" aria-hidden="true"><g transform="translate(28 27)">
-   <path d="M-14 5C-23 15-15 23-4 20Q0 19 5 20C18 24 22 12 14 5L7-3Q0-10-7-3Z"/>
-   <ellipse cx="-19" cy="-5" rx="5.5" ry="7.5" transform="rotate(-26 -19 -5)"/>
-   <ellipse cx="19" cy="-5" rx="5.5" ry="7.5" transform="rotate(26 19 -5)"/>
-   <ellipse cx="-7.4" cy="-15" rx="5.6" ry="8" transform="rotate(-7 -7.4 -15)"/>
-   <ellipse cx="7.4" cy="-15" rx="5.6" ry="8" transform="rotate(7 7.4 -15)"/>
-  </g></svg>Học phần VNU1001</p>
+          <p class="eyebrow line">Học phần VNU1001</p>
           <h1 id="course-title">Bài tập <em>và sản phẩm</em></h1>
           <div id="focus-text" aria-live="polite" aria-atomic="true"></div>
           <div class="actions">
@@ -60,40 +77,7 @@
             </div>
           </div>
         </div>
-        <button id="focus-image" aria-label="Xem bài tập đang chọn" aria-haspopup="dialog"><span class="folder-scene">
- <svg aria-hidden="true" class="sketch" viewBox="0 0 520 404">
-  <ellipse cx="260" cy="364" rx="193" ry="10" fill="#16151a" opacity=".12" stroke="none"/>
-  <path d="M84 346 66 141Q64 120 82 120H193L220 146H433Q451 146 448 165L427 351Z" fill="#f8b54b"/>
-  <g class="peep">
-   <path fill="#26252c" d="M217 150Q208 108 232 82Q232 30 238 28Q245 25 276 49Q308 37 342 50Q371 23 379 26Q386 29 384 88Q401 114 397 157Z"/>
-   <path fill="#ffa5c3" d="M244 70 246 46 264 56Zm109-13 19-13v25Z" stroke-width="3"/>
-   <g class="eyes" fill="#fffdf8" stroke-width="3.4">
-    <ellipse cx="275" cy="95" rx="22" ry="24"/><ellipse cx="337" cy="95" rx="22" ry="24"/>
-    <g fill="#17161c"><ellipse cx="278" cy="101" rx="7" ry="11"/><ellipse cx="334" cy="101" rx="7" ry="11"/></g>
-   </g>
-   <path d="M302 115h8l-4 3Z" stroke="#ffa8b8"/><path d="m235 113-33-6m34 16-26 5m166-15 32-7m-33 16 23 5" stroke-width="3.8"/>
-  </g>
-  <g class="files">
-   <rect transform="rotate(-6 250 235)" x="115" y="144" width="277" height="190" rx="6" fill="#fffcf7"/>
-   <rect transform="rotate(5 250 235)" x="136" y="145" width="272" height="199" rx="6" fill="#fffcf7"/>
-   <path d="m159 166 173 14m-176-1 64 5m148-7 20 1m-16-6 10 11" stroke-width="3.5"/>
-  </g>
-  <path class="folder-front" d="M75 197H282L311 170H453Q474 170 468 192L430 348Q426 365 409 365H106Q89 365 87 350L54 219Q49 197 75 197Z"/>
-  <path d="m74 222 13 51m3 12 2 10" stroke="#fffaff" stroke-width="6" opacity=".78"/>
-  <g fill="#26252c" stroke-width="4">
-   <path d="M248 140c0-22 36-25 38 1q2 17-12 14-6 4-12 0-15 2-14-15Z" transform="translate(0 -10)"/>
-   <path d="M332 146c0-22 36-25 38 1q2 17-12 14-6 4-12 0-15 2-14-15Z" transform="translate(0 -9)"/>
-  </g>
-  <g stroke-width="4" fill="#ffdf56" class="twinkles">
-   <path d="M101 36Q105 61 123 64Q104 70 101 91Q97 70 79 64Q98 60 101 36Z"/>
-   <path d="M472 83Q476 105 490 108Q475 112 472 131Q468 112 455 108Q470 104 472 83Z"/>
-   <path fill="#ff93b6" d="m366 264 18 10 18-9-4 21 15 15-21 2-9 19-10-18-21-4 16-14Z" transform="rotate(-12 380 290)"/>
-  </g>
-  <g stroke-width="5"><path d="m155 89 15 16m1-32 9 19m-44 14 22 10M13 364h30m18 0h422m15 0h14"/></g>
- </svg>
- <span id="folder-art"></span>
-</span>
-</button>
+        <button id="focus-image" aria-label="Xem bài tập đang chọn" aria-haspopup="dialog"></button>
       </div>
       <div id="timeline" role="group" aria-label="Dòng thời gian bài tập"></div>
     </div>
@@ -101,43 +85,6 @@
   <section id="coursework" class="part wrap collection">
     <p class="eyebrow line">Hồ sơ học tập</p>
     <h2>Danh sách <em>bài tập</em></h2>
-    <div id="logbook" aria-live="polite"><span id="opened"></span><span class="paw-log" aria-hidden="true"><svg class="print" viewBox="0 0 56 52" aria-hidden="true"><g transform="translate(28 27)">
-   <path d="M-14 5C-23 15-15 23-4 20Q0 19 5 20C18 24 22 12 14 5L7-3Q0-10-7-3Z"/>
-   <ellipse cx="-19" cy="-5" rx="5.5" ry="7.5" transform="rotate(-26 -19 -5)"/>
-   <ellipse cx="19" cy="-5" rx="5.5" ry="7.5" transform="rotate(26 19 -5)"/>
-   <ellipse cx="-7.4" cy="-15" rx="5.6" ry="8" transform="rotate(-7 -7.4 -15)"/>
-   <ellipse cx="7.4" cy="-15" rx="5.6" ry="8" transform="rotate(7 7.4 -15)"/>
-  </g></svg><svg class="print" viewBox="0 0 56 52" aria-hidden="true"><g transform="translate(28 27)">
-   <path d="M-14 5C-23 15-15 23-4 20Q0 19 5 20C18 24 22 12 14 5L7-3Q0-10-7-3Z"/>
-   <ellipse cx="-19" cy="-5" rx="5.5" ry="7.5" transform="rotate(-26 -19 -5)"/>
-   <ellipse cx="19" cy="-5" rx="5.5" ry="7.5" transform="rotate(26 19 -5)"/>
-   <ellipse cx="-7.4" cy="-15" rx="5.6" ry="8" transform="rotate(-7 -7.4 -15)"/>
-   <ellipse cx="7.4" cy="-15" rx="5.6" ry="8" transform="rotate(7 7.4 -15)"/>
-  </g></svg><svg class="print" viewBox="0 0 56 52" aria-hidden="true"><g transform="translate(28 27)">
-   <path d="M-14 5C-23 15-15 23-4 20Q0 19 5 20C18 24 22 12 14 5L7-3Q0-10-7-3Z"/>
-   <ellipse cx="-19" cy="-5" rx="5.5" ry="7.5" transform="rotate(-26 -19 -5)"/>
-   <ellipse cx="19" cy="-5" rx="5.5" ry="7.5" transform="rotate(26 19 -5)"/>
-   <ellipse cx="-7.4" cy="-15" rx="5.6" ry="8" transform="rotate(-7 -7.4 -15)"/>
-   <ellipse cx="7.4" cy="-15" rx="5.6" ry="8" transform="rotate(7 7.4 -15)"/>
-  </g></svg><svg class="print" viewBox="0 0 56 52" aria-hidden="true"><g transform="translate(28 27)">
-   <path d="M-14 5C-23 15-15 23-4 20Q0 19 5 20C18 24 22 12 14 5L7-3Q0-10-7-3Z"/>
-   <ellipse cx="-19" cy="-5" rx="5.5" ry="7.5" transform="rotate(-26 -19 -5)"/>
-   <ellipse cx="19" cy="-5" rx="5.5" ry="7.5" transform="rotate(26 19 -5)"/>
-   <ellipse cx="-7.4" cy="-15" rx="5.6" ry="8" transform="rotate(-7 -7.4 -15)"/>
-   <ellipse cx="7.4" cy="-15" rx="5.6" ry="8" transform="rotate(7 7.4 -15)"/>
-  </g></svg><svg class="print" viewBox="0 0 56 52" aria-hidden="true"><g transform="translate(28 27)">
-   <path d="M-14 5C-23 15-15 23-4 20Q0 19 5 20C18 24 22 12 14 5L7-3Q0-10-7-3Z"/>
-   <ellipse cx="-19" cy="-5" rx="5.5" ry="7.5" transform="rotate(-26 -19 -5)"/>
-   <ellipse cx="19" cy="-5" rx="5.5" ry="7.5" transform="rotate(26 19 -5)"/>
-   <ellipse cx="-7.4" cy="-15" rx="5.6" ry="8" transform="rotate(-7 -7.4 -15)"/>
-   <ellipse cx="7.4" cy="-15" rx="5.6" ry="8" transform="rotate(7 7.4 -15)"/>
-  </g></svg><svg class="print" viewBox="0 0 56 52" aria-hidden="true"><g transform="translate(28 27)">
-   <path d="M-14 5C-23 15-15 23-4 20Q0 19 5 20C18 24 22 12 14 5L7-3Q0-10-7-3Z"/>
-   <ellipse cx="-19" cy="-5" rx="5.5" ry="7.5" transform="rotate(-26 -19 -5)"/>
-   <ellipse cx="19" cy="-5" rx="5.5" ry="7.5" transform="rotate(26 19 -5)"/>
-   <ellipse cx="-7.4" cy="-15" rx="5.6" ry="8" transform="rotate(-7 -7.4 -15)"/>
-   <ellipse cx="7.4" cy="-15" rx="5.6" ry="8" transform="rotate(7 7.4 -15)"/>
-  </g></svg></span></div>
     <div class="filters" id="filters" role="group" aria-label="Lọc bài theo chủ đề"></div>
     <div class="cards" id="cards" aria-live="polite"></div>
     <noscript>Hãy bật JavaScript để xem sáu bài tập.</noscript>
@@ -156,13 +103,7 @@
   </section>
 </main>
 <dialog id="detail" aria-labelledby="dialog-title">
-  <div class="dialog-bar"><svg class="print" viewBox="0 0 56 52" aria-hidden="true"><g transform="translate(28 27)">
-   <path d="M-14 5C-23 15-15 23-4 20Q0 19 5 20C18 24 22 12 14 5L7-3Q0-10-7-3Z"/>
-   <ellipse cx="-19" cy="-5" rx="5.5" ry="7.5" transform="rotate(-26 -19 -5)"/>
-   <ellipse cx="19" cy="-5" rx="5.5" ry="7.5" transform="rotate(26 19 -5)"/>
-   <ellipse cx="-7.4" cy="-15" rx="5.6" ry="8" transform="rotate(-7 -7.4 -15)"/>
-   <ellipse cx="7.4" cy="-15" rx="5.6" ry="8" transform="rotate(7 7.4 -15)"/>
-  </g></svg><span id="dialog-ref" class="eyebrow"></span>
+  <div class="dialog-bar"><span id="dialog-ref" class="eyebrow"></span>
     <select id="jump" aria-label="Mục lục bài tập"><option>Mục lục</option></select>
     <button id="close-detail" class="circle" aria-label="Đóng bài tập" autofocus>×</button>
     <div class="dialog-progress" aria-hidden="true"></div>

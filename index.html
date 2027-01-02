@@ -5,17 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hồ sơ học tập · Phan Như Thảo · VNU1001</title>
 <meta name="description" content="Hồ sơ học tập của Phan Như Thảo, sinh viên ngành Khoa học dữ liệu, Trường Đại học Khoa học Tự nhiên, ĐHQGHN.">
-<meta name="theme-color" content="#fffdf4">
-<link rel="icon" href="meo/chan.svg" type="image/svg+xml">
-<link rel="preload" href="meo/chu/BeVietnamPro-Black.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#faf6ed">
+<link rel="icon" href="hoc-tap/dau-sach.svg" type="image/svg+xml">
+<link rel="preload" as="font" href="hoc-tap/chu/notoserif-n500.woff2" type="font/woff2" crossorigin>
 <link rel="preload" as="font" href="hoc-tap/chu/bevietnampro-n400.woff2" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="hoc-tap/giao-dien.css">
 <script defer src="hoc-tap/du-lieu.js"></script>
-<script defer src="meo/chung.js"></script>
+<script defer src="hoc-tap/chung.js"></script>
 <script defer src="hoc-tap/trang-chu.js"></script>
-
-<link rel="stylesheet" href="meo/so-tay.css">
-<script src="meo/chuyen-dong.js"></script>
+<style>
+  .cover-art{mix-blend-mode:normal;max-width:500px}
+  .cover-art>svg{display:block;width:100%;height:auto}
+  @media(prefers-reduced-motion:no-preference){
+    .cover-art>svg{animation:zoom 2.1s var(--ease) both}
+  }
+</style>
 </head>
 <body id="home">
 <a class="skip" href="#main">Đến nội dung chính</a>
@@ -33,7 +37,6 @@
       <a href="projects.html" >Bài tập</a>
       <a href="#reflection">Tổng kết</a>
     </nav>
-    <button type="button" id="motion" role="switch" aria-label="Hiệu ứng chuyển động" aria-checked="true"><span>Hiệu ứng</span><span class="track"><i></i></span></button>
   </div>
   <div class="read-track" role="progressbar" aria-label="Tiến độ đọc" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progress"></div></div>
 </header>
@@ -41,157 +44,41 @@
   <section class="opening">
     <div class="wrap cover">
       <div class="cover-copy">
-        <div class="label-row intro-anim"><p class="eyebrow line"><svg class="print" viewBox="0 0 56 52" aria-hidden="true"><g transform="translate(28 27)">
-   <path d="M-14 5C-23 15-15 23-4 20Q0 19 5 20C18 24 22 12 14 5L7-3Q0-10-7-3Z"/>
-   <ellipse cx="-19" cy="-5" rx="5.5" ry="7.5" transform="rotate(-26 -19 -5)"/>
-   <ellipse cx="19" cy="-5" rx="5.5" ry="7.5" transform="rotate(26 19 -5)"/>
-   <ellipse cx="-7.4" cy="-15" rx="5.6" ry="8" transform="rotate(-7 -7.4 -15)"/>
-   <ellipse cx="7.4" cy="-15" rx="5.6" ry="8" transform="rotate(7 7.4 -15)"/>
-  </g></svg>Học phần VNU1001</p><span class="byline">Phan Như Thảo</span></div>
-        <h1 class="intro-anim"><span>Hồ sơ<svg class="rays" viewBox="0 0 80 76" aria-hidden="true"><path d="M8 37Q13 17 13 8M29 47Q47 23 58 17M40 66Q55 60 73 59"/></svg></span> <em>học tập</em></h1>
+        <p class="eyebrow line intro-anim">Học phần VNU1001</p>
+        <h1 class="intro-anim">Hồ sơ <em>học tập</em></h1>
         <p class="course-title intro-anim">Nhập môn công nghệ số<br>và ứng dụng trí tuệ nhân tạo</p>
         <p class="lead intro-anim">Tôi lưu lại ở đây những bài tập, sản phẩm và điều mình học được trong quá trình rèn luyện kỹ năng số.</p>
         <div class="actions intro-anim">
-          <a class="btn" href="projects.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 18V5q0-1.5 1.5-1.5h5l2.5 3h8q1 0 1 1v2M3 19l2-8.5q.3-1 1.5-1h15q1 0 .7 1L20 19q-.3 1.5-1.5 1.5H4.8Q3 20.5 3 19Z"/></svg>Khám phá bài tập</a>
-          <a class="btn ghost" href="#about"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4.5 20c.8-8 14.2-8 15 0Z"/></svg>Đôi nét về tôi</a>
+          <a class="btn" href="projects.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1Zm0 0v14"/></svg>Khám phá bài tập</a>
+          <a class="btn ghost" href="#about">Đôi nét về tôi</a>
         </div>
       </div>
-      <button class="cover-art" id="cat" aria-label="Chọc chú mèo trông bài" type="button">
-<svg class="sketch" viewBox="0 0 664 540" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
- <defs>
-  <path id="twinkle" d="M0-25Q4-5 20 0Q5 4 0 25Q-3 5-20 0Q-4-6 0-25Z"/>
-  <g id="paw-print" stroke="none">
-   <path d="M-14 5C-23 15-15 23-4 20Q0 19 5 20C18 24 22 12 14 5L7-3Q0-10-7-3Z"/>
-   <ellipse cx="-19" cy="-5" rx="5.5" ry="7.5" transform="rotate(-26 -19 -5)"/>
-   <ellipse cx="19" cy="-5" rx="5.5" ry="7.5" transform="rotate(26 19 -5)"/>
-   <ellipse cx="-7.4" cy="-15" rx="5.6" ry="8" transform="rotate(-7 -7.4 -15)"/>
-   <ellipse cx="7.4" cy="-15" rx="5.6" ry="8" transform="rotate(7 7.4 -15)"/>
-  </g>
-  <g id="earphone">
-   <rect x="-23" y="-52" width="47" height="100" rx="22" fill="#6960bc"/>
-   <rect x="-9" y="-52" width="39" height="100" rx="19" fill="#b6a0ff"/>
-   <path d="M0-31Q0-40 9-42" stroke="#f6f0ff" stroke-width="5"/>
-   <path d="M1 9 15-16 13 1H22L6 24 9 8Z" stroke-width="2.5" fill="#ffe56b"/>
-  </g>
- </defs>
- <!-- Tra bảng, đến khi bị phát hiện -->
- <g class="flight">
-  <path class="trail" d="M14 215C49 237 118 213 96 181C75 152 44 202 83 205C123 208 139 163 132 131" stroke-width="3.5" stroke-dasharray="9 10"/>
-  <g class="plane" stroke-width="4">
-   <path fill="#fff" d="M64 102 179 53 140 145 113 119 91 137 95 115Z"/>
-   <path fill="#94e0cc" d="M95 115 179 53 111 118 91 137Z"/>
-   <path d="m110 118 10 8"/>
-  </g>
- </g>
- <g class="twinkles" fill="#ffdf52" stroke-width="4">
-  <use href="#twinkle" x="61" y="291"/><use href="#twinkle" x="554" y="192"/>
-  <use href="#twinkle" x="579" y="168" transform="translate(273 84) scale(.55)"/>
-  <path d="m149 269 7 10 13 2-9 9 2 14-12-7-12 7 2-14-10-9 14-2Z" fill="#ff9dbe" transform="translate(-23 -15) rotate(15 149 285)"/>
- </g>
- <path stroke-width="5" d="M29 461H629m11 0h12m-647 0h9"/>
- <ellipse cx="335" cy="465" rx="281" ry="12" fill="#211e28" stroke="none" opacity=".1"/>
- <g class="tail">
-  <path fill="#26252c" d="M445 391Q510 409 529 377C553 340 511 318 526 280C543 236 608 234 620 274C632 315 593 324 580 296C573 281 561 293 568 306C605 379 556 456 463 437Z"/>
-  <path d="M570 254Q583 260 585 275m-27-16q7 1 10 8" stroke="#54525c" stroke-width="6"/>
- </g>
- <path d="M181 455Q177 269 290 244L411 253Q511 287 510 454Z" fill="#26252c"/>
- <g class="head">
-  <!-- Vành tai nghe -->
-  <path fill="#b29bff" d="M184 216C155 17 501 7 480 224L459 221C472 35 182 51 204 219Z"/>
-  <path d="M271 101Q310 84 353 95" stroke="#fff9ff" stroke-width="5"/>
-  <!-- Tai mèo và má -->
-  <path d="M205 186C201 164 198 88 213 80C222 74 257 96 278 117C309 110 351 110 382 117C412 84 447 66 454 78C463 95 466 146 456 184C500 245 466 327 336 327C204 327 161 258 205 186Z" fill="#25242b"/>
-  <path d="M219 159Q215 126 221 102Q239 111 258 128ZM405 129Q426 106 440 101Q446 120 442 158Z" stroke-width="4" fill="#ffa8bb"/>
-  <path d="M292 133Q277 134 265 141m42-9 4-1" stroke="#55515f" stroke-width="5"/>
-  <g transform="translate(188 215) rotate(-10)"><use href="#earphone" transform="scale(-1 1)"/></g>
-  <g transform="translate(474 215) rotate(10)"><use href="#earphone"/></g>
-  <g stroke="#18171e" stroke-width="4.5"><path d="m223 249-74-19m74 32-72 8m287-21 76-17m-76 30 67 8"/></g>
-  <g stroke="none" fill="#ff9fb0">
-   <ellipse cx="245" cy="249" rx="19" ry="10" transform="rotate(-9 245 249)"/>
-   <ellipse cx="417" cy="249" rx="19" ry="10" transform="rotate(9 417 249)"/>
-  </g>
-  <g stroke="#a94963" stroke-width="2.5">
-   <path d="m236 247-2 7m12-9-3 9m12-9-3 7m156-7-2 7m12-6-3 8m12-6-3 7"/>
-  </g>
-  <g class="eyes" fill="#fffdf2" stroke-width="4">
-   <ellipse cx="280" cy="205" rx="39" ry="42" transform="rotate(7 280 205)"/>
-   <ellipse cx="380" cy="205" rx="39" ry="42" transform="rotate(-7 380 205)"/>
-   <g class="look" stroke="none">
-    <g fill="#16151b"><ellipse cx="285" cy="211" rx="15.5" ry="22"/><ellipse cx="375" cy="211" rx="15.5" ry="22"/></g>
-    <circle cx="290" cy="201" r="5"/><circle cx="380" cy="201" r="5"/>
-   </g>
-  </g>
-  <g class="nap" stroke="#fffdf2" stroke-width="6"><path d="M258 205Q280 226 302 205M358 205Q380 226 402 205"/></g>
-  <g class="squint" stroke="#fffdf2" stroke-width="6"><path d="m262 187 34 19-37 16m139-35-34 19 37 16"/></g>
-  <path d="M323 235Q330 233 337 235L330 242Z" fill="#ffb3c4" stroke="#ffb3c4" stroke-width="3"/>
-  <path d="M330 242C330 254 314 260 310 249M330 242C330 254 346 260 350 249" stroke="#fff7ef" stroke-width="4"/>
-  <path d="M292 266q40 13 73 0" stroke="#19191c" stroke-width="4"/>
-  <g class="pop-rays" stroke-width="6"><path d="m184 65-14-21m39 12-3-28m-35 61-24-7"/></g>
- </g>
- <!-- Chồng sách và bút chì -->
- <g stroke-width="4.4">
-  <path d="M190 421H61Q39 421 39 440Q39 460 58 460H195L199 450 196 433Z" fill="#86debe"/>
-  <path d="M173 429H70Q56 429 56 441Q56 453 70 453H177Z" fill="#fffefa" stroke-width="3.5"/>
-  <path d="M77 438h36m-26 7h43" stroke-width="2.5"/>
-  <path d="M142 438v32l-11-7-9 7v-32" fill="#ff96b7" stroke-width="3"/>
-  <g transform="rotate(-3 118 400)">
-   <path d="M52 383h134q19 1 19 19t-21 18H54q-12-2-12-18 0-18 10-19Z" fill="#ff9dbb"/>
-   <path d="M66 383q-11 18 0 36m12-36q-11 18 0 36m16-18h38" stroke-width="3.4"/>
-  </g>
-  <path d="M178 345H85q-22 0-22 18t19 18h111v-36Z" fill="#ffdc59"/>
-  <path d="M180 353H89q-14 0-14 11t13 10h93" fill="#fffdf8" stroke-width="3.3"/>
-  <path d="M88 364h53" stroke-width="2.8"/>
-  <g transform="rotate(7 130 340)" stroke-width="3.5">
-   <path d="M69 327h108v15H69l-24-8Z" fill="#ffbe63"/>
-   <path d="M69 327v15l-24-8Z" fill="#fff1ce"/><path d="m57 331v7l-12-4Z" fill="#16151b"/>
-   <path d="M79 334h72" stroke-width="2.4"/>
-  </g>
- </g>
- <!-- Máy tính và bộ hình dán -->
- <path d="M190 454 155 300Q151 281 169 281H450Q465 281 462 298L432 454Z" fill="#8c7ac9"/>
- <path d="M183 454 148 300Q144 281 162 281H437Q454 281 450 300L420 454Z" fill="#b8a6ff"/>
- <path d="m164 302 9 42m3 12 2 8" stroke-width="5" stroke="#eee8ff"/>
- <path d="M175 444h316q5 0 5 5 0 13-17 13H191q-14 0-16-18Z" fill="#8a73df"/>
- <path d="M178 444h236v18H190q-15 0-15-15Z" fill="#cfc2ff"/>
- <g transform="translate(304 367) rotate(-10)">
-  <use href="#paw-print" transform="scale(1.49)" fill="#fffbf3"/>
- </g>
- <g transform="translate(225 392) rotate(-15)" stroke-width="3.3">
-  <circle r="25" fill="#ffde52" stroke="white" stroke-width="10"/>
-  <circle r="25" fill="#ffde52"/>
-  <path d="M-8-10v6M6-10v6m-19 9q12 16 25 0"/>
- </g>
- <g transform="translate(390 337) rotate(13)" stroke-width="3.5">
-  <path d="M0 20C-40-3-17-28 0-12C17-28 40-3 0 20Z" stroke="#fff" stroke-width="11"/>
-  <path d="M0 20C-40-3-17-28 0-12C17-28 40-3 0 20Z" fill="#ff91b1"/>
- </g>
- <g class="paws" fill="#28272e" stroke-width="4.5">
-  <g class="left-paw"><path d="M216 280C225 248 273 254 275 286C276 307 263 308 255 304Q246 311 238 304C224 310 211 298 216 280Z"/><path d="M238 304q-5-8-2-16m19 16q-5-8-2-16"/></g>
-  <g class="right-paw"><path d="M378 281C384 252 431 253 435 282Q438 310 416 304Q405 311 398 304C384 310 375 297 378 281Z"/><path d="M416 304q5-8 2-16m-20 16q5-8 2-16"/></g>
- </g>
- <!-- Tách cá -->
- <g stroke-width="4.6">
-  <g class="steam" transform="translate(-9 0)"><path d="M521 363q-12-9-4-20t-2-21m24 45q-7-8-1-17" stroke-width="3.5"/></g>
-  <path d="M555 390Q609 370 610 407T554 446L555 430Q592 429 593 409T555 407Z" fill="#ffd952"/>
-  <path d="M486 381H574Q577 461 549 461H511Q486 461 486 381Z" fill="#ffda55"/>
-  <path d="M499 393q-2 16 4 29" stroke="#fff3b1" stroke-width="5"/>
-  <path d="M543 420c-9-10-24-10-33 0q16 18 33 0l10 8v-17Z" fill="#fff5d1" stroke-width="3.6"/>
-  <circle cx="521" cy="420" r="2.5" fill="#141319" stroke="none"/>
- </g>
- <g class="bubble">
-  <path d="M476 97C430 86 433 35 483 23C543 8 618 18 628 57C640 100 565 112 519 105L470 130Z" fill="#fffefa" stroke-width="4.4"/>
-  <text id="cat-says" x="536" y="72" fill="#16151b" stroke="none" text-anchor="middle">Nộp rồi... nhỉ?</text>
- </g>
- <g transform="rotate(-5 350 513)">
-  <text x="353" y="520" text-anchor="middle" fill="#393442" stroke="none" class="poke-label">Chọc mèo thử đi!</text>
-  <path d="M451 510q55 3 41-27m-8 11 7-14 14 9" stroke-width="3.4"/>
- </g>
-</svg>
-<span class="sr" role="status" id="cat-status"></span>
-</button>
-
+      <figure class="cover-art">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 24 512 464" role="img" aria-labelledby="ten-minh-hoa">
+          <title id="ten-minh-hoa">Sinh viên đọc sách bên bàn học</title>
+          <g fill="#f7e8d2" stroke="#711a30" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Người đọc -->
+            <path d="M144 110h96v52a48 48 0 1 1-96 0z"/>
+            <path fill="#d8ae78" d="M144 162c-11-17-17-31-17-50 0-24 5-36 25-30 29-16 58-16 79-4 28 16 33 51 16 84l-7 2v-18c-25 2-48-9-64-32l-32 8z"/>
+            <path d="M109 282c11-35 42-56 83-56s72 21 83 56l-83 48z"/>
+            <!-- Ba quyển sách -->
+            <path d="M352 170h48v168h-48zM400 210h32v128h-32zM432 194h40v144h-40z"/>
+            <path fill="#d8ae78" d="M352 170h48v32h-48zM400 210h32v24h-32zM432 194h40v24h-40z"/>
+            <path stroke="#d8ae78" d="M376 266v24"/>
+            <!-- Sách mở -->
+            <path d="M88 294l104 22 104-22v44H88z"/>
+            <path fill="#d8ae78" d="M192 306c-32-22-72-31-108-26-9 1-14 7-12 15 1 7 6 11 14 10 39-5 75 6 106 33 31-27 67-38 106-33 8 1 13-3 14-10 2-8-3-14-12-15-36-5-76 4-108 26z"/>
+            <path d="M192 306v32"/>
+            <!-- Bàn học -->
+            <path d="M88 362h336v64H88z"/>
+            <path fill="#d8ae78" stroke="none" d="M96 402h320v16H96z"/>
+            <path d="M48 362h48v64q0 16-16 16H64q-16 0-16-16zM416 362h48v64q0 16-16 16h-16q-16 0-16-16z"/>
+            <rect x="24" y="338" width="464" height="32" rx="16"/>
+          </g>
+        </svg>
+      </figure>
     </div>
-    
+    <div class="ruling" aria-hidden="true"><i></i></div>
   </section>
   <div class="identity">
     <dl class="wrap">
@@ -205,7 +92,7 @@
     <div data-in>
       <p class="eyebrow line">Giới thiệu</p>
       <h2>Đôi nét <em>về tôi</em></h2>
-      <p class="signature">Phan Như Thảo<svg class="doodle" viewBox="0 0 114 114" aria-hidden="true"><g transform="rotate(12 57 57)"><path d="M56 6Q59 6 71 34L104 39Q110 40 105 46L82 68L87 99Q87 105 80 101L56 87L29 101Q23 104 24 97L30 68L7 46Q2 40 10 39L41 34Q52 6 56 6Z" fill="#ffdf4e"/><path d="M47 48v7m18-7v7m-19 9q9 11 20 0"/></g></svg></p>
+      <p class="signature">Phan Như Thảo</p>
     </div>
     <div data-in>
       <div id="about-text" class="bio"><p>Tôi là sinh viên ngành Khoa học dữ liệu, quan tâm đến công nghệ, toán học và khả năng ứng dụng dữ liệu trong mọi lĩnh vực.</p></div>
@@ -258,25 +145,7 @@
 <article><a href="projects.html#bai-2">Bài 02</a><a href="projects.html#bai-3">Bài 03</a><h4>Đặt câu hỏi có thể kiểm tra</h4><p>Một mô hình có thể đoán đúng phần lớn trường hợp mà bỏ sót cả nhóm khách hàng tôi quan tâm. Một câu trả lời cũng có thể đủ ba đề mục dù tài liệu thiếu dữ kiện. Khi học Khoa học dữ liệu, tôi sẽ ghi lại cách chia dữ liệu, thước đo và nguồn của từng con số để người khác có thể kiểm tra lại.</p></article>
 <article><a href="projects.html#bai-5">Bài 05</a><a href="projects.html#bai-6">Bài 06</a><h4>Biết phần nào mình phải tự làm</h4><p>Khi rút một lời cảnh báo xuống vài dòng, tôi phải chọn điều gì có thể lược bỏ mà vẫn giữ đúng ý. Lần tới tôi sẽ nhờ một bạn đọc thử, kể lại cách xử lý bằng lời của bạn ấy rồi sửa những chỗ gây hiểu nhầm. Tôi cũng sẽ ghi rõ công cụ đã hỗ trợ ở bước nào.</p></article>
 </div>
-<div class="end-print" aria-hidden="true"><svg class="print" viewBox="0 0 56 52" aria-hidden="true"><g transform="translate(28 27)">
-   <path d="M-14 5C-23 15-15 23-4 20Q0 19 5 20C18 24 22 12 14 5L7-3Q0-10-7-3Z"/>
-   <ellipse cx="-19" cy="-5" rx="5.5" ry="7.5" transform="rotate(-26 -19 -5)"/>
-   <ellipse cx="19" cy="-5" rx="5.5" ry="7.5" transform="rotate(26 19 -5)"/>
-   <ellipse cx="-7.4" cy="-15" rx="5.6" ry="8" transform="rotate(-7 -7.4 -15)"/>
-   <ellipse cx="7.4" cy="-15" rx="5.6" ry="8" transform="rotate(7 7.4 -15)"/>
-  </g></svg><svg class="print" viewBox="0 0 56 52" aria-hidden="true"><g transform="translate(28 27)">
-   <path d="M-14 5C-23 15-15 23-4 20Q0 19 5 20C18 24 22 12 14 5L7-3Q0-10-7-3Z"/>
-   <ellipse cx="-19" cy="-5" rx="5.5" ry="7.5" transform="rotate(-26 -19 -5)"/>
-   <ellipse cx="19" cy="-5" rx="5.5" ry="7.5" transform="rotate(26 19 -5)"/>
-   <ellipse cx="-7.4" cy="-15" rx="5.6" ry="8" transform="rotate(-7 -7.4 -15)"/>
-   <ellipse cx="7.4" cy="-15" rx="5.6" ry="8" transform="rotate(7 7.4 -15)"/>
-  </g></svg><svg class="print" viewBox="0 0 56 52" aria-hidden="true"><g transform="translate(28 27)">
-   <path d="M-14 5C-23 15-15 23-4 20Q0 19 5 20C18 24 22 12 14 5L7-3Q0-10-7-3Z"/>
-   <ellipse cx="-19" cy="-5" rx="5.5" ry="7.5" transform="rotate(-26 -19 -5)"/>
-   <ellipse cx="19" cy="-5" rx="5.5" ry="7.5" transform="rotate(26 19 -5)"/>
-   <ellipse cx="-7.4" cy="-15" rx="5.6" ry="8" transform="rotate(-7 -7.4 -15)"/>
-   <ellipse cx="7.4" cy="-15" rx="5.6" ry="8" transform="rotate(7 7.4 -15)"/>
-  </g></svg></div>
+<div class="flourish" aria-hidden="true"><i></i></div>
     </div>
   </section>
 </main>
