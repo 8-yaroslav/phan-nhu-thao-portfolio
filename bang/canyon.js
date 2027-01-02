@@ -170,48 +170,64 @@ $('save-report').onclick=()=>{
 
 }
 // Mỗi đầu mối là tùy chọn. Không buộc người xem mở bài theo thứ tự.
-const hints=[
- 'Tôi là Canyon. Nếu thấy một chấm nhỏ trong khoảng trắng dưới tên Thảo, thử chạm vào nó.',
- 'Bôi chọn vài chữ thử xem. Tôi có vẽ linh tinh ở lề.',
- 'Giữ yên một ngón tay hoặc chuột trên khoảng trống khoảng một giây. Nhớ trả lại băng cho tôi.',
- 'Di chuột từ từ thôi. Sàn này trơn. Tôi nhắc một lần thôi đấy.',
- 'Nếu đã đọc tới chữ “Hết”, cứ cuộn tiếp. Tôi chưa cất sổ.'
+const hints=hero ? [
+ ['Dưới chữ ký của Thảo có một chấm nhỏ. Chạm thử xem nó có chớp mắt không.', '#nose', 'Tìm chấm nhỏ'],
+ ['Bôi chọn vài chữ trong lời giới thiệu. Tôi có vẽ linh tinh ở lề.', '#about-text', 'Đến lời giới thiệu'],
+ ['Giữ yên trên lớp băng một giây. Nếu tôi đến vá chậm, cứ nhấn nút bông tuyết.', '#ice-target', 'Thử làm tan băng'],
+ matchMedia('(pointer:coarse)').matches ? ['Chạm vào tôi vài lần liên tiếp. Tôi có nhiều điều muốn nói, đến lần thứ bảy mới tiện nói.', '#home', 'Về mặt nước'] :
+ ['Thử di chuột thật nhanh qua mặt nước. Sàn trơn. Tôi nhắc một lần thôi đấy.', '#home', 'Về mặt nước'],
+ ['Đọc đến chữ “Hết” thì cuộn thêm một chút. Tôi chưa cất sổ.', '#reflection', 'Đến tổng kết']
+] : [
+ ['Chọn một số từ 01 đến 06 rồi chạm vào hình để mở bài. Trên điện thoại, thử vuốt ngang hình.', '#timeline', 'Chọn bài'],
+ ['Muốn xem theo chủ đề? Chọn một bộ lọc ngay trên danh sách bài tập.', '#coursework', 'Đến danh sách'],
+ ['Mở một bài rồi chạm vào ảnh minh chứng để xem rõ hơn. Tôi kiểm tra từng điểm ảnh.', '#coursework', 'Xem bài tập'],
+ ['Nhấn giữ một khoảng trống trên trang trong một giây. Đừng lo, tôi sẽ vá lại.', '#projects', 'Thử trên băng'],
+ ['Đã xem xong? Quay về phần tổng kết rồi cuộn tiếp đến khi hết đường. Tôi vẫn còn việc.', 'index.html#reflection', 'Đến tổng kết']
 ];
-if(!hero){
- hints[0]='Sáu bài, sáu dấu vết. Chọn số bài trên dòng thời gian rồi mở bài bạn muốn xem.';
- hints[4]='Đọc xong thì quay về phần Tổng kết và cuộn đến tận cuối. Tôi vẫn còn việc.';
-}
-let hintIndex=0, quietTimer, hintTop=0;
+let hintIndex=0,hintTop=0;
 function hideHint(){
  $('bubble').hidden=true;
  controls.forEach(n=>n.setAttribute('aria-expanded','false'));
- clearTimeout(quietTimer);
 }
-function speak(message){
- const bubble=$('bubble');
+function speak(message,item){
+ const bubble=$('bubble'),jump=$('memo-go');
  hintTop=scrollY;
  bubble.hidden=false;
  bubble.classList.toggle('front',small.hidden);
  $('hint').textContent=message;
+ $('which').textContent=item?'Gợi ý '+(hints.indexOf(item)+1)+' / '+hints.length:'';
+ jump.hidden=!item;
+ if(item){
+  jump.href=item[1];
+  jump.textContent=item[2];
+ }
  controls.forEach(n=>n.setAttribute('aria-expanded','true'));
- clearTimeout(quietTimer);
- quietTimer=setTimeout(()=>{if(!bubble.matches(':focus-within,:hover'))hideHint()},10500);
 }
 function point(){
- const line=hints[hintIndex++%hints.length];speak(line);
+ const item=hints[hintIndex];
+ hintIndex=(hintIndex+1)%hints.length;
+ speak(item[0],item);
 }
-function poke(){
+
+function poke(event){
  counts.pokes++;
  animate(this,[{scale:'1'},{scale:'.93'},{scale:'1.04'},{scale:'1'}],450);
  if(counts.pokes===7)speak('Bảy lần rồi. Trong sổ của tôi có một cột riêng cho việc này.');
  else if(counts.pokes===17)speak('Mười bảy lần. Đến cây bút cũng muốn xin nghỉ.');
  else point();
+ if(event.detail===0)$('quiet').focus({preventScroll:true});
 }
 controls.forEach(node=>node.onclick=poke);
 $('another').onclick=point;
-$('quiet').onclick=hideHint;
+$('quiet').onclick=()=>closeMemo(true);
+$('memo-go').onclick=()=>hideHint();
+function closeMemo(restore){
+ const control = small.hidden ? guide : small;
+ hideHint();
+ if(restore)control?.focus({preventScroll:true});
+}
 document.addEventListener('keydown',e=>{
- if(e.key==='Escape')hideHint();
+ if(e.key==='Escape'&&!$('bubble').hidden)closeMemo($('bubble').contains(e.target));
  if(e.key==='Tab' && e.target.closest('.afterword') && !e.shiftKey && e.target===all('.afterword a').at(-1)){
    e.preventDefault();
    window.scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'});
@@ -238,7 +254,7 @@ setInterval(()=>{
 },15300);
 let lastPoint, skid=-2600, lookFrame;
 function move(e){
- if(press&&Math.hypot(e.clientX-press.x,e.clientY-press.y)>10)cancelHold();
+ if(press&&Math.hypot(e.clientX-press.x,e.clientY-press.y)>(press.marker?18:10))cancelHold();
  if(reduced.matches||q('dialog[open]')||e.pointerType==='touch')return;
  const now=performance.now(),x=e.clientX,y=e.clientY;
  if(lastPoint&&now-skid>3500){
@@ -252,6 +268,7 @@ function move(e){
  lastPoint={x,y,t:now};
  if(hero&&!lookFrame&&small.hidden&&scrollY<hero.offsetHeight)lookFrame=requestAnimationFrame(()=>{
   lookFrame=0;
+  if(!lastPoint)return;
   const r=guide.getBoundingClientRect();
   const m=q('.muzzle');
   m.style.setProperty('--lookX',clamp(9*(lastPoint.x-r.left-r.width*.47)/r.width,-6,6)+'px');
@@ -280,6 +297,7 @@ function later(fn,delay){
 function cancelHold(){
  clearTimeout(arm);clearTimeout(meltTimer);
  if(press?.node && !press.node.classList.contains('melted'))press.node.remove();
+ if(press?.marker)press.marker.classList.remove('warming');
  press=null;
 }
 function repair(node){
@@ -293,11 +311,22 @@ function repair(node){
  later(()=>node.classList.add('repaired'),reduced.matches?10:2400);
  later(()=>node.remove(),reduced.matches?50:3800);
 }
+const marker=$('ice-target');
+let recentHold=0;
 function startHold(e){
  cancelHold();
- if(!e.isPrimary || e.button!==0 || !e.target.closest('main') || e.target.closest('button,a,input,select,summary,dialog,#secret,.card'))return;
- const x=e.clientX,y=e.clientY;
- press={x,y,id:e.pointerId};
+ if(!e.isPrimary || e.button!==0 || !e.target.closest('main'))return;
+ const target=e.target.closest('#ice-target');
+ if(!target && e.target.closest('button,a,input,select,summary,dialog,#secret,.card'))return;
+ holdAt(e.clientX,e.clientY,target);
+}
+function holdAt(x,y,target){
+ if(target){
+   window.getSelection()?.removeAllRanges();
+   recentHold=0;
+   target.classList.add('warming');
+ }
+ press={x,y,marker:target};
  arm=setTimeout(()=>{
    if(window.getSelection()?.isCollapsed===false){cancelHold();return}
    const node=tag('div','pool');
@@ -310,10 +339,25 @@ function startHold(e){
    meltTimer=setTimeout(()=>{
      node.classList.add('melted');
      counts.melt++;
+     press=null;
+     if(target){
+       recentHold=Date.now();
+       target.classList.remove('warming');
+       $('notice').textContent=node.textContent;
+     }
      later(()=>repair(node),4700);
-   },870);
+   },830);
  },170);
 }
+marker?.addEventListener('click',e=>{
+ if(e.detail===0){
+  cancelHold();
+  const r=marker.getBoundingClientRect();
+  holdAt(r.left+r.width/2,r.top+r.height/2,marker);
+ }else if(Date.now()-recentHold>1400){
+  toast('Giữ yên đến khi băng tan nhé.');
+ }
+});
 document.addEventListener('pointerdown',startHold,{passive:true});
 document.addEventListener('contextmenu',e=>{
  if(press?.node && e.pointerType==='touch' && !e.target.closest('p,h1,h2,h3,h4'))e.preventDefault();
@@ -393,7 +437,7 @@ function update(){
  courseEnd=rect.top;
  const height=stage.offsetHeight;
  const isEnding=rect.top<height*.3;
- const isAway=top>hero.offsetHeight*.72&&!isEnding;
+ const isAway=top>Math.min(96,hero.offsetHeight*.12);
  if(small.hidden===isAway){small.hidden=!isAway;hideHint()}
  menuBar.classList.toggle('frosted',top>hero.offsetHeight*.25);
  document.body.classList.toggle('ending',isEnding);
