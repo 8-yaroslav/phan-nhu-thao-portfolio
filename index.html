@@ -5,27 +5,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hồ sơ học tập · Phan Như Thảo · VNU1001</title>
 <meta name="description" content="Hồ sơ học tập của Phan Như Thảo, sinh viên ngành Khoa học dữ liệu, Trường Đại học Khoa học Tự nhiên, ĐHQGHN.">
-<meta name="theme-color" content="#faf6ed">
-<link rel="icon" href="hoc-tap/dau-sach.svg" type="image/svg+xml">
-<link rel="preload" as="font" href="hoc-tap/chu/notoserif-n500.woff2" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#568db9">
+<link rel="icon" href="bang/dau.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="bang/nuoc.png">
+<link rel="preload" as="font" href="bang/bien-nghieng.woff" type="font/woff" crossorigin>
 <link rel="preload" as="font" href="hoc-tap/chu/bevietnampro-n400.woff2" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="hoc-tap/giao-dien.css">
+<link rel="stylesheet" href="bang/nen.css">
 <script defer src="hoc-tap/du-lieu.js"></script>
 <script defer src="hoc-tap/chung.js"></script>
-<script defer src="hoc-tap/trang-chu.js"></script>
-<style>
-  .cover-art{mix-blend-mode:normal;max-width:500px}
-  .cover-art>svg{display:block;width:100%;height:auto}
-  @media(prefers-reduced-motion:no-preference){
-    .cover-art>svg{animation:zoom 2.1s var(--ease) both}
+<script defer src="bang/trang-chu.js"></script>
+<link rel="stylesheet" href="bang/dai-duong.css">
+<script defer src="bang/canyon.js"></script>
+<script>
+  // Các liên kết cũ vẫn mở được đúng bài sau khi tách trang.
+  function chuyenDenBai() {
+    if (/^#(?:projects|coursework|bai-[1-6])$/.test(location.hash)) {
+      location.replace('projects.html'+location.search+(location.hash==='#projects'?'':location.hash));
+    }
   }
-</style>
+  chuyenDenBai();
+  addEventListener('hashchange',chuyenDenBai);
+</script>
 </head>
 <body id="home">
 <a class="skip" href="#main">Đến nội dung chính</a>
 <header class="mast">
   <div class="wrap mast-row">
-    <a class="brand" href="index.html" aria-label="26000346, trang chủ">
+    <a class="brand" href="#home" aria-label="26000346, trang chủ">
       <img src="hoc-tap/logo-hus.webp" width="551" height="734" alt="Trường Đại học Khoa học Tự nhiên, ĐHQGHN">
       26000346
     </a>
@@ -37,49 +43,136 @@
       <a href="projects.html" >Bài tập</a>
       <a href="#reflection">Tổng kết</a>
     </nav>
+    <button id="freeze" aria-label="Đóng băng lại"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.34 7l17.32 10M3.34 17 20.66 7M9 3.8 12 6.5l3-2.7m-6 16.4 3-2.7 3 2.7M3.4 10.5l3.8-1.3-.5-4m14 8.3-3.9 1.3.6 4m-14-5.3 3.8 1.3-.5 4m14-8.3-3.9-1.3.6-4"/></svg><span>Đóng băng lại</span></button>
   </div>
   <div class="read-track" role="progressbar" aria-label="Tiến độ đọc" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progress"></div></div>
 </header>
+<svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
+ <g id="pad" fill="currentColor" stroke="none"><ellipse cx="5" cy="12" rx="3" ry="4"/><ellipse cx="12" cy="6" rx="3.2" ry="4.5"/><ellipse cx="21" cy="6" rx="3.2" ry="4.5"/><ellipse cx="28" cy="12" rx="3" ry="4"/><path d="M16 14C11 14 3 22 6 28S14 28 17 29 26 34 27 27 21 14 16 14Z"/></g>
+ <filter id="blueprint" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 .12 .28 0 .045  .06 .2 .27 0 .28  .09 .1 .23 0 .53  0 0 0 1 0"/></filter>
+ </defs></svg>
 <main id="main">
-  <section class="opening">
-    <div class="wrap cover">
-      <div class="cover-copy">
-        <p class="eyebrow line intro-anim">Học phần VNU1001</p>
-        <h1 class="intro-anim">Hồ sơ <em>học tập</em></h1>
-        <p class="course-title intro-anim">Nhập môn công nghệ số<br>và ứng dụng trí tuệ nhân tạo</p>
-        <p class="lead intro-anim">Tôi lưu lại ở đây những bài tập, sản phẩm và điều mình học được trong quá trình rèn luyện kỹ năng số.</p>
-        <div class="actions intro-anim">
-          <a class="btn" href="projects.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1Zm0 0v14"/></svg>Khám phá bài tập</a>
-          <a class="btn ghost" href="#about">Đôi nét về tôi</a>
-        </div>
-      </div>
-      <figure class="cover-art">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 24 512 464" role="img" aria-labelledby="ten-minh-hoa">
-          <title id="ten-minh-hoa">Sinh viên đọc sách bên bàn học</title>
-          <g fill="#f7e8d2" stroke="#711a30" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">
-            <!-- Người đọc -->
-            <path d="M144 110h96v52a48 48 0 1 1-96 0z"/>
-            <path fill="#d8ae78" d="M144 162c-11-17-17-31-17-50 0-24 5-36 25-30 29-16 58-16 79-4 28 16 33 51 16 84l-7 2v-18c-25 2-48-9-64-32l-32 8z"/>
-            <path d="M109 282c11-35 42-56 83-56s72 21 83 56l-83 48z"/>
-            <!-- Ba quyển sách -->
-            <path d="M352 170h48v168h-48zM400 210h32v128h-32zM432 194h40v144h-40z"/>
-            <path fill="#d8ae78" d="M352 170h48v32h-48zM400 210h32v24h-32zM432 194h40v24h-40z"/>
-            <path stroke="#d8ae78" d="M376 266v24"/>
-            <!-- Sách mở -->
-            <path d="M88 294l104 22 104-22v44H88z"/>
-            <path fill="#d8ae78" d="M192 306c-32-22-72-31-108-26-9 1-14 7-12 15 1 7 6 11 14 10 39-5 75 6 106 33 31-27 67-38 106-33 8 1 13-3 14-10 2-8-3-14-12-15-36-5-76 4-108 26z"/>
-            <path d="M192 306v32"/>
-            <!-- Bàn học -->
-            <path d="M88 362h336v64H88z"/>
-            <path fill="#d8ae78" stroke="none" d="M96 402h320v16H96z"/>
-            <path d="M48 362h48v64q0 16-16 16H64q-16 0-16-16zM416 362h48v64q0 16-16 16h-16q-16 0-16-16z"/>
-            <rect x="24" y="338" width="464" height="32" rx="16"/>
-          </g>
-        </svg>
-      </figure>
-    </div>
-    <div class="ruling" aria-hidden="true"><i></i></div>
-  </section>
+<section class="ocean" aria-label="Bìa hồ sơ học tập">
+ <div class="water"></div>
+ <div class="gleams" aria-hidden="true"></div>
+ <div class="lead-grid">
+  <div class="cover-type">
+   <p class="intro-anim caption">Hồ sơ học tập <i></i> VNU1001</p>
+   <h1 class="intro-anim">Phan<span class="shine" aria-hidden="true"><svg viewBox="0 0 76 66"><path d="M31 4Q30 29 9 31 32 30 32 56 33 32 53 30 32 29 31 4ZM56 5Q56 16 47 17 57 17 57 28 57 18 67 16 57 16 56 5Z"/></svg></span> <em>Như Thảo</em></h1>
+   <p class="major intro-anim">Khoa học dữ liệu <span>·</span> HUS, ĐHQGHN</p>
+   <div class="actions intro-anim">
+    <a class="btn" href="projects.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1Zm0 0v14"/></svg>Khám phá bài tập</a>
+    <a class="bare" href="#about">Đôi nét về tôi</a>
+   </div>
+  </div>
+  <div class="field">
+   <div class="floaty">
+    <div class="ripple"></div>
+    <button id="scientist" type="button" aria-label="Hỏi Canyon một gợi ý" aria-controls="bubble" aria-expanded="false">
+      <svg class="canyon" viewBox="0 0 640 540" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="pelage" x1="0" x2=".63" y1=".5" y2="1">
+  <stop stop-color="#fffef9"/><stop offset=".72" stop-color="#fffefa"/><stop offset="1" stop-color="#e4eff6"/>
+ </linearGradient>
+ <linearGradient id="ban" x2="0" y2="1">
+  <stop stop-color="#fff"/><stop offset=".5" stop-color="#e5f6ff"/><stop offset="1" stop-color="#fff"/>
+ </linearGradient>
+ <linearGradient id="canh" x1=".1" y1="0" x2=".8" y2="1">
+  <stop stop-color="#97d3f7"/><stop offset=".5" stop-color="#cbf0ff"/><stop offset="1" stop-color="#66b4e6"/>
+ </linearGradient>
+ <filter id="but" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence baseFrequency=".18" numOctaves="3" seed="27" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.1"/></filter>
+ <pattern id="ve" width="5" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M1 0v3.7" stroke="#455572" stroke-width="1.2"/></pattern>
+ <g id="chan">
+  <path d="M-28 9C-33-10-33-28-17-36S15-37 24-18C33-1 39 27 20 37 0 48-21 34-28 9Z" fill="url(#pelage)"/>
+  <path d="M-27-7C-25 28 14 49 26 24 22 46-27 43-27-7Z" fill="url(#ve)" stroke="none" opacity=".46"/>
+  <g fill="#303947" stroke-width="1.6">
+   <path d="M-15 7C-17 1-9-7-4-6 4-6 13 2 13 10 12 17 7 14 1 16-8 18-13 14-15 7Z"/>
+   <ellipse cx="-17" cy="-12" rx="3.7" ry="5.2" transform="rotate(-18 -17 -12)"/><ellipse cx="-6" cy="-20" rx="4.2" ry="5.7"/><ellipse cx="7" cy="-19" rx="3.5" ry="5.5"/><ellipse cx="17" cy="-10" rx="3" ry="4.8"/>
+  </g>
+ </g>
+ <g id="canyon">
+  <!-- Mặt nước và các cạnh băng -->
+  <g fill="none" stroke="#f5fdff" stroke-width="2" opacity=".95">
+   <path d="M99 408C-9 431 90 449 135 450m-10 4 21 1m339-107c83 4 144 32 78 52m21-5c-9 9-18 10-39 16M32 411q18-9 40-10m453 41q-20 13-84 19m-34 10q-65 12-104 9m-33-1-10-1m-41 1c-17 0-46-4-59-9"/>
+   <path stroke-width="3.4" d="M62 430l20 3m11 4q53 7 88 7m12 13q96 18 163 9m41-1 25-3m15-7q54-5 87-18m12-11 24-9m-10-61 12 3"/>
+  </g>
+  <path fill="#276ba0" opacity=".31" stroke="none" d="M80 393Q70 422 157 439C236 455 299 484 475 442S583 372 477 357Z"/>
+  <g filter="url(#but)" stroke="#41739c" stroke-width="1.7" stroke-linejoin="round">
+   <path fill="url(#canh)" d="M86 383 120 367 520 361 559 375 552 408 520 423 467 427 448 439 390 443 370 440 304 463 234 453 230 449 137 432 131 419 92 411Z"/>
+   <path fill="#83c0e4" opacity=".64" stroke="none" d="M88 385 127 393 131 417 121 404 117 415 98 409ZM158 435l26-31 35 6 12 41ZM304 463l8-32 34-20-8 31 37-28-5 26Zm87-20 9-28 51-6-3 28ZM470 427l21-27 36-9-10 29Z"/>
+   <path fill="#eefcff" stroke="none" d="m135 427-7-39 39 9Zm84-23 25 46-16-4Zm16 4 57 43-47-14Zm71 50 3-29 33-10Zm66-16 13-30 2 28Zm102-43-28 38-34-12Z"/>
+   <path fill="url(#ban)" d="M86 383 121 365 170 362 182 348 264 341 306 329 353 335 396 330 477 341 504 358 528 357 559 375 521 392 476 398 453 410 407 415 378 412 308 432 234 418 226 414 132 401 126 392Z"/>
+   <path stroke-width="1.2" fill="none" d="m126 392 7 28m1-17 19 18-2 12m75-19 8 37m-2-38 23-10 26 4m-46 12 4 19m69-5-4 27m76-48-7 28m35-25-7 6-5 20m58-31-7 25m-8-28-25-8-2-6m64 6-7 25m52-31-2 26m18-48-19-1m-362 15 17-6 19 3m10 16 18 2m91 20 22-6 9 1m-11 21 16-11m-62 19 8 1"/>
+   <path fill="#a5cee6" opacity=".55" stroke="none" d="M155 382Q179 363 216 364L383 354Q510 370 413 385L334 397 255 391 246 394Z"/>
+   <path fill="url(#ve)" stroke="none" opacity=".45" d="M185 382Q292 365 409 368T351 389L235 395Z"/>
+  </g>
+  <g class="animal" stroke="#283341" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+  <g filter="url(#but)">
+   <!-- Lưng và chân -->
+   <path fill="url(#pelage)" d="M230 201C211 230 191 266 188 313L197 352C207 385 290 399 343 381 430 392 454 365 444 306 437 254 398 205 374 186Z"/>
+   <path fill="url(#ve)" opacity=".43" stroke="none" d="M420 249Q478 368 388 370L251 364Q306 406 356 379C447 393 468 341 420 249Z"/>
+   <path fill="url(#pelage)" d="M224 319Q200 292 178 321C157 373 244 396 274 366"/>
+   <use href="#chan" transform="translate(198,347) rotate(-29)"/>
+   <path fill="url(#pelage)" d="M393 316C359 308 339 323 322 349 312 385 360 400 392 384 411 374 415 355 413 346"/>
+   <use href="#chan" transform="translate(345,357) rotate(-13) scale(1.08)"/>
+   <path stroke-width="1.25" d="m385 329 6-5m-7 11 11-7m-9 11 8-5m-178 52 8-1m76-5 3 2m0-6 2 1m113-85 4-6m-2 10 4-6m-1 12 6-7m-20 66 6-7" fill="none"/>
+   <!-- Hai tai -->
+   <path fill="#fffef9" d="M228 134C191 128 189 84 214 77 235 70 250 83 250 110M350 102C363 61 405 69 410 95 414 117 397 130 384 133"/>
+   <path fill="#becddd" stroke-width="2" d="M226 116C213 110 212 94 222 91Q237 88 238 108M370 104C375 84 399 85 395 101Q392 114 383 114Z"/>
+   <!-- Thân gấu -->
+   <path fill="#fffef9" stroke="none" d="M238 102C261 80 327 74 364 100L385 118C402 143 402 178 403 192Q404 207 412 224L402 219C412 230 425 265 425 275L307 288 188 286C187 265 195 239 217 215L208 219 212 211C199 201 194 180 199 169L193 170C194 167 191 165 198 159Q201 137 216 121Z"/>
+   <path fill="none" d="M238 102C261 80 327 74 364 100M385 118C402 143 402 178 403 192Q404 207 412 224L402 219C412 230 425 265 425 275M216 121Q201 137 198 159C191 165 194 167 193 170L199 169C194 180 199 201 212 211L208 219 217 215C195 239 187 265 188 286"/>
+   
+   <path stroke="none" fill="url(#ve)" opacity=".44" d="M388 130L396 153Q399 191 409 216L400 211Q364 239 323 227C392 213 388 177 388 130Z"/>
+   <path fill="none" stroke-width="1.45" d="M227 215q15 14 63 15m12 0 9-2m-96-81-7 3m9 1-8 5m12-2-9 6m149-11 7 5m-10-1 6 5m-104-57 7-5m-2 6 7-6m54 107 7-4m-2 8 7-5m42-27 7-4m-6 10 7-5m-6 11 5-4"/>
+   <path fill="none" stroke="#92a0ae" stroke-width="1.15" d="M201 126q-7 9-6 18m-5 34q3 20 16 31m31-114q47-27 97-12m71 71 3 31m-4-65q22-32-4-45m36 201q31 95-24 103M206 386q18 12 35 5"/>
+  </g>
+  <g class="muzzle">
+   <g class="tiny-eyes" fill="#202632" stroke="none">
+    <ellipse cx="231" cy="157" rx="4.5" ry="5.2"/><ellipse cx="330" cy="157" rx="4.5" ry="5.2"/>
+   </g>
+   <path d="M244 186C241 152 296 146 299 184" stroke="#bfccd1" stroke-width="1.4" fill="#fdfcf6"/>
+   <path d="M254 169C254 160 287 160 287 168 287 174 275 182 269 180 264 180 255 175 254 169Z" fill="#232b36" stroke-width="1.8"/>
+   <path d="M259 167q5-2 9-1" stroke="#fff" stroke-width="1.7" opacity=".85"/>
+   <path d="M270 179v12m-8 .3 16-.6" stroke-width="2.4"/>
+  </g>
+  <g filter="url(#but)">
+   <!-- Bảng ghi chép -->
+   <path fill="#ccad8e" d="M210 251 348 231 335 338 211 355Z"/>
+   <path fill="#f8f2e7" d="M210 250 340 232 325 328 201 346Z"/>
+   <path fill="#fefdf7" stroke-width="1.7" d="M208 245 337 233 319 324 201 342Z"/>
+   <path fill="#96b3c7" stroke-width="2" d="M248 246l3-9 15-1q3-12 11-1l15-1-2 10-42 5Z"/>
+   <g stroke-width="1.25" stroke="#8899a6"><path d="m233 271 58-7m-57 13 78-10m-81 19 28-4m-24 27 23-4m-26 11 52-7m-53 16 33-6m12 5 7-2"/></g>
+   <path fill="url(#pelage)" d="M196 250C186 262 169 285 178 305 184 318 196 315 209 305 229 292 230 268 212 265L207 260"/>
+   <path stroke-width="1.6" d="M214 267l-7 7m13-2-8 8m10-2-6 8"/>
+   <g class="writes">
+    <path fill="#f4be60" stroke-width="2.4" d="m264 292 10-11 77-69q5-3 9 6l-77 70-18 6Z"/>
+    <path fill="#f5e6d0" stroke-width="1.8" d="m264 293 11-13 8 8Z"/>
+    <path fill="#263340" d="m264 293 5-5 2 2Z"/>
+    <path d="m344 219 8 6m-12-2 7 6m-67 54 61-55" stroke-width="1.4"/>
+    <path fill="url(#pelage)" d="M372 236Q356 242 347 253C334 243 303 242 299 262 293 286 333 312 372 299Q413 282 397 255"/>
+    <path fill="url(#ve)" opacity=".44" stroke="none" d="M311 285q46 24 86-15c-6 30-48 48-86 15"/>
+    <path stroke-width="1.8" d="m307 252 8 8m-12 0 7 6m-10 2 10 6m75 7 6-7m-6 1 4-6"/>
+   </g>
+  </g>
+  </g>
+ </g>
+</defs>
+<use href="#canyon"/>
+</svg>
+
+      <span class="annotation" aria-hidden="true">Canyon<svg viewBox="0 0 108 67"><path d="M94 4C97 46 30 42 50 21 68 4 78 59 5 54M19 43 4 54l13 11"/></svg></span>
+    </button>
+   </div>
+   <svg class="sketch-fish" viewBox="0 0 170 95" aria-hidden="true"><g transform="rotate(-19 90 45)"><path d="M7 52C24 27 65 31 87 52L106 39 104 66 86 52C61 73 22 69 7 52Zm31-15q7 14-2 27m-12-15h1m29-12 4-10 15 15m-16 6 9 5-10 2M2 37q-5-5 2-6 5 3-2 6Z"/><path d="M110 79q18-16 42-2l13-7-1 17-12-10q-19 18-42 2m14-6q4 6 0 12"/></g></svg>
+   <svg class="loops" viewBox="0 0 128 60" aria-hidden="true"><path d="M4 27q16 13 32 1t33-1 34 0m-81 15q12 9 27 0t27 0m32-22 10-4"/></svg>
+  </div>
+ </div>
+ <div class="sea-floor">
+  <a href="#about" class="scroll-link"><span class="mouse"></span>Cuộn để khám phá</a>
+  <button id="sound" aria-label="Âm thanh sóng biển" aria-pressed="false"><span class="waves" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span id="sound-name">Âm thanh tắt</span></button>
+ </div>
+</section>
   <div class="identity">
     <dl class="wrap">
       <div><dt><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="6" width="28" height="21" rx="2"/><circle cx="11" cy="14" r="3"/><path d="M6 22c1-5 9-5 10 0m3-9h7m-7 5h5"/></svg>Mã sinh viên</dt><dd>26000346</dd></div>
@@ -93,6 +186,8 @@
       <p class="eyebrow line">Giới thiệu</p>
       <h2>Đôi nét <em>về tôi</em></h2>
       <p class="signature">Phan Như Thảo</p>
+      <div class="snow"><svg aria-hidden="true" viewBox="0 0 252 146"><path d="M8 138Q63 68 51 65C32 41 58 14 83 32Q119 7 164 29C188 5 221 34 204 60Q223 136 246 137M62 52Q59 32 74 42m100-5q21-10 20 11M13 136l32 1m146-1 44 1"/><g class="peek"><circle cx="90" cy="74" r="3.5"/><circle cx="161" cy="74" r="3.5"/><path d="M124 94v11m-6 0h12M67 95l5-4m-1 7 5-4m95 0 6-4m-3 7 6-4"/></g></svg>
+      <button id="nose" aria-label="Chạm vào mũi gấu"><svg viewBox="0 0 40 30" aria-hidden="true"><path d="M7 11C7 3 33 4 33 11 33 16 24 22 20 21Q7 18 7 11Z"/></svg></button></div>
     </div>
     <div data-in>
       <div id="about-text" class="bio"><p>Tôi là sinh viên ngành Khoa học dữ liệu, quan tâm đến công nghệ, toán học và khả năng ứng dụng dữ liệu trong mọi lĩnh vực.</p></div>
@@ -101,11 +196,11 @@
     </div>
   </section>
 
-  <section id="academic" class="part academics">
+  <section id="academic" class="part academics ice">
     <div class="wrap">
       <div data-in><p class="eyebrow line">Hồ sơ học thuật</p><h2>Bản đồ <em>học tập</em></h2></div>
-      <div class="study">
-        <div class="chart" data-in id="coursework">
+      <div class="course-note"><h3>Nhập môn công nghệ số và ứng dụng trí tuệ nhân tạo</h3><p>Tôi lưu lại ở đây những bài tập, sản phẩm và điều mình học được trong quá trình rèn luyện kỹ năng số.</p></div><div class="study">
+        <div class="chart" data-in id="chart-studies">
           <h3>Kỹ năng qua sáu bài tập</h3>
           <p>Mỗi ô màu ứng với một bài có sử dụng kỹ năng đó. Chọn một hàng để xem các bài liên quan.</p>
           <div id="skill-chart" aria-label="Số bài thực hành theo kỹ năng" role="group"></div>
@@ -133,7 +228,7 @@
     </div>
   </section>
 
-  <section id="reflection" class="part reflection">
+  <section id="reflection" class="part reflection ice">
     <div class="wrap">
       <p class="eyebrow line" data-in>Tổng kết học phần</p>
       <h2 data-in>Nhìn lại <em>hành trình</em></h2>
@@ -148,14 +243,79 @@
 <div class="flourish" aria-hidden="true"><i></i></div>
     </div>
   </section>
-</main>
-<footer class="foot">
-  <div class="wrap foot-row">
-    <span>© 2026 Phan Như Thảo</span>
-    <a href="index.html">Trang chủ</a><a href="projects.html">Bài tập</a>
-    <span>Khoa học dữ liệu · HUS, ĐHQGHN</span>
+<section id="secret" aria-label="Cuối hành trình">
+ <div class="camera">
+  <div class="world">
+   <svg class="giant" viewBox="0 0 1000 520" aria-hidden="true">
+<defs>
+ <linearGradient id="snow" x2="0.16" y2="1"><stop stop-color="#fffefa"/><stop offset=".72" stop-color="#fff"/><stop offset="1" stop-color="#d2e6f5"/></linearGradient>
+</defs>
+<g stroke-linecap="round" stroke-linejoin="round" fill="none">
+<path stroke="#f4fbff" stroke-width="3" d="M132 395C8 433 119 464 390 462m567-44c79 42-131 55-254 53M249 478q-65 6-119-8m761-10 35-5m-516 21 40 3m61-1 62-3M84 404l-25 7m35 37c-32-3-71-17-65-28"/>
+<path fill="#24699d" stroke="none" opacity=".34" d="M63 423C106 512 996 460 953 420Q890 371 501 368Z"/>
+<g fill="url(#snow)" stroke="#344555" stroke-width="3.25" filter="url(#but)">
+ <path fill="#b1dcf6" stroke="#5e96be" d="m87 393 157-31 616-11 87 61-15 24-199 15-55-4-170 25-100-25-186 9-104-23Z"/>
+ <path fill="#f4fcff" stroke="#84accd" d="m87 393 157-31 616-11 87 61-213 30-58-4-162 19-108-16-172 6-108-30Z"/>
+ <path d="M157 300C99 260 57 310 127 353"/>
+ <path d="M94 388C111 343 127 254 223 227 335 194 497 209 587 235S752 256 815 326L799 387C710 421 360 400 291 396L127 416Q93 420 94 388Z"/>
+ <path fill="url(#ve)" opacity=".43" stroke="none" d="M241 375Q421 396 659 345L636 402H218Z"/>
+ <path d="M168 354C137 348 68 360 67 392 65 412 89 417 123 417L259 413C394 400 300 284 242 303"/>
+ <path d="M598 344C551 323 497 395 565 414 642 436 795 423 854 431 878 434 906 433 919 415 937 392 896 364 790 364"/>
+ <path d="M575 314C547 300 546 265 566 256 589 246 609 259 614 280M770 279C786 252 825 259 821 287Q818 320 778 317"/>
+ <path d="M575 295C603 220 763 231 797 286 814 311 846 347 880 353 921 359 919 391 904 394 861 405 739 416 651 409 568 403 546 336 572 309L561 305Z"/>
+ <path fill="url(#ve)" stroke="none" opacity=".42" d="M570 343Q608 425 911 383L903 394C868 413 670 419 623 403Q581 393 570 343Z"/>
+ <path fill="#2c3745" d="M887 362Q884 352 913 354C932 355 922 373 904 375Q896 375 887 362Z"/>
+ <path fill="none" d="M680 350q18 15 34-1m72-7q10 13 22 0m62 50q19 2 33-17M110 415q-6-13 8-22m24 20q-2-12 9-17m723 33q10-19-4-26m-22 24q9-12-1-20"/>
+ <path fill="none" stroke-width="1.8" d="m153 305 19-15m-17 21 21-16m-10 16 16-12m126 66 12-9m-8 16 13-10m39-92 12-8m71 10 12-7m-6 15 15-7m156 34 19-14m-12 17 21-18m-10 21 14-13m-32 74 12-8m-6 13 12-7m-65-88q1-21 22-14m158 109 6-5m-1 8 7-6M71 378Q91 341 151 349m86-129q33-12 91-16m493 128 30 14"/>
+</g>
+<g class="sleep" stroke="#fff" stroke-width="4"><path d="m809 222 19-5-12 22 18-4M849 175l23-7-12 31 24-7M890 109l39-10-22 52 40-9"/></g>
+</g></svg>
+
+   <div class="pages" aria-hidden="true">
+    <div class="sheet s1"><span>Phan <i>Như Thảo</i></span><svg viewBox="0 0 640 540"><use href="#canyon"/></svg></div>
+    <div class="sheet s2"><span>Bản đồ <i>học tập</i></span><div class="mini-bars"></div></div>
+    <div class="sheet s3"><span>Bài tập <i>và sản phẩm</i></span><div class="mini-works"></div></div>
+    <div class="sheet s4"><span>Nhìn lại <i>hành trình</i></span><div class="mini-lines"></div></div>
+    <div class="sheet s5"><span>Hết rồi<i>?</i></span><b>Cuộn thêm chút nữa</b><svg viewBox="0 0 32 34"><use href="#pad"/></svg></div>
+   </div>
   </div>
-</footer>
+  <div class="plot" hidden>
+   <p class="caption">Bài tập 07</p>
+   <h2>Ai đang <em>quan sát</em> ai?</h2>
+   <button class="btn" id="see-report" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5H4v17h16V5h-4M8 3h8v4H8zM8 12h8m-8 5h5"/></svg>Mở báo cáo của Canyon</button>
+  </div>
+  <div class="foot-row"><span>© 2026 Phan Như Thảo</span><a href="#home">Trang chủ</a><a href="projects.html">Bài tập</a><span>Khoa học dữ liệu · HUS, ĐHQGHN</span></div>
+ </div>
+</section>
+</main>
+<div id="effects" aria-hidden="true"></div>
+<button id="sidekick" aria-label="Hỏi Canyon một gợi ý" aria-expanded="false" aria-controls="bubble" hidden><svg viewBox="40 50 540 440" aria-hidden="true"><use href="#canyon"/></svg><span>···</span></button>
+<aside id="bubble" hidden><button aria-label="Đóng gợi ý" id="quiet">×</button><strong>Canyon</strong><div role="status" id="hint"></div><button id="another">Gợi ý khác</button></aside>
+<div id="blink" aria-hidden="true"></div>
+<div id="notice" role="status"></div>
+<dialog id="report" aria-labelledby="report-title">
+ <div class="dialog-bar"><span class="eyebrow">Bài tập 07 · Khoa học dữ liệu</span><button class="circle" id="close-report" aria-label="Đóng báo cáo" autofocus>×</button></div>
+ <div class="paper" tabindex="0">
+  <div class="stamp"><svg viewBox="0 0 640 540" aria-hidden="true"><use href="#canyon"/></svg></div>
+  <h2 id="report-title">Báo cáo quan sát <em>cá thể 01</em></h2>
+  <p class="date">Cỡ mẫu n = 1 · Một lượt xem hồ sơ</p>
+  <dl id="numbers">
+   <div><dt>Thời gian quan sát</dt><dd id="duration"></dd></div>
+   <div><dt>Số bài tập đã mở</dt><dd id="opened"></dd></div>
+   <div><dt>Số lần chọc vào nhà nghiên cứu</dt><dd id="pokes"></dd></div>
+   <div><dt>Mức độ tò mò</dt><dd id="curious"></dd></div>
+  </dl>
+  <h3>Thời gian mở từng bài</h3>
+  <div id="duration-chart"></div>
+  <p id="insight"></p>
+  <h3>Kết luận sơ bộ</h3>
+  <p>Chưa đủ dữ liệu để xác định cá thể này có phải giảng viên hay không.</p>
+  <div class="signed">Nghiên cứu viên <em>Canyon</em></div>
+  <details id="methods"><summary>Canyon đã tính thế nào?</summary><p>Đồng hồ chạy khi thẻ này hiển thị và dừng trong lúc xem báo cáo. Mỗi bài chỉ tính một lần vào tổng số bài đã mở. Biểu đồ cộng thời gian của mọi lần mở bài, kể cả khi phóng to ảnh. Thời gian mở không cho biết bạn đã đọc kỹ đến đâu.</p><p>Mỗi bài khác nhau được 2 điểm. Mỗi lần chọc Canyon, phát hiện mũi gấu, bôi chữ để lộ hình hoặc làm tan một mảng băng được 1 điểm. Dưới 4 điểm là “Còn giữ kẽ”, từ 4 là “Bắt đầu tò mò”, từ 9 là “Rất tò mò”, từ 15 là “Đáng quan ngại”. Đây là cách đùa của Canyon.</p><p id="score"></p></details>
+  <p class="privacy">Số liệu chỉ được giữ trong thẻ trình duyệt này để nối lượt xem giữa hai trang. Tải lại trang để bắt đầu lượt mới. Không lưu danh tính, đường đi con trỏ hay nội dung bạn bôi chọn.</p>
+  <div class="actions"><button class="btn" id="save-report">Lưu báo cáo</button><button class="btn ghost" id="again">Xem lại đoạn kết</button></div>
+ </div>
+</dialog>
 <button type="button" id="back-top" class="circle" aria-label="Quay về đầu trang" title="Quay về đầu trang" hidden>
  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14M5.5 16 12 9.5l6.5 6.5"/></svg>
 </button>
